@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écrans 10-11b : Toolbar + résumé + onglets Chargement / Boucle / Carte + barre du bas.
+     Le résumé (km, arrêts, départ) vient des chaînes "bouchon_..." de strings.xml. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:orientation="vertical"
+    tools:context=".ResultatActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="@color/brique"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.Material3.Light" />
+
+    <!-- Résumé : distance, arrêts, départ (même fond que la Toolbar) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/brique"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bouchon_planif_distance"
+                android:textColor="@color/blanc"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/resultat_distance"
+                android:textColor="@color/blanc_85"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bouchon_resultat_arrets"
+                android:textColor="@color/blanc"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/resultat_arrets"
+                android:textColor="@color/blanc_85"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.4"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bouchon_resultat_depart"
+                android:textColor="@color/blanc"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/resultat_depart"
+                android:textColor="@color/blanc_85"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/onglets"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/brique"
+        android:elevation="4dp"
+        app:tabIndicatorColor="@color/blanc"
+        app:tabSelectedTextColor="@color/blanc"
+        app:tabTextAppearance="@style/Onglet.Livreo"
+        app:tabTextColor="@color/blanc_75" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pagination"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Barre du bas, commune aux 3 onglets.
+         ButtonStyle ignoré : la maquette veut des boutons pleins, pas sans bordure -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/blanc"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        tools:ignore="ButtonStyle">
+
+        <Button
+            android:id="@+id/boutonModifier"
+            style="@style/Bouton.Livreo.Tonal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/resultat_modifier" />
+
+        <Button
+            android:id="@+id/boutonValider"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1.5"
+            android:text="@string/resultat_valider" />
+    </LinearLayout>
+</LinearLayout>

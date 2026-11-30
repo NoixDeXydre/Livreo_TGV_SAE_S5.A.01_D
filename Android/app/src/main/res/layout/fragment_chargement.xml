@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onglet Chargement (maquette 10) : ordre de chargement des colis dans un TableLayout.
+     Les lignes des colis sont ajoutées en Java (ligne_chargement.xml). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp"
+            android:text="@string/chargement_intro"
+            android:textColor="@color/texte_secondaire"
+            android:textSize="13sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            app:cardBackgroundColor="@color/blanc"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <!-- stretchColumns="2" : le nom du client prend la place restante -->
+            <TableLayout
+                android:id="@+id/tableChargement"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/separateur_ligne"
+                android:paddingStart="12dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:showDividers="middle"
+                android:shrinkColumns="2"
+                android:stretchColumns="2">
+
+                <!-- En-tête. UselessParent ignoré : lint ne voit pas les lignes ajoutées en Java -->
+                <TableRow
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    tools:ignore="UselessParent">
+
+                    <TextView
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:text="@string/detail_col_numero"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:text="@string/chargement_col_colis"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:text="@string/chargement_col_client"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="end"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:text="@string/detail_col_poids"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="end"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:text="@string/chargement_col_arret"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="14sp" />
+                </TableRow>
+            </TableLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

@@ -1,5 +1,6 @@
 package com.android.livreo.planif;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,6 +14,7 @@ import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.android.livreo.R;
+import com.android.livreo.ResultatActivity;
 import com.android.livreo.donnees.BouchonDonnees;
 
 /**
@@ -52,6 +54,8 @@ public class OptimiseFragment extends Fragment {
                 .setMessage(getString(R.string.calcul_message,
                         algoChoisi.getText(), spinnerDepart.getSelectedItem()))
                 .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.calcul_voir_resultat, (dialogue, bouton) ->
+                        startActivity(new Intent(requireContext(), ResultatActivity.class)))
                 .show();
     }
 

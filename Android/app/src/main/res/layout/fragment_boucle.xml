@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onglet Boucle (maquette 11) : départ, arrêts (+ km, colis à décharger) et retour -->
+<ListView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/listeBoucle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@color/blanc"
+    android:divider="@color/separateur"
+    android:dividerHeight="1dp" />

@@ -1,16 +1,17 @@
 package com.android.livreo.planif;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.livreo.R;
+import com.android.livreo.ResultatActivity;
 import com.android.livreo.donnees.BouchonDonnees;
 
 /**
@@ -32,9 +33,8 @@ public class ManuelFragment extends Fragment {
         liste.setLayoutManager(new LinearLayoutManager(getContext()));
         liste.setAdapter(new ArretAdapter(BouchonDonnees.chargerTournee()));
 
-        // Écran Résultat (10) pas encore fait
         vue.findViewById(R.id.boutonValider).setOnClickListener(v ->
-                Toast.makeText(getContext(), R.string.ecran_a_venir, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(requireContext(), ResultatActivity.class)));
 
         return vue;
     }

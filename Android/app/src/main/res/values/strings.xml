@@ -133,4 +133,44 @@
     <!-- Bouchon : distance de l'ordre initial (celui du bouchon) -->
     <string name="bouchon_planif_distance">106 km</string>
     <string name="bouchon_planif_taille">Taille du problème : <b>9 colis, 5 clients</b></string>
+    <string name="calcul_voir_resultat">Voir le résultat</string>
+
+    <!-- Résultat de la tournée (maquettes 10, 11, 11b) -->
+    <string name="titre_resultat">Tournée proposée</string>
+    <string name="resultat_distance">distance</string>
+    <string name="resultat_arrets">arrêts</string>
+    <string name="resultat_depart">départ et arrivée</string>
+    <string name="onglet_chargement">Chargement</string>
+    <string name="onglet_boucle">Boucle</string>
+    <string name="onglet_carte">Carte</string>
+    <string name="resultat_modifier">Modifier</string>
+    <string name="resultat_valider">Valider la tournée</string>
+    <string name="chargement_intro">Charger dans cet ordre : du plus lourd (en bas du plateau) au plus léger (en haut).</string>
+    <string name="chargement_col_colis">Colis</string>
+    <string name="chargement_col_client">Client</string>
+    <string name="chargement_col_arret">Arrêt</string>
+    <string name="carte_recentrer">Recentrer sur la boucle</string>
+    <!-- Bouchon : contenu de la maquette (boucle de 106 km) -->
+    <string name="bouchon_resultat_arrets">5</string>
+    <string name="bouchon_resultat_depart">Atelier princ.</string>
+    <string name="bouchon_carte_titre">Atelier principal → 5 arrêts → Atelier principal</string>
+    <string name="bouchon_carte_detail">106 km · touchez un repère pour voir le client</string>
+    <string-array name="bouchon_boucle_etapes">
+        <item>Départ — Atelier principal</item>
+        <item>1. Serres Maury</item>
+        <item>2. Garage Fabre</item>
+        <item>3. Métallerie Dupuy</item>
+        <item>4. Chaudronnerie Bastide</item>
+        <item>5. Scierie Combes</item>
+        <item>Retour — Atelier principal</item>
+    </string-array>
+    <string-array name="bouchon_boucle_details">
+        <item>9 colis chargés</item>
+        <item>+16 km · décharger C-09</item>
+        <item>+18 km · décharger C-08</item>
+        <item>+22 km · décharger C-07, C-06</item>
+        <item>+17 km · décharger C-05, C-04</item>
+        <item>+19 km · décharger C-03, C-02, C-01</item>
+        <item>+14 km</item>
+    </string-array>
 </resources>

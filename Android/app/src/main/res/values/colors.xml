@@ -12,6 +12,9 @@
     <color name="fond">#F5F2EF</color>
     <color name="blanc">#FFFFFF</color>
     <color name="blanc_75">#BFFFFFFF</color>
+    <color name="blanc_85">#D9FFFFFF</color>
+    <!-- Tracé de la boucle sur la carte -->
+    <color name="bleu">#2F4FA8</color>
 
     <color name="vert_en_ligne">#2E6B30</color>
     <color name="info_fond">#E3EAF8</color>

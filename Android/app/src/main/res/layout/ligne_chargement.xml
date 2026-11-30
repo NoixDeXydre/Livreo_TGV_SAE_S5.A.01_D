@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Une ligne du tableau de chargement : N°, colis, client, poids, arrêt -->
+<TableRow xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="9dp"
+    android:paddingBottom="9dp">
+
+    <TextView
+        android:id="@+id/texteNumero"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:textColor="@color/texte"
+        android:textSize="14sp"
+        tools:text="1" />
+
+    <TextView
+        android:id="@+id/texteCode"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:textColor="@color/texte"
+        android:textSize="14sp"
+        tools:text="C-01" />
+
+    <TextView
+        android:id="@+id/texteClient"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:textColor="@color/texte"
+        android:textSize="14sp"
+        tools:text="Scierie Combes" />
+
+    <TextView
+        android:id="@+id/textePoids"
+        android:gravity="end"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:textColor="@color/texte"
+        android:textSize="14sp"
+        tools:text="820 kg" />
+
+    <TextView
+        android:id="@+id/texteArret"
+        android:gravity="end"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:textColor="@color/texte"
+        android:textSize="14sp"
+        tools:text="5" />
+</TableRow>
