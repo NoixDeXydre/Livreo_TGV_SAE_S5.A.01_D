@@ -17,7 +17,8 @@
 
 .connexion__principal,
 .connexion__illustration {
-    flex: 1;
+    flex: 1 1 50%; /* 50/50 : changement de fond au centre de l'écran */
+    min-width: 0;
 }
 
 /* Colonne gauche */
@@ -32,7 +33,6 @@
 
 /* Colonne droite */
 .connexion__illustration {
-    max-width: 720px;
     background: var(--couleur-surface-1);
 }
 
