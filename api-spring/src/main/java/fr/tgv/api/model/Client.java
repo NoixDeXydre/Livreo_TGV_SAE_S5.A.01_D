@@ -27,12 +27,12 @@ public class Client {
             throw new IllegalArgumentException("L'adresse ne peut pas être vide");
         }
 
-        this.id = id;
-        this.nom = nom;
-        this.adresse = adresse;
+        setId(id);
+        setNom(nom);
+        setAdresse(adresse);
         try {
-            this.longitude = Double.parseDouble(longitude);
-            this.latitude = Double.parseDouble(latitude);
+            setLongitude(Double.parseDouble(longitude));
+            setLatitude(Double.parseDouble(latitude));
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Les coordonnées sont incorrectes");
         }
