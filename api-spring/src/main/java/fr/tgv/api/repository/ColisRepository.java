@@ -1,7 +1,7 @@
 package fr.tgv.api.repository;
 
 import fr.tgv.api.model.Colis;
-import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ColisRepository extends MongoRepository<Colis, String> {
+public interface ColisRepository extends JpaRepository<Colis, String> {
 }
