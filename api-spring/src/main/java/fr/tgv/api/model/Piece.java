@@ -10,15 +10,25 @@ public class Piece {
     private String id;
 
     private double poids;
-    private String etat;
 
     public Piece() {
     }
 
-    public Piece(String id, double poids, String etat) {
-        this.id = id;
-        this.poids = poids;
-        this.etat = etat;
+    public Piece(String id, String poidsString, String etat) {
+        double poids;
+
+        try {
+            poids = Double.parseDouble(poidsString);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("La valeur du poids est incorrect");
+        }
+
+        if(poids <= 0.0) {
+            throw new IllegalArgumentException("Le poids de la pièce doit être supérieur à 0");
+        }
+
+        setId(id);
+        setPoids(poids);
     }
 
     public String getId() {
@@ -35,13 +45,5 @@ public class Piece {
 
     public void setPoids(double poids) {
         this.poids = poids;
-    }
-
-    public String getEtat() {
-        return etat;
-    }
-
-    public void setEtat(String etat) {
-        this.etat = etat;
     }
 }
