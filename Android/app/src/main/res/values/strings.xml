@@ -29,7 +29,6 @@
     <string name="statut_en_ligne">En ligne · synchronisée à %1$s</string>
     <string name="statut_accueil_hors_ligne">Hors ligne · données enregistrées sur la tablette</string>
     <string name="bandeau_hors_ligne">&lt;b&gt;Hors ligne.&lt;/b&gt; Vous travaillez sur les données enregistrées sur la tablette le %1$s.</string>
-    <string name="ecran_a_venir">Écran pas encore développé.</string>
     <string name="synchro_a_venir">Synchronisation pas encore branchée au serveur.</string>
 
     <!-- Colis à livrer (onglets Colis et Clients) -->
@@ -172,5 +171,80 @@
         <item>+17 km · décharger C-05, C-04</item>
         <item>+19 km · décharger C-03, C-02, C-01</item>
         <item>+14 km</item>
+    </string-array>
+
+    <!-- Étape en cours (maquette 12) -->
+    <string name="etape_prochain">Prochain arrêt</string>
+    <string name="etape_itineraire">Itinéraire</string>
+    <string name="etape_decharger">À décharger ici (haut de la pile)</string>
+    <string name="etape_arrive">Je suis arrivé</string>
+    <!-- Bouchon : contenu de la maquette (3e arrêt de la boucle) -->
+    <string name="bouchon_etape_titre">Étape 3 sur 5</string>
+    <string name="bouchon_etape_client">Métallerie Dupuy</string>
+    <string name="bouchon_etape_adresse">14 rue des Forges</string>
+    <string name="bouchon_etape_trajet">14 rue des Forges · 22 km depuis Garage Fabre</string>
+    <string name="bouchon_etape_colis1_code">C-07</string>
+    <string name="bouchon_etape_colis1_pieces">2 pièces</string>
+    <string name="bouchon_etape_colis1_poids">470 kg</string>
+    <string name="bouchon_etape_colis2_code">C-06</string>
+    <string name="bouchon_etape_colis2_pieces">3 pièces</string>
+    <string name="bouchon_etape_colis2_poids">510 kg</string>
+    <string name="bouchon_etape_livres">Livrés : Serres Maury, Garage Fabre</string>
+    <string name="bouchon_etape_ensuite">Ensuite : Chaudronnerie Bastide · 2 colis</string>
+
+    <!-- Bon de livraison (maquette 13) -->
+    <string name="titre_bon">Bon de livraison</string>
+    <string name="bon_colis_remis">Colis remis</string>
+    <string name="bon_reception">Réception</string>
+    <string name="bon_conforme">Conforme</string>
+    <string name="bon_avec_reserves">Avec réserves</string>
+    <string name="bon_reserves_label">Réserves du client</string>
+    <string name="bon_reserves_hint">Ex. : emballage abîmé, pièce manquante…</string>
+    <string name="bon_commentaire">Commentaire sur la livraison (facultatif)</string>
+    <string name="bon_commentaire_hint">Ex. : livré au quai n° 2, accès par l’arrière…</string>
+    <string name="bon_info_hors_ligne">Sans réseau, le bon est enregistré sur la tablette puis envoyé automatiquement au retour de la connexion.</string>
+    <string name="bon_valider">Valider la livraison</string>
+    <!-- Bouchon : contenu de la maquette (le client et les poids reprennent ceux de l'étape) -->
+    <string name="bouchon_bon_reference">BL-0103 · jeudi 1 oct. · 14 rue des Forges</string>
+    <string name="bouchon_bon_colis1"><b>C-07</b> · 2 pièces</string>
+    <string name="bouchon_bon_colis2"><b>C-06</b> · 3 pièces</string>
+
+    <!-- Fin de tournée (maquette 14) -->
+    <string name="titre_fin">Fin de tournée</string>
+    <string name="fin_clients">clients livrés</string>
+    <string name="fin_colis">colis remis</string>
+    <string name="fin_km">parcourus</string>
+    <string name="fin_reserves">bon avec réserves</string>
+    <string name="fin_bons">Bons de livraison</string>
+    <string name="fin_retour_accueil">Retour à l’accueil</string>
+    <!-- Bouchon : contenu de la maquette -->
+    <string name="bouchon_fin_titre">Tournée du jeudi 1 octobre terminée</string>
+    <string name="bouchon_fin_clients">5 / 5</string>
+    <string name="bouchon_fin_colis">9 / 9</string>
+    <string name="bouchon_fin_reserves">1</string>
+    <string name="bouchon_fin_bons_envoyes">4 bons envoyés au serveur</string>
+    <string name="bouchon_fin_bons_attente">1 bon en attente d’envoi</string>
+    <string name="bouchon_fin_bons_attente_detail">Chaudronnerie Bastide · validé hors ligne</string>
+
+    <!-- Version tablette (layout-sw600dp, maquettes T02 à T13) -->
+    <string name="tab_question">Que voulez-vous faire ?</string>
+    <string name="tab_points_depart">Points de départ disponibles</string>
+    <string name="tab_bouton_planifier"><b>Planifier la tournée</b>\nOrdre manuel ou calcul optimisé</string>
+    <string name="tab_algorithme">algorithme · 0,4 s</string>
+    <string name="tab_detail_position">Position</string>
+    <string name="tab_detail_pieces">Pièces</string>
+    <!-- Bouchon : contenu des maquettes tablette -->
+    <string name="bouchon_tab_bouton_colis"><b>Colis et points de livraison</b>\n9 colis · 5 clients · 2 points de départ</string>
+    <string name="bouchon_tab_points">Atelier principal, Atelier n° 2</string>
+    <string name="bouchon_tab_bons">0</string>
+    <string name="bouchon_tab_algo">Exacte</string>
+    <string name="bouchon_tab_detail_pieces">3 pièces</string>
+    <string name="bouchon_etape_sous_titre">Tournée du jeudi 1 octobre · départ Atelier principal</string>
+    <string-array name="bouchon_etape_progression">
+        <item>1. Serres Maury · livré</item>
+        <item>2. Garage Fabre · livré</item>
+        <item>3. Métallerie Dupuy · en cours</item>
+        <item>4. Chaudronnerie Bastide · 2 colis</item>
+        <item>5. Scierie Combes · 3 colis</item>
     </string-array>
 </resources>

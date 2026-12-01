@@ -39,8 +39,16 @@ public class ColisViewHolder extends RecyclerView.ViewHolder {
         textePoids.setText(itemView.getContext().getString(R.string.poids_kg,
                 String.format(Locale.FRANCE, "%,d", colis.getPoidsKg())));
 
-        // Clic sur la carte : ouvre le détail du colis (écran 05)
-        itemView.setOnClickListener(v -> v.getContext().startActivity(
-                new Intent(v.getContext(), DetailColisActivity.class)));
+        /*
+         * Clic sur la carte :
+         * - si le volet "detail" n'existe pas (téléphone), on ouvre DetailColisActivity ;
+         * - s'il existe (tablette, layout-sw600dp), le détail est déjà affiché à droite.
+         *   Contenu en dur pour l'instant : il n'y a rien à mettre à jour.
+         */
+        itemView.setOnClickListener(v -> {
+            if (v.getRootView().findViewById(R.id.detail) == null) {
+                v.getContext().startActivity(new Intent(v.getContext(), DetailColisActivity.class));
+            }
+        });
     }
 }

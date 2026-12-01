@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Détail d'un colis sur tablette (maquette T03, volet de droite), dossier layout-sw600dp.
+     Même fragment (DetailColisFragment) que sur téléphone : Android choisit ce fichier
+     sur tablette. Titre "Colis C-06" et poids, puis 2 cartes côte à côte (Chargement,
+     Client) et le tableau des pièces.
+     Vue seule : le contenu vient des chaînes "bouchon_..." de strings.xml. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="36dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="36dp"
+        android:paddingBottom="28dp">
+
+        <!-- Titre : le colis détaillé et son poids -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/titre_detail_colis"
+                android:textColor="@color/texte"
+                android:textSize="32sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bouchon_detail_poids"
+                android:textColor="@color/texte"
+                android:textSize="32sp" />
+        </LinearLayout>
+
+        <!-- 2 cartes côte à côte : Chargement et Client -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/blanc"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/onglet_chargement"
+                        android:textColor="@color/brique"
+                        android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/tab_detail_position"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/bouchon_detail_position"
+                        android:textColor="@color/texte"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/tab_detail_pieces"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/bouchon_tab_detail_pieces"
+                        android:textColor="@color/texte"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/detail_commande"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/bouchon_detail_commande"
+                        android:textColor="@color/texte"
+                        android:textSize="15sp" />
+                </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/blanc"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/detail_client"
+                        android:textColor="@color/brique"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/bouchon_detail_client"
+                        android:textColor="@color/texte"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/bouchon_detail_adresse"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="15sp" />
+
+                    <!-- Bouton à la taille de son texte, aligné à gauche (maquette) -->
+                    <Button
+                        style="@style/Bouton.Livreo.Tonal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/detail_voir_carte"
+                        app:icon="@android:drawable/ic_menu_mapmode" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Carte 3 : pièces emballées -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/blanc"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/detail_pieces"
+                    android:textColor="@color/brique"
+                    android:textSize="14sp" />
+
+                <!-- stretchColumns="1" : la désignation prend la place restante
+                     showDividers="middle" : un trait entre chaque ligne -->
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:divider="@drawable/separateur_ligne"
+                    android:showDividers="middle"
+                    android:stretchColumns="1">
+
+                    <!-- En-tête -->
+                    <TableRow
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp">
+
+                        <TextView
+                            android:fontFamily="sans-serif-medium"
+                            android:paddingStart="0dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/detail_col_numero"
+                            android:textColor="@color/texte_secondaire"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:fontFamily="sans-serif-medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/detail_col_designation"
+                            android:textColor="@color/texte_secondaire"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="end"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/detail_col_poids"
+                            android:textColor="@color/texte_secondaire"
+                            android:textSize="14sp" />
+                    </TableRow>
+
+                    <TableRow
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:paddingStart="0dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/bouchon_piece1_numero"
+                            android:textColor="@color/texte"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/bouchon_piece1_designation"
+                            android:textColor="@color/texte"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:gravity="end"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/bouchon_piece1_poids"
+                            android:textColor="@color/texte"
+                            android:textSize="14sp" />
+                    </TableRow>
+
+                    <TableRow
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:paddingStart="0dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/bouchon_piece2_numero"
+                            android:textColor="@color/texte"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/bouchon_piece2_designation"
+                            android:textColor="@color/texte"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:gravity="end"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/bouchon_piece2_poids"
+                            android:textColor="@color/texte"
+                            android:textSize="14sp" />
+                    </TableRow>
+
+                    <TableRow
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:paddingStart="0dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/bouchon_piece3_numero"
+                            android:textColor="@color/texte"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/bouchon_piece3_designation"
+                            android:textColor="@color/texte"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:gravity="end"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/bouchon_piece3_poids"
+                            android:textColor="@color/texte"
+                            android:textSize="14sp" />
+                    </TableRow>
+                </TableLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

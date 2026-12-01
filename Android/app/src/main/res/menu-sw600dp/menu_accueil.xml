@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu de l'accueil sur tablette (maquette T02) : la Toolbar est assez large pour
+     afficher Synchroniser et Paramètres avec leur texte (withText). Mêmes id que menu/. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_synchroniser"
+        android:icon="@drawable/ic_synchroniser"
+        android:title="@string/menu_synchroniser"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_parametres"
+        android:icon="@drawable/ic_parametres"
+        android:title="@string/menu_parametres"
+        app:showAsAction="ifRoom|withText" />
+
+    <item
+        android:id="@+id/action_deconnecter"
+        android:title="@string/menu_deconnecter"
+        app:showAsAction="never" />
+</menu>

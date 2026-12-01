@@ -15,6 +15,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.android.livreo.donnees.BouchonDonnees;
 import com.android.livreo.modele.Tournee;
+import com.android.livreo.utils.EcranUtils;
 
 import java.util.Locale;
 
@@ -28,6 +29,7 @@ public class AccueilActivity extends AppCompatActivity {
         setContentView(R.layout.activity_accueil);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        EcranUtils.descendreSousBarreEtat(toolbar);
 
         tournee = BouchonDonnees.chargerTournee();
         afficherTournee();
@@ -35,11 +37,18 @@ public class AccueilActivity extends AppCompatActivity {
 
         findViewById(R.id.boutonVoirColis).setOnClickListener(
                 v -> ouvrirColis(ColisActivity.ONGLET_COLIS));
-        findViewById(R.id.boutonVoirClients).setOnClickListener(
-                v -> ouvrirColis(ColisActivity.ONGLET_CLIENTS));
+        /*
+         * Sur tablette (layout-sw600dp), colis et points de livraison sont réunis
+         * dans un seul bouton : boutonVoirClients n'existe pas, findViewById renvoie null.
+         */
+        View boutonVoirClients = findViewById(R.id.boutonVoirClients);
+        if (boutonVoirClients != null) {
+            boutonVoirClients.setOnClickListener(v -> ouvrirColis(ColisActivity.ONGLET_CLIENTS));
+        }
         findViewById(R.id.boutonPlanifier).setOnClickListener(
                 v -> startActivity(new Intent(this, PlanifActivity.class)));
-        findViewById(R.id.boutonDemarrer).setOnClickListener(v -> ecranAVenir());
+        findViewById(R.id.boutonDemarrer).setOnClickListener(
+                v -> startActivity(new Intent(this, EtapeActivity.class)));
     }
 
     private void afficherTournee() {
@@ -112,9 +121,5 @@ public class AccueilActivity extends AppCompatActivity {
         Intent intention = new Intent(this, ColisActivity.class);
         intention.putExtra(ColisActivity.EXTRA_ONGLET, onglet);
         startActivity(intention);
-    }
-
-    private void ecranAVenir() {
-        Toast.makeText(this, R.string.ecran_a_venir, Toast.LENGTH_SHORT).show();
     }
 }

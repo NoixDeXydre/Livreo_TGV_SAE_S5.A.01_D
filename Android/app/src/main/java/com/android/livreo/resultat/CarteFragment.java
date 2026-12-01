@@ -25,30 +25,54 @@ import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.CopyrightOverlay;
 import org.osmdroid.views.overlay.Marker;
+import org.osmdroid.views.overlay.Overlay;
 import org.osmdroid.views.overlay.Polyline;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
- * Onglet Carte : la boucle sur une carte OpenStreetMap (bibliothèque osmdroid, hors cours).
+ * Carte OpenStreetMap de la boucle (bibliothèque osmdroid, hors cours).
  * Marqueurs : pastille A = départ, pastilles 1 à 5 = arrêts ; la ligne bleue relie les arrêts
  * dans l'ordre.
+ *
+ * Fragment utilisé :
+ * - sur téléphone, comme onglet Carte du résultat (ViewPager2) ;
+ * - sur tablette, comme volet de droite (fragment statique) de la planification,
+ *   du résultat et de l'étape en cours.
+ * Les activités le règlent avec afficherOrdre, masquerEncart et marquerEtapeEnCours.
  */
 public class CarteFragment extends Fragment {
 
     /** Bouchon : positions inventées autour de Rodez (les adresses du bouchon sont fictives). */
     private static final GeoPoint ATELIER = new GeoPoint(44.3500, 2.5750);
-    private static final GeoPoint[] ARRETS = {
-            new GeoPoint(44.4310, 2.6758),   // 1. Serres Maury
-            new GeoPoint(44.3860, 2.8270),   // 2. Garage Fabre
-            new GeoPoint(44.2420, 2.8018),   // 3. Métallerie Dupuy
-            new GeoPoint(44.2060, 2.6506),   // 4. Chaudronnerie Bastide
-            new GeoPoint(44.2780, 2.4994)    // 5. Scierie Combes
+    private static final String[] NOMS = {
+            "Serres Maury", "Garage Fabre", "Métallerie Dupuy",
+            "Chaudronnerie Bastide", "Scierie Combes"
     };
+    private static final GeoPoint[] POSITIONS = {
+            new GeoPoint(44.4310, 2.6758),   // Serres Maury
+            new GeoPoint(44.3860, 2.8270),   // Garage Fabre
+            new GeoPoint(44.2420, 2.8018),   // Métallerie Dupuy
+            new GeoPoint(44.2060, 2.6506),   // Chaudronnerie Bastide
+            new GeoPoint(44.2780, 2.4994)    // Scierie Combes
+    };
+
+    /*
+     * Réglages demandés par l'activité. Ils sont mémorisés ici, car l'activité peut les
+     * donner avant que la vue de la carte existe : ils sont appliqués dans onCreateView.
+     */
+    /** Ordre de passage affiché ; par défaut celui de la boucle proposée. */
+    private List<String> ordre = new ArrayList<>(Arrays.asList(NOMS));
+    private boolean encartVisible = true;
+    /** Numéro de l'étape en cours (pastille brique), 0 = aucune. */
+    private int etapeEnCours = 0;
 
     private MapView carte;
     private Polyline boucle;
+    /** Ligne et marqueurs dessinés, pour pouvoir les effacer avant de redessiner. */
+    private final List<Overlay> dessins = new ArrayList<>();
 
     public static CarteFragment newInstance() {
         return new CarteFragment();
@@ -75,6 +99,7 @@ public class CarteFragment extends Fragment {
         carte.getController().setZoom(11.0);
         carte.getController().setCenter(ATELIER);
 
+        vue.findViewById(R.id.encartCarte).setVisibility(encartVisible ? View.VISIBLE : View.GONE);
         dessinerBoucle();
         carte.getOverlays().add(new CopyrightOverlay(contexte));
 
@@ -88,16 +113,46 @@ public class CarteFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         carte.onDetach();
+        carte = null;
+    }
+
+    /** Affiche les arrêts dans l'ordre donné (noms des clients). */
+    public void afficherOrdre(List<String> nouvelOrdre) {
+        ordre = new ArrayList<>(nouvelOrdre);
+        redessiner();
+    }
+
+    /** Cache l'encart de résumé du haut (inutile hors de l'écran Résultat). */
+    public void masquerEncart() {
+        encartVisible = false;
+        if (getView() != null) {
+            getView().findViewById(R.id.encartCarte).setVisibility(View.GONE);
+        }
+    }
+
+    /** Met en évidence l'étape en cours (pastille brique au lieu de bleue). */
+    public void marquerEtapeEnCours(int numero) {
+        etapeEnCours = numero;
+        redessiner();
+    }
+
+    /** Redessine la boucle si la carte existe déjà (sinon onCreateView s'en chargera). */
+    private void redessiner() {
+        if (carte != null) {
+            dessinerBoucle();
+            carte.invalidate();
+        }
     }
 
     /** Ligne bleue A → 1 → … → 5 → A, puis un marqueur par point. */
     private void dessinerBoucle() {
-        String[] etapes = getResources().getStringArray(R.array.bouchon_boucle_etapes);
+        carte.getOverlays().removeAll(dessins);
+        dessins.clear();
 
         List<GeoPoint> points = new ArrayList<>();
         points.add(ATELIER);
-        for (GeoPoint arret : ARRETS) {
-            points.add(arret);
+        for (String nom : ordre) {
+            points.add(positionDe(nom));
         }
         points.add(ATELIER);
 
@@ -105,31 +160,45 @@ public class CarteFragment extends Fragment {
         boucle.setPoints(points);
         boucle.getOutlinePaint().setColor(ContextCompat.getColor(requireContext(), R.color.bleu));
         boucle.getOutlinePaint().setStrokeWidth(10f);
-        carte.getOverlays().add(boucle);
+        dessins.add(boucle);
 
-        // etapes[0] = départ, etapes[1..5] = les 5 arrêts
-        ajouterMarqueur(ATELIER, etapes[0], creerPastille("A", true));
-        for (int i = 0; i < ARRETS.length; i++) {
-            ajouterMarqueur(ARRETS[i], etapes[i + 1], creerPastille(String.valueOf(i + 1), false));
+        String depart = getResources().getStringArray(R.array.bouchon_boucle_etapes)[0];
+        dessins.add(creerMarqueur(ATELIER, depart, creerPastille("A", R.color.texte, true)));
+        for (int i = 0; i < ordre.size(); i++) {
+            int numero = i + 1;
+            int couleur = numero == etapeEnCours ? R.color.brique : R.color.bleu;
+            dessins.add(creerMarqueur(positionDe(ordre.get(i)), numero + ". " + ordre.get(i),
+                    creerPastille(String.valueOf(numero), couleur, false)));
         }
+        // index 0 : sous la mention © OpenStreetMap, ajoutée en dernier
+        carte.getOverlays().addAll(0, dessins);
+    }
+
+    private GeoPoint positionDe(String nom) {
+        for (int i = 0; i < NOMS.length; i++) {
+            if (NOMS[i].equals(nom)) {
+                return POSITIONS[i];
+            }
+        }
+        return ATELIER;
     }
 
     /** Un toucher sur le marqueur affiche son titre (le nom du client). */
-    private void ajouterMarqueur(GeoPoint position, String titre, Drawable icone) {
+    private Marker creerMarqueur(GeoPoint position, String titre, Drawable icone) {
         Marker marqueur = new Marker(carte);
         marqueur.setPosition(position);
         marqueur.setTitle(titre);
         marqueur.setIcon(icone);
         // La pastille est centrée sur le point (pas de pointe comme l'icône par défaut)
         marqueur.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER);
-        carte.getOverlays().add(marqueur);
+        return marqueur;
     }
 
     /**
-     * Dessine une pastille comme sur la maquette : carré noir arrondi pour le départ,
-     * rond bleu pour un arrêt, contour blanc et texte blanc en gras au centre.
+     * Dessine une pastille comme sur la maquette : carré arrondi pour le départ,
+     * rond pour un arrêt, contour blanc et texte blanc en gras au centre.
      */
-    private Drawable creerPastille(String texte, boolean depart) {
+    private Drawable creerPastille(String texte, int couleurFond, boolean carre) {
         float densite = getResources().getDisplayMetrics().density;   // dp → pixels
         int taille = Math.round(32 * densite);
         float contour = 2.5f * densite;
@@ -142,10 +211,9 @@ public class CarteFragment extends Fragment {
         RectF exterieur = new RectF(0, 0, taille, taille);
         RectF interieur = new RectF(contour, contour, taille - contour, taille - contour);
         pinceau.setColor(Color.WHITE);
-        dessinerForme(toile, exterieur, depart, 7 * densite, pinceau);
-        pinceau.setColor(ContextCompat.getColor(requireContext(),
-                depart ? R.color.texte : R.color.bleu));
-        dessinerForme(toile, interieur, depart, 6 * densite, pinceau);
+        dessinerForme(toile, exterieur, carre, 7 * densite, pinceau);
+        pinceau.setColor(ContextCompat.getColor(requireContext(), couleurFond));
+        dessinerForme(toile, interieur, carre, 6 * densite, pinceau);
 
         // Texte centré horizontalement et verticalement
         pinceau.setColor(Color.WHITE);

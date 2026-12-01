@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Styles pour tablette (dossier values-sw600dp) : ils remplacent ceux de même nom
+     de values/themes.xml quand la plus petite largeur de l'écran est d'au moins 600 dp.
+     Les écrans non déclinés gardent leur layout téléphone, centré sur 600 dp de large. -->
+<resources>
+
+    <style name="LargeurContenu">
+        <item name="android:layout_width">600dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+    </style>
+
+    <!-- 568 dp = 600 dp moins les 16 dp de marge intérieure de chaque côté du contenu :
+         le bouton du bas est aligné sur les cartes -->
+    <style name="Bouton.Livreo.LargeurContenu">
+        <item name="android:layout_width">568dp</item>
+    </style>
+
+</resources>

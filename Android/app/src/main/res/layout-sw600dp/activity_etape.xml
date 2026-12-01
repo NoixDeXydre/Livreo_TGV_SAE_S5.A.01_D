@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Étape en cours sur tablette (maquette T13), dossier layout-sw600dp.
+     À gauche : prochain arrêt, Itinéraire, colis à décharger (mêmes vues et mêmes id que sur
+     téléphone), puis la progression de la tournée dans une ListView.
+     À droite : le fragment statique de la carte, avec l'étape en cours en couleur brique.
+     Vue seule : le contenu vient des chaînes "bouchon_etape_..." de strings.xml. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".EtapeActivity">
+
+    <!-- subtitle : sous-titre de la Toolbar, sous "Étape 3 sur 5" -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="@color/brique"
+        android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.Material3.Light"
+        app:subtitle="@string/bouchon_etape_sous_titre" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Volet de gauche : l'étape (480 dp comme sur la maquette) -->
+        <LinearLayout
+            android:layout_width="480dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/etape_prochain"
+                android:textAllCaps="true"
+                android:textColor="@color/texte_secondaire"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bouchon_etape_client"
+                android:textColor="@color/texte"
+                android:textSize="28sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bouchon_etape_trajet"
+                android:textColor="@color/texte_secondaire"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/boutonItineraire"
+                style="@style/Bouton.Livreo.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/etape_itineraire"
+                app:icon="@android:drawable/ic_menu_directions"
+                app:iconGravity="textStart" />
+
+            <!-- Colis à décharger chez ce client -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="@color/blanc"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/etape_decharger"
+                        android:textColor="@color/brique"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="56dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/bouchon_etape_colis1_code"
+                            android:textColor="@color/texte"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/bouchon_etape_colis1_pieces"
+                            android:textColor="@color/texte_secondaire"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/bouchon_etape_colis1_poids"
+                            android:textColor="@color/texte"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/separateur" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="56dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/bouchon_etape_colis2_code"
+                            android:textColor="@color/texte"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/bouchon_etape_colis2_pieces"
+                            android:textColor="@color/texte_secondaire"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/bouchon_etape_colis2_poids"
+                            android:textColor="@color/texte"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Progression de la tournée : 1 ligne par arrêt (remplie en Java).
+                 InconsistentLayout ignoré : cette liste n'existe que sur tablette. -->
+            <ListView
+                android:id="@+id/listeProgression"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="14dp"
+                android:layout_weight="1"
+                android:divider="@null"
+                tools:ignore="InconsistentLayout" />
+
+            <Button
+                android:id="@+id/boutonArrive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:text="@string/etape_arrive" />
+        </LinearLayout>
+
+        <!-- Volet de droite : fragment statique de la carte -->
+        <!-- InconsistentLayout ignoré : ce volet n'existe que sur tablette, c'est voulu
+             (l'activité teste sa présence). NestedWeights ignoré : impact négligeable ici. -->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/carte"
+            class="com.android.livreo.resultat.CarteFragment"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            tools:ignore="InconsistentLayout,NestedWeights" />
+    </LinearLayout>
+</LinearLayout>

@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fond"
     android:orientation="vertical"
     tools:context=".ParametresActivity">
 
@@ -23,8 +22,9 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
+        <!-- Largeur : tout l'écran sur téléphone, 600 dp centrés sur tablette (style LargeurContenu) -->
         <LinearLayout
-            android:layout_width="match_parent"
+            style="@style/LargeurContenu"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="12dp"

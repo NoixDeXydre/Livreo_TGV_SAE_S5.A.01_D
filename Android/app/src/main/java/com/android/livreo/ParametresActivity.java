@@ -7,6 +7,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import com.android.livreo.utils.EcranUtils;
+
 /**
  * Vue seule pour l'instant : le contenu est en dur dans le layout,
  * et le résultat du test de connexion est un bouchon.
@@ -19,6 +21,7 @@ public class ParametresActivity extends AppCompatActivity {
         setContentView(R.layout.activity_parametres);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        EcranUtils.descendreSousBarreEtat(toolbar);
         setTitle(R.string.titre_parametres);
         // Flèche retour dans la Toolbar (gérée par onSupportNavigateUp)
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

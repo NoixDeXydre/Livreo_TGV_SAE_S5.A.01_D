@@ -22,9 +22,12 @@ public class ArretAdapter extends RecyclerView.Adapter<ArretViewHolder> {
     private final List<Client> lesArrets;
     /** Sert à calculer le nombre et le poids des colis de chaque arrêt. */
     private final Tournee tournee;
+    /** Prévenu à chaque échange d'arrêts (l'activité, qui met la carte à jour sur tablette). */
+    private final ManuelFragment.EcouteurOrdre ecouteur;
 
-    public ArretAdapter(Tournee tournee) {
+    public ArretAdapter(Tournee tournee, ManuelFragment.EcouteurOrdre ecouteur) {
         this.tournee = tournee;
+        this.ecouteur = ecouteur;
         lesArrets = tournee.getClients();
     }
 
@@ -60,5 +63,6 @@ public class ArretAdapter extends RecyclerView.Adapter<ArretViewHolder> {
         Collections.swap(lesArrets, position, voisin);
         // Redessiner les 2 arrêts échangés (contenu, numéro et boutons grisés)
         notifyItemRangeChanged(Math.min(position, voisin), 2);
+        ecouteur.ordreModifie(lesArrets);
     }
 }

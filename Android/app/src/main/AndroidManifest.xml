@@ -49,6 +49,19 @@
         <activity
             android:name=".ResultatActivity"
             android:exported="false"/>
+
+        <activity
+            android:name=".EtapeActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".BonLivraisonActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
+
+        <activity
+            android:name=".FinTourneeActivity"
+            android:exported="false"/>
     </application>
 
 </manifest>

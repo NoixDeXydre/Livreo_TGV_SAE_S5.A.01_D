@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Planifier la tournée sur tablette (maquette T08), dossier layout-sw600dp.
+     À gauche : les mêmes onglets Manuel / Optimisé que sur téléphone (mêmes id).
+     À droite : le fragment statique de la carte, redessiné à chaque changement d'ordre. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".PlanifActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="@color/brique"
+        android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.Material3.Light" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Volet de gauche : onglets (480 dp comme sur la maquette) 
+             sur fond blanc, comme le volet de gauche des colis -->
+        <LinearLayout
+            android:layout_width="480dp"
+            android:layout_height="match_parent"
+            android:background="@color/blanc"
+            android:orientation="vertical">
+
+            <!-- Onglets sur fond blanc (comme le résultat tablette) : sur tablette,
+                 le bandeau brique s'arrête à la Toolbar, sur toute la largeur -->
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/onglets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/blanc"
+                app:tabIndicatorColor="@color/brique"
+                app:tabSelectedTextColor="@color/brique"
+                app:tabTextAppearance="@style/Onglet.Livreo"
+                app:tabTextColor="@color/texte_secondaire" />
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/pagination"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Volet de droite : fragment statique de la carte -->
+        <!-- InconsistentLayout ignoré : ce volet n'existe que sur tablette, c'est voulu
+             (l'activité teste sa présence). NestedWeights ignoré : impact négligeable ici. -->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/carte"
+            class="com.android.livreo.resultat.CarteFragment"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            tools:ignore="InconsistentLayout,NestedWeights" />
+    </LinearLayout>
+</LinearLayout>

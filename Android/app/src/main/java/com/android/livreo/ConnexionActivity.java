@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.android.livreo.donnees.BouchonDonnees;
+import com.android.livreo.utils.EcranUtils;
 
 public class ConnexionActivity extends AppCompatActivity {
 
@@ -17,6 +18,7 @@ public class ConnexionActivity extends AppCompatActivity {
         setContentView(R.layout.activity_connexion);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        EcranUtils.descendreSousBarreEtat(toolbar);
 
         // Le layout affiche "Serveur joignable" par défaut
         if (BouchonDonnees.HORS_LIGNE) {

@@ -16,6 +16,10 @@
         <item name="colorOnSurfaceVariant">@color/texte_secondaire</item>
         <item name="colorOutline">@color/contour</item>
 
+        <!-- Material 3 teinte les vues surélevées (cartes) avec colorPrimary : sans ça,
+             les cartes blanches paraîtraient rosées. Les maquettes les veulent blanches. -->
+        <item name="elevationOverlayEnabled">false</item>
+
         <!-- Style par défaut de tous les <Button> -->
         <item name="materialButtonStyle">@style/Bouton.Livreo</item>
     </style>
@@ -39,6 +43,18 @@
     <!-- Texte des boutons d'onglet, en majuscules comme sur les maquettes -->
     <style name="Onglet.Livreo" parent="TextAppearance.Material3.TitleSmall">
         <item name="android:textAllCaps">true</item>
+    </style>
+
+    <!-- Largeur du contenu des écrans non déclinés pour tablette (Connexion, Paramètres,
+         Bon de livraison, Fin de tournée) : tout l'écran sur téléphone.
+         Sur tablette, values-sw600dp/themes.xml remplace ces styles (600 dp centrés). -->
+    <style name="LargeurContenu">
+        <item name="android:layout_width">match_parent</item>
+    </style>
+
+    <!-- Même chose pour un bouton plein (hérite de Bouton.Livreo) -->
+    <style name="Bouton.Livreo.LargeurContenu">
+        <item name="android:layout_width">match_parent</item>
     </style>
 
 </resources>

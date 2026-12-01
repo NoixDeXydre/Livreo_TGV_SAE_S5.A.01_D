@@ -5,7 +5,6 @@
     android:id="@+id/racine"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fond"
     android:orientation="vertical"
     tools:context=".AccueilActivity">
 
@@ -207,13 +206,15 @@
                 android:layout_marginTop="16dp"
                 android:text="@string/bouton_voir_colis" />
 
+            <!-- InconsistentLayout ignoré : sur tablette, ce bouton est réuni avec celui des colis -->
             <Button
                 android:id="@+id/boutonVoirClients"
                 style="@style/Bouton.Livreo.Tonal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="@string/bouton_voir_clients" />
+                android:text="@string/bouton_voir_clients"
+                tools:ignore="InconsistentLayout" />
 
             <Button
                 android:id="@+id/boutonPlanifier"

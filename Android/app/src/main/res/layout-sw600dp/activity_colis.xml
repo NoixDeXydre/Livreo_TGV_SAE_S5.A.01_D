@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colis à livrer sur tablette (maquette T03), dossier layout-sw600dp.
+     Deux volets côte à côte (LinearLayout horizontal) :
+     - à gauche, la liste : mêmes onglets Colis / Clients (TabLayout + ViewPager2) et mêmes id
+       que sur téléphone, donc ColisActivity n'a pas besoin d'être modifiée ;
+     - à droite, le fragment statique du détail (même fragment que DetailColisActivity).
+     Un clic sur un colis ne lance pas DetailColisActivity quand le volet "detail" existe. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ColisActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="@color/brique"
+        android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.Material3.Light" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Volet de gauche : la liste sur fond blanc (440 dp comme sur la maquette) -->
+        <LinearLayout
+            android:layout_width="440dp"
+            android:layout_height="match_parent"
+            android:background="@color/blanc"
+            android:orientation="vertical">
+
+            <!-- Onglets sur fond blanc (comme le résultat tablette) : sur tablette,
+                 le bandeau brique s'arrête à la Toolbar, sur toute la largeur -->
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/onglets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/blanc"
+                app:tabIndicatorColor="@color/brique"
+                app:tabSelectedTextColor="@color/brique"
+                app:tabTextAppearance="@style/Onglet.Livreo"
+                app:tabTextColor="@color/texte_secondaire" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/separateur" />
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/pagination"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="@color/separateur" />
+
+        <!-- Volet de droite : fragment statique du détail -->
+        <!-- InconsistentLayout ignoré : ce volet n'existe que sur tablette, c'est voulu
+             (l'activité teste sa présence). NestedWeights ignoré : impact négligeable ici. -->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/detail"
+            class="com.android.livreo.colis.DetailColisFragment"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            tools:ignore="InconsistentLayout,NestedWeights" />
+    </LinearLayout>
+</LinearLayout>

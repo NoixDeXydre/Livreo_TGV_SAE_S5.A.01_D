@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tournée proposée sur tablette (maquette T11), dossier layout-sw600dp.
+     Toolbar + résumé (avec l'algorithme en plus).
+     À gauche : onglets Chargement / Boucle (2 pages seulement) et la barre du bas.
+     À droite : le fragment statique de la carte, toujours visible (plus d'onglet Carte).
+     Mêmes id que sur téléphone : ResultatActivity détecte la tablette grâce au fragment "carte". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ResultatActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="@color/brique"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.Material3.Light" />
+
+    <!-- Résumé : distance, arrêts, départ, algorithme (même fond que la Toolbar) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/brique"
+        android:baselineAligned="false"
+        android:elevation="4dp"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bouchon_planif_distance"
+                android:textColor="@color/blanc"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/resultat_distance"
+                android:textColor="@color/blanc_85"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bouchon_resultat_arrets"
+                android:textColor="@color/blanc"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/resultat_arrets"
+                android:textColor="@color/blanc_85"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.4"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/atelier_principal"
+                android:textColor="@color/blanc"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/resultat_depart"
+                android:textColor="@color/blanc_85"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.2"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bouchon_tab_algo"
+                android:textColor="@color/blanc"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_algorithme"
+                android:textColor="@color/blanc_85"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Volet de gauche : onglets + barre du bas (520 dp comme sur la maquette) 
+             sur fond blanc, comme le volet de gauche des colis -->
+        <LinearLayout
+            android:layout_width="520dp"
+            android:layout_height="match_parent"
+            android:background="@color/blanc"
+            android:orientation="vertical">
+
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/onglets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/blanc"
+                app:tabIndicatorColor="@color/brique"
+                app:tabSelectedTextColor="@color/brique"
+                app:tabTextAppearance="@style/Onglet.Livreo"
+                app:tabTextColor="@color/texte_secondaire" />
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/pagination"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Barre du bas. ButtonStyle ignoré : la maquette veut des boutons pleins -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/blanc"
+                android:elevation="8dp"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                tools:ignore="ButtonStyle">
+
+                <Button
+                    android:id="@+id/boutonModifier"
+                    style="@style/Bouton.Livreo.Tonal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/resultat_modifier" />
+
+                <Button
+                    android:id="@+id/boutonValider"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1.6"
+                    android:text="@string/resultat_valider" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Volet de droite : fragment statique de la carte -->
+        <!-- InconsistentLayout ignoré : ce volet n'existe que sur tablette, c'est voulu
+             (l'activité teste sa présence). NestedWeights ignoré : impact négligeable ici. -->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/carte"
+            class="com.android.livreo.resultat.CarteFragment"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            tools:ignore="InconsistentLayout,NestedWeights" />
+    </LinearLayout>
+</LinearLayout>

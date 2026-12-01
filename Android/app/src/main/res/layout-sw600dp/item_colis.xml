@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Une ligne de la liste des colis sur tablette (maquette T03), dossier layout-sw600dp :
+     ligne plate sur fond blanc, séparée de la suivante par un trait (pas de carte).
+     Mêmes id que item_colis.xml du téléphone : ColisViewHolder ne change pas. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="66dp"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:id="@+id/texteCode"
+            android:layout_width="48dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/texte"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="C-01" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/texteClient"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texte"
+                android:textSize="15sp"
+                tools:text="Scierie Combes" />
+
+            <TextView
+                android:id="@+id/textePieces"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texte_secondaire"
+                android:textSize="13sp"
+                tools:text="4 pièces" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textePoids"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/texte"
+            android:textSize="15sp"
+            tools:text="820 kg" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/separateur" />
+</LinearLayout>

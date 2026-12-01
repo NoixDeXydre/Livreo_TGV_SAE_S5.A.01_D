@@ -9,6 +9,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.android.livreo.colis.AdaptateurOngletsColis;
 import com.android.livreo.donnees.BouchonDonnees;
 import com.android.livreo.modele.Tournee;
+import com.android.livreo.utils.EcranUtils;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
@@ -28,6 +29,7 @@ public class ColisActivity extends AppCompatActivity {
         setContentView(R.layout.activity_colis);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        EcranUtils.descendreSousBarreEtat(toolbar);
         setTitle(R.string.titre_colis);
         // Flèche retour dans la Toolbar (gérée par onSupportNavigateUp)
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
