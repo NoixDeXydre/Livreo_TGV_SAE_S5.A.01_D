@@ -1,7 +1,6 @@
 package fr.tgv.api.service;
 
 import fr.tgv.api.model.Colis;
-import fr.tgv.api.model.Piece;
 import fr.tgv.api.model.Tournee;
 import fr.tgv.api.repository.ColisRepository;
 import fr.tgv.api.repository.PieceRepository;
@@ -54,25 +53,11 @@ public class ChargementService {
     }
 
     private double calculerPoidsColis(String colisId) {
-
-        Colis colis = colisRepository.findById(colisId)
+        // TODO : passer en Long quand Tournee sera migrée
+        Colis colis = colisRepository.findById(Long.valueOf(colisId))
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Colis introuvable"));
 
-        double poidsTotal = 0;
-
-        if (colis.getPiecesIds() == null) {
-            return poidsTotal;
-        }
-
-        for (String pieceId : colis.getPiecesIds().keySet()) {
-            Piece piece = pieceRepository.findById(pieceId)
-                    .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.NOT_FOUND, "Pièce introuvable"));
-
-            poidsTotal += piece.getPoids();
-        }
-
-        return poidsTotal;
+        return colis.getPoidsG() != null ? colis.getPoidsG() : 0;
     }
 }

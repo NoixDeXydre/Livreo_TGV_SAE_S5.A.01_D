@@ -1,5 +1,6 @@
 package fr.tgv.api.controller;
 
+import fr.tgv.api.dto.ColisRequest;
 import fr.tgv.api.model.Colis;
 import fr.tgv.api.service.ColisService;
 import org.springframework.http.ResponseEntity;
@@ -19,59 +20,46 @@ public class ColisController {
         this.colisService = colisService;
     }
 
-    @PostMapping
-    public ResponseEntity<List<Colis>> getColisByCommande(@RequestBody String idCommande) {
+    @GetMapping("/commande/{idCommande}")
+    public ResponseEntity<List<Colis>> getColisByCommande(@PathVariable Long idCommande) {
         return ResponseEntity.ok(colisService.getColisByCommande(idCommande));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Colis> getColisById(@PathVariable String id) {
+    public ResponseEntity<Colis> getColisById(@PathVariable Long id) {
         Colis colis = colisService.getColisById(id);
-
-        if (colis != null) {
-            return ResponseEntity.ok(colis);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return colis != null ? ResponseEntity.ok(colis) : ResponseEntity.notFound().build();
     }
 
-    @PutMapping("/addColis")
-    public ResponseEntity<Colis> createColis(@RequestBody Colis colis) {
+    @PostMapping
+    public ResponseEntity<Colis> createColis(@RequestBody ColisRequest req) {
         try {
-            Colis colisCree = colisService.createColis(colis);
-
+            Colis colisCree = colisService.createColis(req);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
+                    .path("/{id}")
                     .buildAndExpand(colisCree.getId())
                     .toUri();
-
-            return ResponseEntity.created(location).build();
+            return ResponseEntity.created(location).body(colisCree);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();
         }
     }
 
-    @PatchMapping("updateColis/{id}")
-    public ResponseEntity<Colis> updateColis(@PathVariable String id, @RequestBody Colis colis) {
+    @PatchMapping("/{id}")
+    public ResponseEntity<Colis> updateColis(@PathVariable Long id, @RequestBody ColisRequest req) {
         try {
-            Colis clientModifie = colisService.updateColis(id, colis);
-
-            if (colis == null) {
-                return ResponseEntity.notFound().build();
-            }
-
-            return ResponseEntity.ok(clientModifie);
+            Colis colisModifie = colisService.updateColis(id, req);
+            return colisModifie != null ? ResponseEntity.ok(colisModifie) : ResponseEntity.notFound().build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();
         }
     }
 
-    @DeleteMapping("deleteColis/{id}")
-    public ResponseEntity<Colis> deleteColis(@PathVariable String id) {
-        if(colisService.deleteColis(id)) {
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteColis(@PathVariable Long id) {
+        return colisService.deleteColis(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 }
