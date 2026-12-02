@@ -2,11 +2,18 @@ package fr.tgv.api.model;
 
 import jakarta.persistence.*;
 
+import java.util.HashMap;
 import java.util.List;
 
 @Entity
 @Table(name = "colis")
 public class Colis {
+    public enum Etat {
+        EN_ATTENTE,
+        EN_PRODUCTION,
+        PRODUIT,
+        LIVRE
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -15,12 +22,12 @@ public class Colis {
 
     private String commandeId;
     private String clientId;
-    private List<String> piecesIds;
+    private HashMap<String, Etat> piecesIds;
 
     public Colis() {
     }
 
-    public Colis(String id, String commandeId, String clientId, List<String> piecesIds) {
+    public Colis(String id, String commandeId, String clientId, HashMap<String, Etat> piecesIds) {
         this.id = id;
         this.commandeId = commandeId;
         this.clientId = clientId;
@@ -51,11 +58,11 @@ public class Colis {
         this.clientId = clientId;
     }
 
-    public List<String> getPiecesIds() {
+    public HashMap<String, Etat> getPiecesIds() {
         return piecesIds;
     }
 
-    public void setPiecesIds(List<String> piecesIds) {
+    public void setPiecesIds(HashMap<String, Etat> piecesIds) {
         this.piecesIds = piecesIds;
     }
 }
