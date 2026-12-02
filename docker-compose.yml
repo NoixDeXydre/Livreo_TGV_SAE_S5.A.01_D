@@ -1,24 +1,25 @@
-version: "3.8"
-
 services:
-  
-  mongodb:
-    image: mongo:7.0
+  mysql:
+    image: mysql:8.4
     container_name: livreoDB
     restart: always
-
     ports:
-      - "27017:27017"
-
+      - "3306:3306"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: marcenac-citron
-      MONGO_INITDB_DATABASE: Livreo-db
-
+      MYSQL_DATABASE: livreo
+      MYSQL_USER: livreo
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: Europe/Paris
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
-      - mongodb_data:/data/db 
-      - ./init:/docker-entrypoint-initdb.d:ro
-      
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
   java-server:
     build:
       context: ./api-spring
@@ -28,9 +29,12 @@ services:
     ports:
       - "80:8080"
     depends_on:
-      - mongodb
+      mysql:
+        condition: service_healthy
     environment:
-      SPRING_MONGODB_URI: mongodb://admin:marcenac-citron@mongodb:27017/Livreo-db?authSource=admin
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/livreo?serverTimezone=Europe/Paris
+      SPRING_DATASOURCE_USERNAME: livreo
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
 
 volumes:
-  mongodb_data:
+  mysql_data:

@@ -1,15 +1,18 @@
 package fr.tgv.api.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Entity;
 
 import java.time.LocalDate;
 import java.util.List;
 
-@Document(collection = "tournees")
+@Entity
 public class Tournee {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String id;
 
     private LocalDate date;

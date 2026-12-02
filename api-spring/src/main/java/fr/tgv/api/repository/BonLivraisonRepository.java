@@ -1,7 +1,7 @@
 package fr.tgv.api.repository;
 
 import fr.tgv.api.model.BonLivraison;
-import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface BonLivraisonRepository extends MongoRepository<BonLivraison, String> {
+public interface BonLivraisonRepository extends JpaRepository<BonLivraison, String> {
 }

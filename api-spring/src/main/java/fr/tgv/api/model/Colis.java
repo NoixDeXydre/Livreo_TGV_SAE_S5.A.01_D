@@ -1,12 +1,14 @@
 package fr.tgv.api.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Entity;
 
 import java.util.HashMap;
 import java.util.List;
 
-@Document(collection = "colis")
+@Entity
 public class Colis {
     public enum Etat {
         EN_ATTENTE,
@@ -16,6 +18,7 @@ public class Colis {
     }
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String id;
 
     private String commandeId;

@@ -1,14 +1,13 @@
 package fr.tgv.api.repository;
 
 import fr.tgv.api.model.Colis;
-import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.ArrayList;
 
-public interface ColisRepository extends MongoRepository<Colis, String> {
-
+public interface ColisRepository extends JpaRepository<Colis, String> {
     /**
-     * Recherche du colis selon la commande
+     * Recherche des colis associés à une commande
      */
     ArrayList<Colis> findAllByIdCommande(String idCommande);
 }
