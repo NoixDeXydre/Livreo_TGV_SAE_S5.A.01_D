@@ -15,8 +15,8 @@ public class ColisService {
         this.colisRepository = colisRepository;
     }
 
-    public List<Colis> getAllColis() {
-        return colisRepository.findAll();
+    public List<Colis> getColisByCommande(String idCommande) {
+        return colisRepository.findAllByIdCommande(idCommande);
     }
 
     public Colis getColisById(String id) {
@@ -24,15 +24,34 @@ public class ColisService {
     }
 
     public Colis createColis(Colis colis) {
+        if (colis == null) {
+            throw new IllegalArgumentException("Le colis est invalide");
+        }
+
         return colisRepository.save(colis);
     }
 
     public Colis updateColis(String id, Colis colis) {
-        colis.setId(id);
+        if (colis == null) {
+            throw new IllegalArgumentException("Le colis est invalide");
+        }
+
+        /* On vérifie que le colis existe */
+        if (colisRepository.existsById(id)) {
+            return null;
+        }
+
         return colisRepository.save(colis);
     }
 
-    public void deleteColis(String id) {
-        colisRepository.deleteById(id);
+    public boolean deleteColis(String id) {
+        /* On vérifie que le client existe */
+        if (colisRepository.existsById(id)) {
+            /* Sinon, on renvoie une erreur */
+            colisRepository.deleteById(id);
+            return true;
+        } else {
+            return false;
+        }
     }
 }

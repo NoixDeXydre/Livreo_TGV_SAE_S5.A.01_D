@@ -3,22 +3,29 @@ package fr.tgv.api.model;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.util.HashMap;
 import java.util.List;
 
 @Document(collection = "colis")
 public class Colis {
+    public enum Etat {
+        EN_ATTENTE,
+        EN_PRODUCTION,
+        PRODUIT,
+        LIVRE
+    }
 
     @Id
     private String id;
 
     private String commandeId;
     private String clientId;
-    private List<String> piecesIds;
+    private HashMap<String, Etat> piecesIds;
 
     public Colis() {
     }
 
-    public Colis(String id, String commandeId, String clientId, List<String> piecesIds) {
+    public Colis(String id, String commandeId, String clientId, HashMap<String, Etat> piecesIds) {
         this.id = id;
         this.commandeId = commandeId;
         this.clientId = clientId;
@@ -49,11 +56,11 @@ public class Colis {
         this.clientId = clientId;
     }
 
-    public List<String> getPiecesIds() {
+    public HashMap<String, Etat> getPiecesIds() {
         return piecesIds;
     }
 
-    public void setPiecesIds(List<String> piecesIds) {
+    public void setPiecesIds(HashMap<String, Etat> piecesIds) {
         this.piecesIds = piecesIds;
     }
 }
