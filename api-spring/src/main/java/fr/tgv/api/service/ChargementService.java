@@ -65,7 +65,7 @@ public class ChargementService {
             return poidsTotal;
         }
 
-        for (String pieceId : colis.getPiecesIds()) {
+        for (String pieceId : colis.getPiecesIds().keySet()) {
             Piece piece = pieceRepository.findById(pieceId)
                     .orElseThrow(() -> new ResponseStatusException(
                             HttpStatus.NOT_FOUND, "Pièce introuvable"));
