@@ -1,5 +1,6 @@
 package fr.tgv.api.controller;
 
+import fr.tgv.api.model.vue.VueColis;
 import fr.tgv.api.dto.ColisDto;
 import fr.tgv.api.model.Colis;
 import fr.tgv.api.service.ColisService;
@@ -21,7 +22,7 @@ public class ColisController {
     }
 
     @GetMapping("/commande/{idCommande}")
-    public ResponseEntity<List<Colis>> getColisByCommande(@PathVariable Long idCommande) {
+    public ResponseEntity<List<VueColis>> getColisByCommande(@PathVariable Long idCommande) {
         return ResponseEntity.ok(colisService.getColisByCommande(idCommande));
     }
 
