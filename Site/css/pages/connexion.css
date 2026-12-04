@@ -17,7 +17,7 @@
 
 .connexion__principal,
 .connexion__illustration {
-    flex: 1 1 50%; /* 50/50 : changement de fond au centre de l'écran */
+    flex: 1 1 50%;
     min-width: 0;
 }
 
@@ -86,7 +86,6 @@
 
     /* 2.2 Formulaire */
     .revele {
-        /* backwards (et keyframes sans « to ») : aucun style résiduel sur le texte une fois fini */
         animation: revele 0.7s var(--courbe-sortie) backwards;
         animation-delay: calc(var(--revele-depart) + var(--i, 0) * var(--revele-pas));
     }
