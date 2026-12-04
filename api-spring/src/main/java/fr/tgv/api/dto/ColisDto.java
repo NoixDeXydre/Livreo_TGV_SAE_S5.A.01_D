@@ -1,10 +1,6 @@
 package fr.tgv.api.dto;
 
-/**
- * Corps des requêtes de création / modification d'un colis.
- */
-public record ColisRequest(
-        Long idCommande,
+public record ColisDto(
         Integer poidsG,
         Long idTournee,
         Integer positionPile,
