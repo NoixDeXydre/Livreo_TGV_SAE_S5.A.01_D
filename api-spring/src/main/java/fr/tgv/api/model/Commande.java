@@ -3,6 +3,8 @@ package fr.tgv.api.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "commande")
@@ -11,61 +13,21 @@ public class Commande {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_commande")
-    private String id;
+    private Long id;
 
-    private String pieceId;
-    private String clientId;
-    private double poids;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_client", nullable = false)
+    private Client client;
+
+    @Column(name = "date_commande")
+    private LocalDate dateCommande;
+
+    @Column(name = "date_prevue")
     private LocalDate datePrevue;
 
-    public Commande() {
-    }
+    @Column(name = "etat", length = 30)
+    private String etat;
 
-    public Commande(String id, String pieceId, String clientId, double poids, LocalDate datePrevue) {
-        this.id = id;
-        this.pieceId = pieceId;
-        this.clientId = clientId;
-        this.poids = poids;
-        this.datePrevue = datePrevue;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getPieceId() {
-        return pieceId;
-    }
-
-    public void setPieceId(String pieceId) {
-        this.pieceId = pieceId;
-    }
-
-    public String getClientId() {
-        return clientId;
-    }
-
-    public void setClientId(String clientId) {
-        this.clientId = clientId;
-    }
-
-    public double getPoids() {
-        return poids;
-    }
-
-    public void setPoids(double poids) {
-        this.poids = poids;
-    }
-
-    public LocalDate getDatePrevue() {
-        return datePrevue;
-    }
-
-    public void setDatePrevue(LocalDate datePrevue) {
-        this.datePrevue = datePrevue;
-    }
+    @OneToMany(mappedBy = "commande")
+    private List<Piece> pieces = new ArrayList<>();
 }

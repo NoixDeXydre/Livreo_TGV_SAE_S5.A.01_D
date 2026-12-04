@@ -3,6 +3,8 @@ package fr.tgv.api.model;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "lieu")
@@ -27,4 +29,13 @@ public class Lieu {
 
     @Column(name = "longitude", precision = 9, scale = 6)
     private BigDecimal longitude;
+
+    @OneToMany(mappedBy = "lieu")
+    private List<Client> clients = new ArrayList<>();
+
+    @OneToMany(mappedBy = "lieu")
+    private List<PointDepart> pointsDepart = new ArrayList<>();
+
+    @OneToMany(mappedBy = "lieu")
+    private List<Etape> etapes = new ArrayList<>();
 }

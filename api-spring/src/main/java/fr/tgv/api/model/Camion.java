@@ -2,6 +2,9 @@ package fr.tgv.api.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "camion")
 public class Camion {
@@ -20,4 +23,7 @@ public class Camion {
 
     @Column(name = "poids_max_g")
     private Integer poidsMaxG;
+
+    @OneToMany(mappedBy = "camion")
+    private List<Tournee> tournees = new ArrayList<>();
 }

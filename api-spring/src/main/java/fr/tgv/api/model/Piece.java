@@ -2,6 +2,8 @@ package fr.tgv.api.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "piece")
 public class Piece {
@@ -9,43 +11,27 @@ public class Piece {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_piece")
-    private String id;
+    private Long id;
 
-    private double poids;
+    @Column(name = "numero", length = 30)
+    private String numero;
 
-    public Piece() {
-    }
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_commande", nullable = false)
+    private Commande commande;
 
-    public Piece(String id, String poidsString, String etat) {
-        double poids;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "reference_article", nullable = false)
+    private Article article;
 
-        try {
-            poids = Double.parseDouble(poidsString);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("La valeur du poids est incorrect");
-        }
+    @Column(name = "etat", length = 20)
+    private String etat;
 
-        if(poids <= 0.0) {
-            throw new IllegalArgumentException("Le poids de la pièce doit être supérieur à 0");
-        }
+    @Column(name = "date_fabrication")
+    private LocalDateTime dateFabrication;
 
-        setId(id);
-        setPoids(poids);
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public double getPoids() {
-        return poids;
-    }
-
-    public void setPoids(double poids) {
-        this.poids = poids;
-    }
+    /* Null tant que la pièce n'est pas emballée */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_colis")
+    private Colis colis;
 }

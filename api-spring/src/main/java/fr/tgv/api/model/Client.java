@@ -2,6 +2,9 @@ package fr.tgv.api.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "client")
 public class Client {
@@ -9,74 +12,27 @@ public class Client {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_client")
-    private String id;
+    private Long id;
 
+    @Column(name = "nom", nullable = false, length = 100)
     private String nom;
-    private String adresse;
-    private Double latitude;
-    private Double longitude;
 
-    public Client() {
-    }
+    @Column(name = "prenom", length = 100)
+    private String prenom;
 
-    public Client(String id, String nom, String adresse, String longitude,
-                  String latitude) {
-        if (nom.isBlank()) {
-            throw new IllegalArgumentException("Le nom ne peut pas être vide");
-        }
+    @Column(name = "telephone", length = 20)
+    private String telephone;
 
-        if (adresse.isBlank()) {
-            throw new IllegalArgumentException("L'adresse ne peut pas être vide");
-        }
+    @Column(name = "email", length = 255)
+    private String email;
 
-        setId(id);
-        setNom(nom);
-        setAdresse(adresse);
-        try {
-            setLongitude(Double.parseDouble(longitude));
-            setLatitude(Double.parseDouble(latitude));
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Les coordonnées sont incorrectes");
-        }
-    }
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_lieu", nullable = false)
+    private Lieu lieu;
 
-    public String getId() {
-        return id;
-    }
+    @Column(name = "actif", nullable = false)
+    private boolean actif;
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getNom() {
-        return nom;
-    }
-
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    public String getAdresse() {
-        return adresse;
-    }
-
-    public void setAdresse(String adresse) {
-        this.adresse = adresse;
-    }
-
-    public Double getLatitude() {
-        return latitude;
-    }
-
-    public void setLatitude(Double latitude) {
-        this.latitude = latitude;
-    }
-
-    public Double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(Double longitude) {
-        this.longitude = longitude;
-    }
+    @OneToMany(mappedBy = "client")
+    private List<Commande> commandes = new ArrayList<>();
 }

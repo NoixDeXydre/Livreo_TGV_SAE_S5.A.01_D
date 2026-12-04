@@ -2,6 +2,9 @@ package fr.tgv.api.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "article")
 public class Article {
@@ -18,4 +21,7 @@ public class Article {
 
     @Column(name = "actif", nullable = false)
     private boolean actif;
+
+    @OneToMany(mappedBy = "article")
+    private List<Piece> pieces = new ArrayList<>();
 }

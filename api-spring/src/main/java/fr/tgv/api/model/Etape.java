@@ -2,6 +2,9 @@ package fr.tgv.api.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(
         name = "etape",
@@ -28,4 +31,7 @@ public class Etape {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_lieu", nullable = false)
     private Lieu lieu;
+
+    @OneToMany(mappedBy = "etape")
+    private List<Colis> colis = new ArrayList<>();
 }

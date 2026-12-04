@@ -2,7 +2,7 @@ package fr.tgv.api.model;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "bon_livraison")
@@ -10,52 +10,23 @@ public class BonLivraison {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_bon_livraison")
-    private String id;
+    @Column(name = "id_bon")
+    private Long id;
 
-    private String colisId;
-    private LocalDate dateLivraison;
-    private boolean valide;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_colis", nullable = false)
+    private Colis colis;
 
-    public BonLivraison() {
-    }
+    @Column(name = "date_heure_livraison")
+    private LocalDateTime dateHeureLivraison;
 
-    public BonLivraison(String id, String colisId, LocalDate dateLivraison, boolean valide) {
-        this.id = id;
-        this.colisId = colisId;
-        this.dateLivraison = dateLivraison;
-        this.valide = valide;
-    }
+    @Column(name = "date_reception")
+    private LocalDateTime dateReception;
 
-    public String getId() {
-        return id;
-    }
+    @Column(name = "commentaire", length = 200)
+    private String commentaire;
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getColisId() {
-        return colisId;
-    }
-
-    public void setColisId(String colisId) {
-        this.colisId = colisId;
-    }
-
-    public LocalDate getDateLivraison() {
-        return dateLivraison;
-    }
-
-    public void setDateLivraison(LocalDate dateLivraison) {
-        this.dateLivraison = dateLivraison;
-    }
-
-    public boolean isValide() {
-        return valide;
-    }
-
-    public void setValide(boolean valide) {
-        this.valide = valide;
-    }
+    /* Copie de l'adresse au moment de la livraison */
+    @Column(name = "adresse_livree", length = 255)
+    private String adresseLivree;
 }

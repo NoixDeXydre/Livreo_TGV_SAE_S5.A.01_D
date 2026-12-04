@@ -3,6 +3,7 @@ package fr.tgv.api.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -12,65 +13,39 @@ public class Tournee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_tournee")
-    private String id;
+    private Long id;
 
-    private LocalDate date;
+    @Column(name = "date_tournee", nullable = false)
+    private LocalDate dateTournee;
 
-    private List<String> colisIds;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_camion", nullable = false)
+    private Camion camion;
 
-    private List<String> ordreClientsIds;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_livreur")
+    private Utilisateur livreur;
 
-    private double distanceKm;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_point_depart", nullable = false)
+    private PointDepart pointDepart;
 
-    public Tournee() {
-    }
+    @Column(name = "etat", length = 20)
+    private String etat;
 
-    public Tournee(String id, LocalDate date, List<String> colisIds,
-                   List<String> ordreClientsIds, double distanceKm) {
-        this.id = id;
-        this.date = date;
-        this.colisIds = colisIds;
-        this.ordreClientsIds = ordreClientsIds;
-        this.distanceKm = distanceKm;
-    }
+    @Column(name = "algorithme", length = 20)
+    private String algorithme;
 
-    public String getId() {
-        return id;
-    }
+    @Column(name = "distance_totale_m")
+    private Integer distanceTotaleM;
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    /* Les étapes n'existent pas sans leur tournée */
+    @OneToMany(mappedBy = "tournee", cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    @OrderBy("ordre ASC")
+    private List<Etape> etapes = new ArrayList<>();
 
-    public LocalDate getDate() {
-        return date;
-    }
-
-    public void setDate(LocalDate date) {
-        this.date = date;
-    }
-
-    public List<String> getColisIds() {
-        return colisIds;
-    }
-
-    public void setColisIds(List<String> colisIds) {
-        this.colisIds = colisIds;
-    }
-
-    public List<String> getOrdreClientsIds() {
-        return ordreClientsIds;
-    }
-
-    public void setOrdreClientsIds(List<String> ordreClientsIds) {
-        this.ordreClientsIds = ordreClientsIds;
-    }
-
-    public double getDistanceKm() {
-        return distanceKm;
-    }
-
-    public void setDistanceKm(double distanceKm) {
-        this.distanceKm = distanceKm;
-    }
+    @OneToMany(mappedBy = "tournee")
+    @OrderBy("positionPile ASC")
+    private List<Colis> colis = new ArrayList<>();
 }
