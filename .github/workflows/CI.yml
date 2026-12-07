@@ -1,0 +1,163 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Api Spring Boot
+  api:
+    name: API - compilation, tests, couverture et analyse
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api-spring
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: livreo
+          MYSQL_USER: livreo
+          MYSQL_PASSWORD: livreo-ci
+          MYSQL_ROOT_PASSWORD: root-ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot-ci"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      SPRING_DATASOURCE_URL: jdbc:mysql://localhost:3306/livreo?serverTimezone=Europe/Paris
+      SPRING_DATASOURCE_USERNAME: livreo
+      SPRING_DATASOURCE_PASSWORD: livreo-ci
+      JACOCO_VERSION: 0.8.16
+      SONAR_MAVEN_VERSION: 5.9.0.7382
+      SONAR_ORGANIZATION: noixdexydre
+      SONAR_PROJECT_KEY: NoixDeXydre_Livreo_TGV_SAE_S5.A.01_D
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Installation de Java 21
+        if: hashFiles('api-spring/pom.xml') != ''
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: api-spring/pom.xml
+
+      - name: Cache SonarCloud
+        if: hashFiles('api-spring/pom.xml') != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+
+      - name: Compilation
+        if: hashFiles('api-spring/pom.xml') != ''
+        run: |
+          chmod +x mvnw
+          ./mvnw -B test-compile
+
+      - name: Tests
+        if: hashFiles('api-spring/pom.xml') != ''
+        run: |
+          ./mvnw -B \
+            org.jacoco:jacoco-maven-plugin:${JACOCO_VERSION}:prepare-agent \
+            verify
+
+      - name: Rapport de couverture JaCoCo
+        if: "!cancelled() && hashFiles('api-spring/target/jacoco.exec') != ''"
+        run: ./mvnw -B org.jacoco:jacoco-maven-plugin:${JACOCO_VERSION}:report
+
+      - name: Analyse SonarCloud
+        if: env.SONAR_TOKEN != '' && hashFiles('api-spring/pom.xml') != ''
+        run: |
+          ./mvnw -B \
+            org.sonarsource.scanner.maven:sonar-maven-plugin:${SONAR_MAVEN_VERSION}:sonar \
+            -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.organization=${SONAR_ORGANIZATION} \
+            -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+
+      - name: Rapport de couverture API
+        if: >-
+          !cancelled()
+          && hashFiles('api-spring/target/site/jacoco/index.html') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture-api
+          path: api-spring/target/site/jacoco/
+
+      - name: Rapport de tests API
+        if: failure() && hashFiles('api-spring/target/surefire-reports/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-tests-api
+          path: api-spring/target/surefire-reports/
+
+  # Application mobile
+  mobile:
+    name: Mobile - tests unitaires
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Android
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v7
+
+      - name: Installation de Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+          cache-dependency-path: |
+            Android/**/*.gradle*
+            Android/**/gradle-wrapper.properties
+            Android/gradle/libs.versions.toml
+
+      - name: Tests unitaires
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Rapport de tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-tests-mobile
+          path: Android/app/build/reports/tests/
+
+  # Site web (Atelier)
+  site:
+    name: Site - syntaxe PHP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v7
+
+      - name: Vérification de la syntaxe
+        if: hashFiles('Site/**/*.php') != ''
+        run: find Site -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
