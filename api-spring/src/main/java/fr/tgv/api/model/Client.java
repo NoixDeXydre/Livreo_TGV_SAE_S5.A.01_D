@@ -15,7 +15,7 @@ import java.util.List;
 public class Client {
 
     public Client(ClientDto clientDto) {
-        setId(clientDto.id());
+        setId(clientDto.idClient());
         setNom(clientDto.nom());
         setPrenom(clientDto.prenom());
         setTelephone(clientDto.telephone());

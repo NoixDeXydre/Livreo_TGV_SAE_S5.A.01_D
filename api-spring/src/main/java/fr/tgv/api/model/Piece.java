@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class Piece {
 
     public Piece(PieceDto pieceDto) {
-        this.id = pieceDto.id();
+        this.id = pieceDto.idPiece();
         this.idCommande = pieceDto.idCommande();
         this.idColis = pieceDto.idColis();
         this.idArticle = pieceDto.referenceArticle();
