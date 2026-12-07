@@ -1,0 +1,184 @@
+/* =========================================================
+   1. Mise en page
+   2. Animation d'arrivée
+      2.1 Réglages
+      2.2 Formulaire
+      2.3 Chariot
+      2.4 Images clés
+   3. Responsive
+   ========================================================= */
+
+
+/* ---------- 1. Mise en page ---------- */
+/* Évite une barre de défilement horizontale pendant l'animation */
+.connexion {
+    overflow-x: clip;
+}
+
+.connexion__principal,
+.connexion__illustration {
+    flex: 1 1 50%;
+    min-width: 0;
+}
+
+/* Colonne gauche */
+.connexion__principal {
+    min-width: 0;
+    padding-inline: var(--espace-xl);
+}
+
+.connexion__carte {
+    max-width: 400px;
+}
+
+/* Colonne droite */
+.connexion__illustration {
+    background: var(--couleur-surface-1);
+}
+
+.connexion__chariot {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+}
+
+/* Ombre au sol */
+.connexion__chariot::before {
+    content: "";
+    position: absolute;
+    left: 13%;
+    bottom: 2%;
+    width: 76%;
+    height: 7%;
+    background: radial-gradient(closest-side, rgba(35, 26, 22, 0.22), rgba(35, 26, 22, 0));
+    pointer-events: none;
+}
+
+.connexion__image {
+    width: 100%;
+}
+
+.connexion__legende {
+    max-width: 380px;
+}
+
+.connexion__filtres {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+
+/* ---------- 2. Animation d'arrivée ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* 2.1 Réglages */
+    :root {
+        --anim-depart: 0.2s;
+        --anim-trajet: 1.3s;
+        --courbe-freinage: cubic-bezier(0.16, 1, 0.3, 1);
+        --courbe-sortie: cubic-bezier(0.22, 1, 0.36, 1);
+        --revele-depart: 0.1s;
+        --revele-pas: 0.06s;
+    }
+
+    /* 2.2 Formulaire */
+    .revele {
+        animation: revele 0.7s var(--courbe-sortie) backwards;
+        animation-delay: calc(var(--revele-depart) + var(--i, 0) * var(--revele-pas));
+    }
+
+    .revele--1 { --i: 0; }
+    .revele--2 { --i: 1; }
+    .revele--3 { --i: 2; }
+    .revele--4 { --i: 3; }
+    .revele--5 { --i: 4; }
+    .revele--6 { --i: 5; }
+    .revele--7 { --i: 6; }
+    .revele--8 { --i: 7; }
+}
+
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+
+    :root {
+        --revele-depart: 0.4s;
+    }
+
+    /* 2.3 Chariot */
+    .connexion__chariot {
+        will-change: transform;
+        animation:
+            chariot-trajet var(--anim-trajet) var(--courbe-freinage) var(--anim-depart) both,
+            chariot-flou 0.65s step-end var(--anim-depart) both;
+    }
+
+    .connexion__chariot::before {
+        animation: chariot-ombre var(--anim-trajet) var(--courbe-freinage) var(--anim-depart) both;
+    }
+
+    .connexion__chariot-charge {
+        transform-origin: 78% 92%; /* roue avant */
+        animation: chariot-freinage 1.25s linear calc(var(--anim-depart) + 0.15s) both;
+    }
+
+    .connexion__legende {
+        animation: revele-legende 0.6s var(--courbe-sortie) 1.25s backwards;
+    }
+}
+
+
+/* 2.4 Images clés */
+@keyframes chariot-trajet {
+    from { transform: translateX(-110vw); }
+    to   { transform: none; }
+}
+
+@keyframes chariot-flou {
+    from { filter: url(#flou-mouvement); }
+    to   { filter: none; }
+}
+
+@keyframes chariot-ombre {
+    from {
+        opacity: 0.45;
+        transform: scaleX(1.35);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes chariot-freinage {
+    0%   { transform: rotate(0);         animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+    20%  { transform: rotate(2.2deg);    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    44%  { transform: rotate(-0.9deg);   animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    64%  { transform: rotate(0.35deg);   animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    82%  { transform: rotate(-0.12deg);  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    100% { transform: none; }
+}
+
+@keyframes revele {
+    from {
+        opacity: 0;
+        transform: translateX(-48px);
+        filter: blur(6px);
+    }
+}
+
+@keyframes revele-legende {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+
+/* ---------- 3. Responsive (breakpoint md de Bootstrap) ---------- */
+@media (max-width: 767.98px) {
+    .connexion__principal {
+        padding-inline: var(--espace-m);
+    }
+}

@@ -1,0 +1,1299 @@
+/* =========================================================
+   T.G.V Atelier — styles communs à toutes les pages
+   À charger APRÈS vendor/bootstrap/css/bootstrap.min.css
+   ---------------------------------------------------------
+   1. Police locale (Roboto, aucun appel externe)
+   2. Variables (thème + surcharge des variables Bootstrap)
+   3. Base
+   4. Typographie
+   5. Liens et focus
+   6. Composants Bootstrap aux couleurs du thème
+   7. Composants maison (absents de Bootstrap)
+   8. Structure des pages de l'application
+      8.1 Coque, barre latérale, barre du haut
+      8.2 Contenu : en-tête de page, cartes, tuiles
+      8.3 Bandeau, étiquettes d'état, progression
+      8.4 Tableaux de données
+      8.5 Filtres de liste, onglets
+      8.6 Responsive (repères des maquettes : 1100, 900 et 720 px)
+   ========================================================= */
+
+
+/* ---------- 1. Police locale ---------- */
+@font-face {
+    font-family: "Roboto";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/roboto/roboto-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Roboto";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../assets/fonts/roboto/roboto-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Roboto";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../assets/fonts/roboto/roboto-latin-700-normal.woff2") format("woff2");
+}
+
+
+/* ---------- 2. Variables ---------- */
+:root {
+    /* Couleurs principales */
+    --couleur-primaire: #B3400F;
+    --couleur-primaire-rgb: 179, 64, 15;
+    --couleur-primaire-survol: #8A2F08;
+    --couleur-sur-primaire: #FFFFFF;
+    --couleur-primaire-conteneur: #FFDBCD;
+    --couleur-primaire-legere: #FEF1EC;
+    --couleur-sur-primaire-conteneur: #3A0B00;
+
+    /* Surfaces */
+    --couleur-fond: #FFF8F5;
+    --couleur-surface-1: #F7ECE7;
+    --couleur-surface-2: #F1E6E1;
+    --couleur-surface-3: #EFE0DA;
+
+    /* Texte et contours */
+    --couleur-texte: #231A16;
+    --couleur-texte-secondaire: #53443D;
+    --couleur-contour: #85736B;
+    --couleur-contour-leger: #D8C2B9;
+
+    /* Couleurs secondaires */
+    --couleur-secondaire-conteneur: #F7DED3;
+    --couleur-sur-secondaire-conteneur: #2C160D;
+
+    /* États */
+    --couleur-avertissement-conteneur: #FCD6A4;
+    --couleur-sur-avertissement-conteneur: #3B2400;
+    --couleur-info: #3A5BA0;
+    --couleur-sur-info: #FFFFFF;
+    --couleur-info-conteneur: #DAE2FF;
+    --couleur-sur-info-conteneur: #001A43;
+    --couleur-succes: #256B2F;
+    --couleur-erreur: #BA1A1A;
+    --couleur-succes-conteneur: #CDEBB0;
+    --couleur-sur-succes-conteneur: #0B2A0F;
+
+    /* Focus */
+    --couleur-focus: #3A5BA0;
+
+    /* Typographie */
+    --police: "Roboto", system-ui, sans-serif;
+
+    /* Rayons */
+    --rayon-xs: 4px;
+    --rayon-s: 8px;
+    --rayon-m: 12px;
+    --rayon-l: 16px;
+    --rayon-pilule: 999px;
+
+    /* Espacements */
+    --espace-xs: 4px;
+    --espace-s: 8px;
+    --espace-m: 16px;
+    --espace-l: 24px;
+    --espace-xl: 32px;
+    --espace-xxl: 48px;
+
+    /* Variables Bootstrap remappées sur le thème */
+    --bs-body-font-family: var(--police);
+    --bs-body-color: var(--couleur-texte);
+    --bs-body-bg: var(--couleur-fond);
+    --bs-secondary-color: var(--couleur-texte-secondaire);
+    --bs-border-color: var(--couleur-contour-leger);
+    --bs-primary: var(--couleur-primaire);
+    --bs-primary-rgb: var(--couleur-primaire-rgb);
+    --bs-link-color: var(--couleur-primaire);
+    --bs-link-color-rgb: var(--couleur-primaire-rgb);
+    --bs-link-hover-color: var(--couleur-primaire-survol);
+    --bs-link-hover-color-rgb: 138, 47, 8;
+    --bs-focus-ring-color: rgba(58, 91, 160, 0.35);
+}
+
+
+/* ---------- 3. Base ---------- */
+body {
+    min-height: 100vh;
+    font-family: var(--police);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--couleur-texte);
+    background: var(--couleur-fond);
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+img,
+svg {
+    display: block;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ---------- 4. Typographie ---------- */
+.titre-l {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 400;
+}
+
+.titre-m {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 400;
+}
+
+.titre-s {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+}
+
+.texte-m {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.texte-s {
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.texte-secondaire {
+    color: var(--couleur-texte-secondaire);
+}
+
+
+/* ---------- 5. Liens et focus ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--couleur-focus);
+    outline-offset: 2px;
+}
+
+
+/* ---------- 6. Composants Bootstrap aux couleurs du thème ---------- */
+/* Tous les boutons sont en forme de pilule */
+.btn {
+    --bs-btn-font-weight: 500;
+    --bs-btn-border-radius: var(--rayon-pilule);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--couleur-primaire);
+    --bs-btn-border-color: var(--couleur-primaire);
+    --bs-btn-color: var(--couleur-sur-primaire);
+    --bs-btn-hover-bg: var(--couleur-primaire-survol);
+    --bs-btn-hover-border-color: var(--couleur-primaire-survol);
+    --bs-btn-hover-color: var(--couleur-sur-primaire);
+    --bs-btn-active-bg: var(--couleur-primaire-survol);
+    --bs-btn-active-border-color: var(--couleur-primaire-survol);
+    --bs-btn-active-color: var(--couleur-sur-primaire);
+    --bs-btn-disabled-bg: var(--couleur-primaire);
+    --bs-btn-disabled-border-color: var(--couleur-primaire);
+    --bs-btn-focus-shadow-rgb: var(--couleur-primaire-rgb);
+}
+
+/* Bouton de 56 px de haut (action principale d'un formulaire) */
+.btn-grand {
+    --bs-btn-padding-y: 15px;
+    --bs-btn-padding-x: var(--espace-l);
+    --bs-btn-font-size: 16px;
+    --bs-btn-line-height: 24px;
+}
+
+/* Bouton de 44 px de haut (actions courantes) ; marge réduite côté icône */
+.btn-moyen {
+    --bs-btn-padding-y: 11px;
+    --bs-btn-padding-x: var(--espace-l);
+    --bs-btn-font-size: 14px;
+    --bs-btn-line-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-s);
+    white-space: nowrap;
+}
+
+.btn-moyen:has(> svg:first-child) {
+    padding-left: var(--espace-m);
+}
+
+.btn-tonal {
+    --bs-btn-bg: var(--couleur-secondaire-conteneur);
+    --bs-btn-border-color: var(--couleur-secondaire-conteneur);
+    --bs-btn-color: var(--couleur-sur-secondaire-conteneur);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--couleur-sur-secondaire-conteneur) 8%, var(--couleur-secondaire-conteneur));
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-hover-color: var(--couleur-sur-secondaire-conteneur);
+    --bs-btn-active-bg: var(--bs-btn-hover-bg);
+    --bs-btn-active-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-color: var(--couleur-sur-secondaire-conteneur);
+}
+
+.btn-contour {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--couleur-contour);
+    --bs-btn-color: var(--couleur-texte);
+    --bs-btn-hover-bg: var(--couleur-surface-2);
+    --bs-btn-hover-border-color: var(--couleur-contour);
+    --bs-btn-hover-color: var(--couleur-texte);
+    --bs-btn-active-bg: var(--couleur-surface-3);
+    --bs-btn-active-border-color: var(--couleur-contour);
+    --bs-btn-active-color: var(--couleur-texte);
+}
+
+/* Action destructrice (suppression) */
+.btn-contour-erreur {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--couleur-erreur);
+    --bs-btn-color: var(--couleur-erreur);
+    --bs-btn-hover-bg: rgba(186, 26, 26, 0.08);
+    --bs-btn-hover-border-color: var(--couleur-erreur);
+    --bs-btn-hover-color: var(--couleur-erreur);
+    --bs-btn-active-bg: rgba(186, 26, 26, 0.12);
+    --bs-btn-active-border-color: var(--couleur-erreur);
+    --bs-btn-active-color: var(--couleur-erreur);
+}
+
+/* Bouton texte : lien d'action sans fond */
+.btn-texte {
+    --bs-btn-padding-x: 12px;
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: transparent;
+    --bs-btn-color: var(--couleur-primaire);
+    --bs-btn-hover-bg: rgba(var(--couleur-primaire-rgb), 0.08);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-hover-color: var(--couleur-primaire-survol);
+    --bs-btn-active-bg: rgba(var(--couleur-primaire-rgb), 0.12);
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-active-color: var(--couleur-primaire-survol);
+}
+
+/* Bouton désactivé : même aspect neutre quelle que soit sa variante */
+.btn:disabled,
+.btn.disabled {
+    --bs-btn-disabled-bg: var(--couleur-surface-3);
+    --bs-btn-disabled-border-color: var(--couleur-surface-3);
+    --bs-btn-disabled-color: var(--couleur-texte-secondaire);
+    --bs-btn-disabled-opacity: 1;
+}
+
+/* Cases à cocher */
+.form-check-input {
+    border-color: var(--couleur-contour);
+}
+
+.form-check-input:checked {
+    background-color: var(--couleur-primaire);
+    border-color: var(--couleur-primaire);
+}
+
+.form-check-input:focus {
+    border-color: var(--couleur-primaire);
+    box-shadow: 0 0 0 0.25rem rgba(var(--couleur-primaire-rgb), 0.25);
+}
+
+
+/* ---------- 7. Composants maison ---------- */
+/* Champ à contour avec libellé posé sur la bordure */
+.champ {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.champ__libelle {
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    z-index: 1;
+    padding: 0 var(--espace-xs);
+    background: var(--couleur-fond);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--couleur-texte-secondaire);
+}
+
+.champ__saisie {
+    width: 100%;
+    height: 56px;
+    padding: 0 var(--espace-m);
+    border: 1px solid var(--couleur-contour);
+    border-radius: var(--rayon-xs);
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--couleur-texte);
+}
+
+.champ__saisie:focus {
+    border-color: var(--couleur-primaire);
+}
+
+/* Liste déroulante dans un champ : flèche maison à droite */
+select.champ__saisie {
+    padding-right: 44px;
+    appearance: none;
+    cursor: pointer;
+}
+
+.champ__icone {
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    color: var(--couleur-texte-secondaire);
+    pointer-events: none;
+}
+
+/* Champ avec un bouton icône à droite (ex. afficher le mot de passe) */
+.champ--avec-action .champ__saisie {
+    padding-right: 56px;
+}
+
+.champ__action {
+    position: absolute;
+    top: 6px;
+    right: 4px;
+}
+
+/* Case à cocher + libellé sur une ligne de 48 px */
+.case {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-m);
+    min-height: 48px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.case .form-check-input {
+    width: 18px;
+    height: 18px;
+    margin: 0 0 0 var(--espace-xs);
+}
+
+/* Bouton rond contenant uniquement une icône */
+.bouton-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--couleur-texte-secondaire);
+    cursor: pointer;
+}
+
+.bouton-icone:hover {
+    background: var(--couleur-surface-2);
+}
+
+.bouton-icone--contour {
+    border: 1px solid var(--couleur-contour);
+}
+
+/* Pastille ronde avec les initiales d'une personne ou d'un client */
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--couleur-primaire-conteneur);
+    color: var(--couleur-sur-primaire-conteneur);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.avatar--grand {
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+}
+
+/* Pastille carrée contenant une icône (logo, avatar…) */
+.pastille-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--rayon-l);
+    background: var(--couleur-primaire-conteneur);
+    color: var(--couleur-sur-primaire-conteneur);
+}
+
+.pastille-icone--petite {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--rayon-m);
+}
+
+.pastille-icone--moyenne {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+}
+
+/* Adresse de livraison d'un client, précédée d'une icône */
+.bloc-adresse {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-m);
+    padding: var(--espace-m);
+    border-radius: var(--rayon-m);
+    background: var(--couleur-surface-1);
+}
+
+.bloc-adresse__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--couleur-primaire-conteneur);
+    color: var(--couleur-sur-primaire-conteneur);
+}
+
+
+/* ---------- 8. Structure des pages de l'application ---------- */
+
+/* 8.1 Coque, barre latérale, barre du haut */
+.coque {
+    display: flex;
+    min-height: 100vh;
+}
+
+.coque__colonne {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.barre-laterale {
+    flex-shrink: 0;
+    width: 264px;
+    background: var(--couleur-surface-1);
+}
+
+.barre-laterale__interieur {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-s);
+    height: 100vh;
+    padding: 20px 12px var(--espace-m);
+    overflow-y: auto;
+}
+
+.marque {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: var(--espace-xs) var(--espace-s) var(--espace-s);
+    color: var(--couleur-texte);
+    text-decoration: none;
+}
+
+.marque__texte,
+.selecteur-atelier__texte,
+.profil__texte {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.marque__nom {
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+.selecteur-atelier {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 56px;
+    padding: 0 12px;
+    border: 1px solid var(--couleur-contour-leger);
+    border-radius: var(--rayon-m);
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.selecteur-atelier:hover {
+    background: var(--couleur-surface-2);
+}
+
+.selecteur-atelier__nom {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-xs);
+    margin-top: var(--espace-s);
+}
+
+.navigation__lien {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 0 var(--espace-m);
+    border-radius: 28px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--couleur-texte-secondaire);
+    text-decoration: none;
+}
+
+.navigation__lien:hover {
+    background: var(--couleur-surface-2);
+    color: var(--couleur-texte-secondaire);
+}
+
+.navigation__lien[aria-current="page"] {
+    background: var(--couleur-secondaire-conteneur);
+    color: var(--couleur-sur-secondaire-conteneur);
+    font-weight: 700;
+}
+
+.navigation__titre {
+    padding: var(--espace-m) var(--espace-m) var(--espace-xs);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--couleur-primaire);
+}
+
+.profil {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-s);
+    margin-top: auto;
+    padding: var(--espace-s) var(--espace-s) var(--espace-s) 12px;
+    border-radius: var(--rayon-m);
+    background: var(--couleur-surface-2);
+}
+
+.profil__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--couleur-primaire-conteneur);
+    color: var(--couleur-sur-primaire-conteneur);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profil__nom {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+.barre-haute {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--espace-m);
+    min-height: 72px;
+    padding: 12px var(--espace-xl);
+    border-bottom: 1px solid var(--couleur-surface-3);
+}
+
+.barre-haute__mobile {
+    display: none;
+}
+
+.recherche {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 220px;
+    max-width: 480px;
+}
+
+.recherche__icone {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    color: var(--couleur-texte-secondaire);
+    pointer-events: none;
+}
+
+.recherche__saisie {
+    width: 100%;
+    height: 48px;
+    padding: 0 var(--espace-m) 0 var(--espace-xxl);
+    border: none;
+    border-radius: 24px;
+    background: var(--couleur-surface-1);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--couleur-texte);
+}
+
+
+/* 8.2 Contenu : en-tête de page, cartes, tuiles */
+.contenu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-l);
+    padding: var(--espace-l) var(--espace-xl) var(--espace-xxl);
+}
+
+.entete-page {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--espace-m);
+}
+
+.entete-page__titres {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-xs);
+    min-width: 0;
+}
+
+.fil-ariane {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-xs);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--couleur-texte-secondaire);
+}
+
+.fil-ariane a {
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.entete-page__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--espace-s);
+}
+
+.carte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-m);
+    min-width: 0;
+    padding: var(--espace-l);
+    border: 1px solid var(--couleur-contour-leger);
+    border-radius: var(--rayon-m);
+    background: var(--couleur-fond);
+}
+
+.carte__entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.carte__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-s);
+}
+
+/* Carte de suppression en bas d'un formulaire : explication + bouton */
+.zone-suppression {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--espace-m);
+}
+
+.zone-suppression__texte {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 560px;
+}
+
+/* Carte sur fond teinté, sans bordure (récapitulatif) */
+.carte--tonale {
+    border-color: transparent;
+    background: var(--couleur-surface-2);
+}
+
+.carte--tonale .tuile {
+    background: var(--couleur-fond);
+}
+
+/* Carte dont le contenu (un tableau) va jusqu'aux bords */
+.carte--tableau {
+    gap: var(--espace-s);
+    padding-bottom: var(--espace-s);
+}
+
+.carte--tableau .table-responsive {
+    margin: 0 calc(-1 * var(--espace-l));
+}
+
+/* Tuile chiffrée : une valeur et son libellé */
+.tuiles {
+    display: grid;
+    grid-template-columns: repeat(var(--tuiles-colonnes, 3), minmax(0, 1fr));
+    gap: var(--espace-s);
+}
+
+/* Toujours sur deux colonnes, même sur petit écran */
+.tuiles.tuiles--2 {
+    --tuiles-colonnes: 2;
+}
+
+.tuiles--4 {
+    --tuiles-colonnes: 4;
+}
+
+.tuiles--5 {
+    --tuiles-colonnes: 5;
+}
+
+.tuile {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 12px var(--espace-m);
+    border-radius: var(--rayon-m);
+    background: var(--couleur-surface-2);
+}
+
+.tuile__valeur {
+    font-size: 28px;
+    line-height: 36px;
+}
+
+.tuile__libelle {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--couleur-texte-secondaire);
+}
+
+
+/* 8.3 Bandeau, étiquettes d'état, progression */
+.bandeau {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px var(--espace-m);
+    border-radius: var(--rayon-m);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.bandeau svg {
+    flex-shrink: 0;
+}
+
+.bandeau__texte {
+    flex: 1;
+    min-width: 0;
+}
+
+.bandeau a {
+    color: inherit;
+    font-weight: 700;
+}
+
+.bandeau--avertissement {
+    background: var(--couleur-avertissement-conteneur);
+    color: var(--couleur-sur-avertissement-conteneur);
+}
+
+.bandeau--info {
+    background: var(--couleur-info-conteneur);
+    color: var(--couleur-sur-info-conteneur);
+}
+
+.etiquette {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: var(--rayon-s);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.etiquette--grande {
+    height: 32px;
+}
+
+.etiquette--contour {
+    border-color: var(--couleur-contour);
+    color: var(--couleur-texte-secondaire);
+}
+
+.etiquette--a-faire {
+    border-color: var(--couleur-contour);
+    color: var(--couleur-texte-secondaire);
+}
+
+.etiquette--en-cours {
+    background: var(--couleur-avertissement-conteneur);
+    color: var(--couleur-sur-avertissement-conteneur);
+}
+
+.etiquette--prete {
+    background: var(--couleur-info-conteneur);
+    color: var(--couleur-sur-info-conteneur);
+}
+
+.etiquette--livree {
+    background: var(--couleur-succes-conteneur);
+    color: var(--couleur-sur-succes-conteneur);
+}
+
+.etiquette--neutre {
+    background: var(--couleur-surface-2);
+    color: var(--couleur-texte-secondaire);
+}
+
+.etiquette--accent {
+    background: var(--couleur-secondaire-conteneur);
+    color: var(--couleur-sur-secondaire-conteneur);
+}
+
+/* Barre de progression fine (élément <progress> natif) */
+.progression {
+    display: block;
+    width: 100%;
+    height: 4px;
+    border: none;
+    border-radius: 2px;
+    background: var(--couleur-primaire-conteneur);
+    overflow: hidden;
+    appearance: none;
+}
+
+.progression::-webkit-progress-bar {
+    background: var(--couleur-primaire-conteneur);
+}
+
+.progression::-webkit-progress-value {
+    border-radius: 2px;
+    background: var(--couleur-primaire);
+}
+
+.progression::-moz-progress-bar {
+    border-radius: 2px;
+    background: var(--couleur-primaire);
+}
+
+.progression--succes::-webkit-progress-value {
+    background: var(--couleur-succes);
+}
+
+.progression--succes::-moz-progress-bar {
+    background: var(--couleur-succes);
+}
+
+
+/* 8.4 Tableaux de données */
+/* Référence de positionnement : sinon les textes .visually-hidden des en-têtes
+   échappent au défilement horizontal et élargissent toute la page */
+.table-responsive {
+    position: relative;
+}
+
+.tableau {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.tableau th,
+.tableau td {
+    padding: 0 6px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tableau th:first-child,
+.tableau td:first-child {
+    padding-left: var(--espace-m);
+}
+
+.tableau th:last-child,
+.tableau td:last-child {
+    padding-right: var(--espace-m);
+}
+
+.tableau thead th {
+    height: 48px;
+    background: var(--couleur-surface-1);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--couleur-texte-secondaire);
+}
+
+.tableau tbody td {
+    height: 64px;
+    padding-top: var(--espace-s);
+    padding-bottom: var(--espace-s);
+    border-bottom: 1px solid var(--couleur-surface-3);
+}
+
+/* Contenu de cellule sur deux lignes : valeur principale + détail */
+.tableau__principal,
+.tableau__detail {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tableau__principal {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.tableau__principal--fort,
+.tableau a.tableau__principal {
+    font-weight: 500;
+}
+
+.tableau a.tableau__principal {
+    text-decoration: none;
+}
+
+.tableau__detail {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--couleur-texte-secondaire);
+}
+
+.tableau .progression {
+    margin-top: 6px;
+}
+
+.tableau tbody td.tableau__vide {
+    height: 96px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--couleur-texte-secondaire);
+}
+
+.tableau__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Liste pleine largeur : tableau encadré + ligne de synthèse */
+.panneau-tableau {
+    min-width: 0;
+    border: 1px solid var(--couleur-contour-leger);
+    border-radius: var(--rayon-m);
+    background: var(--couleur-fond);
+    overflow: hidden;
+}
+
+.panneau-tableau__pied {
+    padding: 12px var(--espace-m);
+    background: var(--couleur-surface-1);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--couleur-texte-secondaire);
+}
+
+
+/* 8.5 Filtres de liste */
+.barre-filtres {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-s);
+}
+
+/* Puce de filtre : un lien par valeur, la valeur active porte aria-current */
+.filtre {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-s);
+    height: 40px;
+    padding: 0 var(--espace-m);
+    border: 1px solid var(--couleur-contour);
+    border-radius: var(--rayon-s);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--couleur-texte);
+    text-decoration: none;
+}
+
+.filtre:hover {
+    background: var(--couleur-surface-2);
+    color: var(--couleur-texte);
+}
+
+.filtre[aria-current="true"] {
+    border-color: transparent;
+    background: var(--couleur-secondaire-conteneur);
+    color: var(--couleur-sur-secondaire-conteneur);
+}
+
+.filtre__nombre {
+    font-size: 12px;
+}
+
+.liste-deroulante {
+    position: relative;
+    display: flex;
+    min-width: 200px;
+}
+
+.liste-deroulante__choix {
+    width: 100%;
+    height: 40px;
+    padding: 0 40px 0 var(--espace-m);
+    border: 1px solid var(--couleur-contour);
+    border-radius: var(--rayon-s);
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--couleur-texte);
+    appearance: none;
+    cursor: pointer;
+}
+
+.liste-deroulante__icone {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    color: var(--couleur-texte-secondaire);
+    pointer-events: none;
+}
+
+/* Onglets : un lien par onglet, l'onglet courant porte aria-current */
+.onglets {
+    display: flex;
+    border-bottom: 1px solid var(--couleur-contour-leger);
+}
+
+.onglet {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 var(--espace-l);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--couleur-texte-secondaire);
+    text-decoration: none;
+}
+
+.onglet:hover {
+    background: var(--couleur-surface-1);
+    color: var(--couleur-texte);
+}
+
+.onglet[aria-current="page"] {
+    box-shadow: inset 0 -3px 0 var(--couleur-primaire);
+    color: var(--couleur-primaire);
+}
+
+
+/* 8.6 Responsive */
+@media (max-width: 1100px) {
+    .barre-laterale {
+        width: 80px;
+    }
+
+    .barre-laterale__interieur {
+        align-items: center;
+        padding: var(--espace-m) 12px;
+    }
+
+    .replie-masque {
+        display: none !important;
+    }
+
+    .marque {
+        padding: var(--espace-xs) 0 var(--espace-s);
+    }
+
+    .selecteur-atelier {
+        justify-content: center;
+        width: 56px;
+        padding: 0;
+    }
+
+    .navigation__lien {
+        justify-content: center;
+        width: 56px;
+        padding: 0;
+    }
+
+    .profil {
+        padding: var(--espace-s);
+    }
+}
+
+@media (max-width: 900px) {
+    .tuiles {
+        --tuiles-colonnes: 2;
+    }
+}
+
+@media (max-width: 720px) {
+    /* Barre latérale réduite à une barre d'onglets fixée en bas de l'écran */
+    :root {
+        --hauteur-barre-basse: calc(65px + env(safe-area-inset-bottom));
+    }
+
+    .coque {
+        flex-direction: column;
+    }
+
+    .coque__colonne {
+        padding-bottom: var(--hauteur-barre-basse);
+    }
+
+    .barre-laterale {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1030;
+        width: auto;
+        border-top: 1px solid var(--couleur-surface-3);
+    }
+
+    .barre-laterale__interieur {
+        position: static;
+        align-items: stretch;
+        height: auto;
+        padding: var(--espace-s) var(--espace-s) calc(var(--espace-s) + env(safe-area-inset-bottom));
+    }
+
+    .marque,
+    .selecteur-atelier,
+    .profil {
+        display: none;
+    }
+
+    .navigation {
+        flex-direction: row;
+        gap: var(--espace-xs);
+        margin-top: 0;
+    }
+
+    .navigation__lien {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        height: 48px;
+        border-radius: 24px;
+    }
+
+    .barre-haute {
+        flex-wrap: nowrap;
+        gap: var(--espace-xs);
+        padding: 12px var(--espace-m);
+    }
+
+    .barre-haute__date {
+        display: none;
+    }
+
+    .barre-haute__mobile {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .recherche {
+        min-width: 0;
+        margin-right: var(--espace-xs);
+    }
+
+    .contenu {
+        padding: var(--espace-m);
+    }
+
+    .tuiles {
+        --tuiles-colonnes: 1;
+    }
+
+    .tuiles--4,
+    .tuiles--5 {
+        --tuiles-colonnes: 2;
+    }
+
+    .onglet {
+        flex: 1;
+        justify-content: center;
+        padding: 0 var(--espace-s);
+    }
+}
