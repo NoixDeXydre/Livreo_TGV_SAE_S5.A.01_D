@@ -24,6 +24,10 @@ public class TourneeService {
     }
 
     public Tournee createTournee(Tournee tournee) {
+        if (tournee == null) {
+            throw new IllegalArgumentException("La tournée est invalide");
+        }
+
         return tourneeRepository.save(tournee);
     }
 
@@ -32,7 +36,12 @@ public class TourneeService {
         return tourneeRepository.save(tournee);
     }
 
-    public void deleteTournee(Long id) {
+    public boolean deleteTournee(Long id) {
+        if (!tourneeRepository.existsById(id)) {
+            return false;
+        }
+
         tourneeRepository.deleteById(id);
+        return true;
     }
 }

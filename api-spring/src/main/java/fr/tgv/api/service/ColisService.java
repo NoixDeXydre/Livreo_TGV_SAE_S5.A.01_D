@@ -69,6 +69,7 @@ public class ColisService {
         if (!colisRepository.existsById(id)) {
             return false;
         }
+
         colisRepository.deleteById(id);
         return true;
     }

@@ -19,20 +19,24 @@ public class CommandeService {
         return commandeRepository.findAll();
     }
 
-    public Commande getCommandeById(String id) {
+    public Commande getCommandeById(Long id) {
         return commandeRepository.findById(id).orElse(null);
     }
 
     public Commande createCommande(Commande commande) {
+        if (commande == null) {
+            throw new IllegalArgumentException("La commande est invalide");
+        }
+
         return commandeRepository.save(commande);
     }
 
-    public Commande updateCommande(String id, Commande commande) {
-        commande.setId(id);
-        return commandeRepository.save(commande);
-    }
+    public boolean deleteCommande(Long id) {
+        if (!commandeRepository.existsById(id)) {
+            return false;
+        }
 
-    public void deleteCommande(String id) {
         commandeRepository.deleteById(id);
+        return true;
     }
 }

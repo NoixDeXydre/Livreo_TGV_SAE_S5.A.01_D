@@ -21,7 +21,7 @@ public class Article {
     private String designation;
 
     @Column(name = "poids_unitaire_g")
-    private Integer poidsUnitaireG;
+    private int poidsUnitaireG;
 
     @Column(name = "actif", nullable = false)
     private boolean actif;

@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface ColisRepository extends JpaRepository<Colis, Long> {
 
-    List<Colis> findAllByTournee_IdOrderByPositionPileAsc(Long idTournee);
+    List<Colis> findAllByTourneeIdOrderByPositionPileAsc(Long idTournee);
 
     List<VueColis> findAllByCommandId(Long idCommande);
 }

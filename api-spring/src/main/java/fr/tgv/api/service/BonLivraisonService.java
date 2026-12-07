@@ -19,20 +19,24 @@ public class BonLivraisonService {
         return bonLivraisonRepository.findAll();
     }
 
-    public BonLivraison getBonLivraisonById(String id) {
+    public BonLivraison getBonLivraisonById(Long id) {
         return bonLivraisonRepository.findById(id).orElse(null);
     }
 
     public BonLivraison createBonLivraison(BonLivraison bonLivraison) {
+        if (bonLivraison == null) {
+            throw new IllegalArgumentException("Le bon de livraison est invalide");
+        }
+
         return bonLivraisonRepository.save(bonLivraison);
     }
 
-    public BonLivraison updateBonLivraison(String id, BonLivraison bonLivraison) {
-        bonLivraison.setId(id);
-        return bonLivraisonRepository.save(bonLivraison);
-    }
+    public boolean deleteBonLivraison(Long id) {
+        if (bonLivraisonRepository.existsById(id)) {
+            bonLivraisonRepository.deleteById(id);
+            return true;
+        }
 
-    public void deleteBonLivraison(String id) {
-        bonLivraisonRepository.deleteById(id);
+        return false;
     }
 }
