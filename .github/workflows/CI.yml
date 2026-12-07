@@ -49,6 +49,7 @@ jobs:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
     steps:
+      # Historique complet du dépôt
       - name: Récupération du code
         uses: actions/checkout@v7
         with:
@@ -63,6 +64,7 @@ jobs:
           cache: maven
           cache-dependency-path: api-spring/pom.xml
 
+      # Garde en cache les fichiers téléchargés par Sonar
       - name: Cache SonarCloud
         if: hashFiles('api-spring/pom.xml') != ''
         uses: actions/cache@v4
@@ -71,27 +73,30 @@ jobs:
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
 
+      # Compile le code et les tests
       - name: Compilation
         if: hashFiles('api-spring/pom.xml') != ''
         run: |
-          chmod +x mvnw
-          ./mvnw -B test-compile
+          bash ./mvnw -B test-compile
 
+      # Lance les tests avec JaCoCo pour mesurer la couverture
       - name: Tests
         if: hashFiles('api-spring/pom.xml') != ''
         run: |
-          ./mvnw -B \
+          bash ./mvnw -B \
             org.jacoco:jacoco-maven-plugin:${JACOCO_VERSION}:prepare-agent \
             verify
 
+      # Génère le rapport de couverture, même si des tests ont échoué
       - name: Rapport de couverture JaCoCo
         if: "!cancelled() && hashFiles('api-spring/target/jacoco.exec') != ''"
-        run: ./mvnw -B org.jacoco:jacoco-maven-plugin:${JACOCO_VERSION}:report
+        run: bash ./mvnw -B org.jacoco:jacoco-maven-plugin:${JACOCO_VERSION}:report
 
+      # Analyse du code, uniquement si la compilation et les tests ont réussi
       - name: Analyse SonarCloud
-        if: env.SONAR_TOKEN != '' && hashFiles('api-spring/pom.xml') != ''
+        if: success() && env.SONAR_TOKEN != '' && hashFiles('api-spring/pom.xml') != ''
         run: |
-          ./mvnw -B \
+          bash ./mvnw -B \
             org.sonarsource.scanner.maven:sonar-maven-plugin:${SONAR_MAVEN_VERSION}:sonar \
             -Dsonar.host.url=https://sonarcloud.io \
             -Dsonar.organization=${SONAR_ORGANIZATION} \
@@ -99,20 +104,21 @@ jobs:
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
 
       - name: Rapport de couverture API
-        if: >-
-          !cancelled()
-          && hashFiles('api-spring/target/site/jacoco/index.html') != ''
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: couverture-api
           path: api-spring/target/site/jacoco/
+          if-no-files-found: ignore
 
+      # Détail des tests, uniquement en cas d'échec
       - name: Rapport de tests API
-        if: failure() && hashFiles('api-spring/target/surefire-reports/**') != ''
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: rapport-tests-api
           path: api-spring/target/surefire-reports/
+          if-no-files-found: ignore
 
   # Application mobile
   mobile:
@@ -132,16 +138,13 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: gradle
-          cache-dependency-path: |
-            Android/**/*.gradle*
-            Android/**/gradle-wrapper.properties
-            Android/gradle/libs.versions.toml
 
+      # Lance les tests unitaires
       - name: Tests unitaires
         run: |
-          chmod +x gradlew
-          ./gradlew testDebugUnitTest --stacktrace
+          bash ./gradlew testDebugUnitTest --stacktrace
 
+      # Détail des tests, uniquement en cas d'échec
       - name: Rapport de tests
         if: failure()
         uses: actions/upload-artifact@v4
@@ -149,7 +152,7 @@ jobs:
           name: rapport-tests-mobile
           path: Android/app/build/reports/tests/
 
-  # Site web (Atelier)
+  # Sites web (Atelier)
   site:
     name: Site - syntaxe PHP
     runs-on: ubuntu-latest
@@ -158,6 +161,7 @@ jobs:
       - name: Récupération du code
         uses: actions/checkout@v7
 
+      # Vérifie qu'aucun fichier PHP n'a d'erreur de syntaxe
       - name: Vérification de la syntaxe
         if: hashFiles('Site/**/*.php') != ''
         run: find Site -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
