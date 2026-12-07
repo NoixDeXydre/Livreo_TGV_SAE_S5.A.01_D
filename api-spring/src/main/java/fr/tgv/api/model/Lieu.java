@@ -1,5 +1,6 @@
 package fr.tgv.api.model;
 
+import fr.tgv.api.dto.LieuDto;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,6 +14,16 @@ import java.util.List;
 @Setter
 @Table(name = "lieu")
 public class Lieu {
+
+    public Lieu(LieuDto lieuDto) {
+        setId(lieuDto.id());
+        setAdresse(lieuDto.adresse());
+        setCodePostal(lieuDto.codePostal());
+        setVille(lieuDto.ville());
+        setLatitude(lieuDto.latitude());
+        setLongitude(longitude);
+
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
