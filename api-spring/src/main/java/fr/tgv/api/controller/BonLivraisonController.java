@@ -32,7 +32,8 @@ public class BonLivraisonController {
     }
 
     @PostMapping
-    public ResponseEntity<BonLivraison> createBonLivraison(@RequestBody BonLivraisonDto bonLivraison) {
+    public ResponseEntity<BonLivraison> createBonLivraison(@RequestBody BonLivraisonDto bonLivraisonDto) {
+        BonLivraison bonLivraison = new BonLivraison(bonLivraisonDto);
         try {
             BonLivraison cree = bonLivraisonService.createBonLivraison(bonLivraison);
             URI location = ServletUriComponentsBuilder
