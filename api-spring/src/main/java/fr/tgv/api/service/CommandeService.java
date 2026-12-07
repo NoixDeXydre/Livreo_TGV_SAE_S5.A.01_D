@@ -1,5 +1,6 @@
 package fr.tgv.api.service;
 
+import fr.tgv.api.dto.CommandeDto;
 import fr.tgv.api.model.Commande;
 import fr.tgv.api.repository.CommandeRepository;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,18 @@ public class CommandeService {
     public Commande createCommande(Commande commande) {
         if (commande == null) {
             throw new IllegalArgumentException("La commande est invalide");
+        }
+
+        return commandeRepository.save(commande);
+    }
+
+    public Commande updateCommande(Long id, Commande commande) {
+        if (commande == null) {
+            throw new IllegalArgumentException("La commande est invalide");
+        }
+
+        if (commandeRepository.existsById(id)) {
+            return null;
         }
 
         return commandeRepository.save(commande);

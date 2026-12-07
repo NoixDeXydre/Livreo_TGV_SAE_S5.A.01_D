@@ -29,32 +29,31 @@ public class ChargementService {
         this.pieceRepository = pieceRepository;
     }
 
-    public Tournee optimiserChargement(String tourneeId) {
+    public Tournee optimiserChargement(long tourneeId) {
 
         Tournee tournee = tourneeRepository.findById(tourneeId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Tournée introuvable"));
 
-        if (tournee.getColisIds() == null
-                || tournee.getColisIds().isEmpty()) {
+        if (tournee.getColis() == null
+                || tournee.getColis().isEmpty()) {
             return tournee;
         }
 
-        List<String> colisIds = new ArrayList<>(tournee.getColisIds());
+        List<Colis> colisIds = new ArrayList<>(tournee.getColis());
 
         colisIds.sort(
                 Comparator.comparingDouble(this::calculerPoidsColis)
                         .reversed()
         );
 
-        tournee.setColisIds(colisIds);
+        tournee.setColis(colisIds);
 
         return tourneeRepository.save(tournee);
     }
 
-    private double calculerPoidsColis(String colisId) {
-        // TODO : passer en Long quand Tournee sera migrée
-        Colis colis = colisRepository.findById(Long.valueOf(colisId))
+    private double calculerPoidsColis(Colis colisId) {
+        Colis colis = colisRepository.findById(colisId.getId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Colis introuvable"));
 

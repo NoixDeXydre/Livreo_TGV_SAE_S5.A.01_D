@@ -1,12 +1,12 @@
 package fr.tgv.api.dto;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public record CommandeDto(
         long idCommande,
         long idClient,
-        LocalDateTime dateCommande,
-        LocalDateTime datePrevue,
+        LocalDate dateCommande,
+        LocalDate datePrevue,
         String etat
 ) {
 }

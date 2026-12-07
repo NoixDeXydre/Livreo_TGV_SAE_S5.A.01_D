@@ -1,5 +1,6 @@
 package fr.tgv.api.model;
 
+import fr.tgv.api.dto.CommandeDto;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,6 +15,14 @@ import java.util.List;
 @Table(name = "commande")
 public class Commande {
 
+    public Commande(CommandeDto commandeDto) {
+        setId(commandeDto.idClient());
+        setIdClient(commandeDto.idClient());
+        setDateCommande(commandeDto.dateCommande());
+        setDatePrevue(commandeDto.datePrevue());
+        setEtat(commandeDto.etat());
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_commande")
@@ -21,7 +30,7 @@ public class Commande {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_client", nullable = false)
-    private Client client;
+    private long idClient;
 
     @Column(name = "date_commande")
     private LocalDate dateCommande;
@@ -34,4 +43,5 @@ public class Commande {
 
     @OneToMany(mappedBy = "commande")
     private List<Piece> pieces = new ArrayList<>();
+
 }

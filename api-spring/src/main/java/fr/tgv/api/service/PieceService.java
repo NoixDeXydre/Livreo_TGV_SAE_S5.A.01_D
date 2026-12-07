@@ -42,6 +42,15 @@ public class PieceService {
     }
 
     /**
+     * Récupère les pièces associées à une commande
+     * @param idCommande l'id de la commande
+     * @return Les pièces associées à la commande
+     */
+    public List<Piece> getPiecesByCommande(Long idCommande) {
+        return pieceRepository.findAllByCommandeId(idCommande);
+    }
+
+    /**
      * Crée une nouvelle pièce
      * @param piece Les données de la pièce
      * @return La pièce créée
