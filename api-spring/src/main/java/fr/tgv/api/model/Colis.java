@@ -35,13 +35,16 @@ public class Colis {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_etape")
-    private Etape etape;
+    private long idEtape;
 
     @Column(name = "motif_non_livraison", length = 200)
     private String motifNonLivraison;
 
     @OneToMany(mappedBy = "colis")
     private List<Piece> pieces = new ArrayList<>();
+
+    @OneToMany(mappedBy = "commande")
+    private List<Commande> commande = new ArrayList<>();
 
     @OneToMany(mappedBy = "colis")
     private List<BonLivraison> bonsLivraison = new ArrayList<>();

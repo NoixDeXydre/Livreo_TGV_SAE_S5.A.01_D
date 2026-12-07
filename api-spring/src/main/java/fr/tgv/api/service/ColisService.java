@@ -4,6 +4,7 @@ import fr.tgv.api.dto.ColisDto;
 import fr.tgv.api.model.Colis;
 import fr.tgv.api.model.Commande;
 import fr.tgv.api.model.Tournee;
+import fr.tgv.api.model.vue.VueColis;
 import fr.tgv.api.repository.ColisRepository;
 import fr.tgv.api.repository.CommandeRepository;
 import fr.tgv.api.repository.TourneeRepository;
@@ -28,8 +29,8 @@ public class ColisService {
     }
 
     @Transactional(readOnly = true)
-    public List<Colis> getColisByCommande(Long idCommande) {
-        return colisRepository.findAllByCommande_Id(idCommande);
+    public List<VueColis> getColisByCommande(Long idCommande) {
+        return colisRepository.findAllByCommandId(idCommande);
     }
 
     @Transactional(readOnly = true)
@@ -39,7 +40,7 @@ public class ColisService {
 
     @Transactional
     public Colis createColis(ColisDto req) {
-        if (req == null || req.idCommande() == null) {
+        if (req == null || req.idCommande() == 0) {
             throw new IllegalArgumentException("Le colis doit être rattaché à une commande");
         }
         Colis colis = new Colis();
@@ -74,19 +75,23 @@ public class ColisService {
 
     /* Copie les champs non nuls de la requête dans l'entité */
     private void appliquer(Colis colis, ColisDto req) {
-        if (req.idCommande() != null) {
+        if (req.idCommande() != 0) {
             Commande commande = commandeRepository.findById(req.idCommande())
                     .orElseThrow(() -> new IllegalArgumentException("Commande introuvable"));
-            colis.setCommande(commande);
+            colis.getCommande().add(commande);
         }
-        if (req.idTournee() != null) {
+        if (req.idTournee() != 0) {
             Tournee tournee = tourneeRepository.findById(req.idTournee())
                     .orElseThrow(() -> new IllegalArgumentException("Tournée introuvable"));
             colis.setTournee(tournee);
         }
-        if (req.poidsG() != null) colis.setPoidsG(req.poidsG());
-        if (req.positionPile() != null) colis.setPositionPile(req.positionPile());
-        if (req.idEtape() != null) colis.setIdEtape(req.idEtape());
+        if (req.poidsG() != 0) colis.setPoidsG(req.poidsG());
+        if (req.positionPile() != 0) colis.setPositionPile(req.positionPile());
+        if (req.idEtape() != 0) colis.setIdEtape(req.idEtape());
         if (req.motifNonLivraison() != null) colis.setMotifNonLivraison(req.motifNonLivraison());
+    }
+
+    public List<Colis> getColisByTournee(Long idTournee) {
+        return commandeRepository.findByIdTournee(idTournee);
     }
 }
