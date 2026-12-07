@@ -11,8 +11,6 @@ import java.util.List;
 @Getter
 @Setter
 @Table(name = "article")
-@Getter
-@Setter
 public class Article {
 
     @Id
