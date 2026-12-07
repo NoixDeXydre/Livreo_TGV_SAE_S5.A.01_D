@@ -7,6 +7,9 @@ import fr.tgv.api.request.ArticleRequest;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Optional;
+
 @Service
 public class ArticleService {
 
@@ -34,6 +37,37 @@ public class ArticleService {
         article.setActif(true);
         appliquer(article, req);
         return ArticleDTO.from(articleRepository.save(article));
+    }
+
+    @Transactional
+    public List<ArticleDTO> getArticles(boolean actifsSeulement) {
+
+        List<Article> articles = actifsSeulement
+                ? articleRepository.findAllByActifTrue()
+                : articleRepository.findAll();
+        return articles.stream().map(ArticleDTO::from).toList();
+    }
+
+    @Transactional
+    public Optional<ArticleDTO> getArticle(String reference) {
+
+        return articleRepository.findById(reference)
+                .map(ArticleDTO::from);
+    }
+
+    /*
+     * Suppression logique : des pièces peuvent encore référencer
+     * l'article, un DELETE SQL serait refusé par la clé étrangère.
+     */
+    @Transactional
+    public boolean deleteArticle(String reference) {
+
+        return articleRepository.findById(reference)
+                .map(article -> {
+                    article.setActif(false);
+                    return true;
+                })
+                .orElse(false);
     }
 
     /* La référence (clé primaire) n'est jamais modifiée ici */
