@@ -1,9 +1,10 @@
 package fr.tgv.api.dto;
 
 public record EtapeDto(
-        Long idTournee,
-        Long idLieu,
-        Integer ordre,
+        long idEtape,
+        long idTournee,
+        long idLieu,
+        int ordre,
         String type
 ) {
 }

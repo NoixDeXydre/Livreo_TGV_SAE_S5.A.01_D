@@ -1,10 +1,11 @@
 package fr.tgv.api.dto;
 
 public record ColisDto(
-        Integer poidsG,
-        Long idTournee,
-        Integer positionPile,
-        Long idEtape,
+        long idColis,
+        int poidsG,
+        long idTournee,
+        int positionPile,
+        long idEtape,
         String motifNonLivraison
 ) {
 }

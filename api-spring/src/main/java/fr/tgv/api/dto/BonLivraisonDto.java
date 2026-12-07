@@ -3,7 +3,8 @@ package fr.tgv.api.dto;
 import java.time.LocalDateTime;
 
 public record BonLivraisonDto(
-        Long idColis,
+        long idBon,
+        long idColis,
         LocalDateTime dateHeureLivraison,
         LocalDateTime dateReception,
         String commentaire,

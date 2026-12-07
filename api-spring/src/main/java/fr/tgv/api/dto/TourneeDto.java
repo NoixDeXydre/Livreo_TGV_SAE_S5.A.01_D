@@ -1,14 +1,15 @@
 package fr.tgv.api.dto;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public record TourneeDto(
-        LocalDate dateTournee,
-        Long idCamion,
-        Long idLivreur,
-        Long idPointDepart,
+        long idTournee,
+        LocalDateTime dateTournee,
+        long idCamion,
+        long idLivreur,
+        long idPointDepart,
         String etat,
         String algorithme,
-        Integer distanceTotaleM
+        long distanceTotaleM
 ) {
 }
