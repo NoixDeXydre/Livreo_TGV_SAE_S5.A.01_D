@@ -1,5 +1,6 @@
 package fr.tgv.api.controller;
 
+import fr.tgv.api.dto.ClientDto;
 import fr.tgv.api.model.Client;
 import fr.tgv.api.service.ClientService;
 import org.springframework.http.ResponseEntity;
@@ -47,7 +48,7 @@ public class ClientController {
      *              - 400 s'il n'est pas trouvé
      */
     @GetMapping("/{id}")
-    public ResponseEntity<Client> getClientById(@PathVariable String id) {
+    public ResponseEntity<Client> getClientById(@PathVariable Long id) {
         Client client = clientService.getClientById(id);
 
         if (client != null) {
@@ -64,13 +65,14 @@ public class ClientController {
      *              - 201 le client a bien été créé
      *              - 400 si la requête est erronée
      */
-    @PutMapping("/addClient")
-    public ResponseEntity<Client> createClient(@RequestBody Client client) {
+    @PostMapping
+    public ResponseEntity<Client> createClient(@RequestBody ClientDto client) {
         try {
             Client clientCree = clientService.createClient(client);
 
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
+                    .path("/{id}")
                     .buildAndExpand(clientCree.getId())
                     .toUri();
 
@@ -89,12 +91,12 @@ public class ClientController {
      *              - 404 si le client à modifier n'as pas été trouvé
      *              - 400 si la requête est erronée
      */
-    @PatchMapping("/updateClient/{id}")
-    public ResponseEntity<Client> updateClient(@PathVariable String id, @RequestBody Client client) {
+    @PatchMapping("/{id}")
+    public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody ClientDto client) {
         try {
             Client clientModifie = clientService.updateClient(id, client);
 
-            if (client == null) {
+            if (clientModifie == null) {
                 return ResponseEntity.notFound().build();
             }
 
@@ -111,8 +113,8 @@ public class ClientController {
      *              - 204 si le client a bien été supprimé
      *              - 404 si le client n'as pas été trouvé
      */
-    @DeleteMapping("/deleteClient/{id}")
-    public ResponseEntity<Client> deleteClient(@PathVariable String id) {
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Client> deleteClient(@PathVariable Long id) {
         if(clientService.deleteClient(id)) {
             return ResponseEntity.noContent().build();
         } else {

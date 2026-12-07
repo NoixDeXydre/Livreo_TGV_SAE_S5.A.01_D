@@ -1,6 +1,6 @@
 package fr.tgv.api.service;
 
-import fr.tgv.api.dto.ColisRequest;
+import fr.tgv.api.dto.ColisDto;
 import fr.tgv.api.model.Colis;
 import fr.tgv.api.model.Commande;
 import fr.tgv.api.model.Tournee;
@@ -38,7 +38,7 @@ public class ColisService {
     }
 
     @Transactional
-    public Colis createColis(ColisRequest req) {
+    public Colis createColis(ColisDto req) {
         if (req == null || req.idCommande() == null) {
             throw new IllegalArgumentException("Le colis doit être rattaché à une commande");
         }
@@ -51,7 +51,7 @@ public class ColisService {
      * @return le colis modifié, ou null s'il n'existe pas
      */
     @Transactional
-    public Colis updateColis(Long id, ColisRequest req) {
+    public Colis updateColis(Long id, ColisDto req) {
         if (req == null) {
             throw new IllegalArgumentException("Le colis est invalide");
         }
@@ -73,7 +73,7 @@ public class ColisService {
     }
 
     /* Copie les champs non nuls de la requête dans l'entité */
-    private void appliquer(Colis colis, ColisRequest req) {
+    private void appliquer(Colis colis, ColisDto req) {
         if (req.idCommande() != null) {
             Commande commande = commandeRepository.findById(req.idCommande())
                     .orElseThrow(() -> new IllegalArgumentException("Commande introuvable"));

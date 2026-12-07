@@ -1,5 +1,13 @@
 package fr.tgv.api.controller;
 
+import java.net.URI;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.http.ResponseEntity;
+import fr.tgv.api.service.ColisService;
+import fr.tgv.api.service.EtapeService;
+import fr.tgv.api.model.Colis;
+import fr.tgv.api.model.Etape;
+import fr.tgv.api.dto.TourneeDto;
 import fr.tgv.api.model.Tournee;
 import fr.tgv.api.service.TourneeService;
 import org.springframework.web.bind.annotation.*;
@@ -11,33 +19,66 @@ import java.util.List;
 public class TourneeController {
 
     private final TourneeService tourneeService;
+    private final EtapeService etapeService;
+    private final ColisService colisService;
 
-    public TourneeController(TourneeService tourneeService) {
+    public TourneeController(TourneeService tourneeService, EtapeService etapeService,
+                             ColisService colisService) {
+        this.etapeService = etapeService;
+        this.colisService = colisService;
         this.tourneeService = tourneeService;
     }
 
     @GetMapping
-    public List<Tournee> getAllTournees() {
-        return tourneeService.getAllTournees();
+    public ResponseEntity<List<Tournee>> getAllTournees() {
+        return ResponseEntity.ok(tourneeService.getAllTournees());
     }
 
     @GetMapping("/{id}")
-    public Tournee getTourneeById(@PathVariable String id) {
-        return tourneeService.getTourneeById(id);
+    public ResponseEntity<Tournee> getTourneeById(@PathVariable Long id) {
+        Tournee tournee = tourneeService.getTourneeById(id);
+        return tournee != null ? ResponseEntity.ok(tournee) : ResponseEntity.notFound().build();
     }
 
     @PostMapping
-    public Tournee createTournee(@RequestBody Tournee tournee) {
-        return tourneeService.createTournee(tournee);
+    public ResponseEntity<Tournee> createTournee(@RequestBody TourneeDto tournee) {
+        try {
+            Tournee cree = tourneeService.createTournee(tournee);
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(cree.getId())
+                    .toUri();
+            return ResponseEntity.created(location).body(cree);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @PutMapping("/{id}")
-    public Tournee updateTournee(@PathVariable String id, @RequestBody Tournee tournee) {
-        return tourneeService.updateTournee(id, tournee);
+    public ResponseEntity<Tournee> updateTournee(@PathVariable Long id, @RequestBody TourneeDto tournee) {
+        try {
+            Tournee modifie = tourneeService.updateTournee(id, tournee);
+            return modifie != null ? ResponseEntity.ok(modifie) : ResponseEntity.notFound().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @DeleteMapping("/{id}")
-    public void deleteTournee(@PathVariable String id) {
-        tourneeService.deleteTournee(id);
+    public ResponseEntity<Void> deleteTournee(@PathVariable Long id) {
+        return tourneeService.deleteTournee(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/{id}/etapes")
+    public ResponseEntity<List<Etape>> getEtapesByTournee(@PathVariable Long id) {
+        return ResponseEntity.ok(etapeService.getEtapesByTournee(id));
+    }
+
+    @GetMapping("/{id}/colis")
+    public ResponseEntity<List<Colis>> getColisByTournee(@PathVariable Long id) {
+        return ResponseEntity.ok(colisService.getColisByTournee(id));
     }
 }

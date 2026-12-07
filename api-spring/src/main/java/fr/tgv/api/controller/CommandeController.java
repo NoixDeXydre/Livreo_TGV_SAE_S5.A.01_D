@@ -1,5 +1,11 @@
 package fr.tgv.api.controller;
 
+import java.net.URI;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.http.ResponseEntity;
+import fr.tgv.api.service.PieceService;
+import fr.tgv.api.model.Piece;
+import fr.tgv.api.dto.CommandeDto;
 import fr.tgv.api.model.Commande;
 import fr.tgv.api.service.CommandeService;
 import org.springframework.web.bind.annotation.*;
@@ -11,33 +17,58 @@ import java.util.List;
 public class CommandeController {
 
     private final CommandeService commandeService;
+    private final PieceService pieceService;
 
-    public CommandeController(CommandeService commandeService) {
+    public CommandeController(CommandeService commandeService, PieceService pieceService) {
+        this.pieceService = pieceService;
         this.commandeService = commandeService;
     }
 
     @GetMapping
-    public List<Commande> getAllCommandes() {
-        return commandeService.getAllCommandes();
+    public ResponseEntity<List<Commande>> getAllCommandes() {
+        return ResponseEntity.ok(commandeService.getAllCommandes());
     }
 
     @GetMapping("/{id}")
-    public Commande getCommandeById(@PathVariable String id) {
-        return commandeService.getCommandeById(id);
+    public ResponseEntity<Commande> getCommandeById(@PathVariable Long id) {
+        Commande commande = commandeService.getCommandeById(id);
+        return commande != null ? ResponseEntity.ok(commande) : ResponseEntity.notFound().build();
     }
 
     @PostMapping
-    public Commande createCommande(@RequestBody Commande commande) {
-        return commandeService.createCommande(commande);
+    public ResponseEntity<Commande> createCommande(@RequestBody CommandeDto commande) {
+        try {
+            Commande cree = commandeService.createCommande(commande);
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(cree.getId())
+                    .toUri();
+            return ResponseEntity.created(location).body(cree);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @PutMapping("/{id}")
-    public Commande updateCommande(@PathVariable String id, @RequestBody Commande commande) {
-        return commandeService.updateCommande(id, commande);
+    public ResponseEntity<Commande> updateCommande(@PathVariable Long id, @RequestBody CommandeDto commande) {
+        try {
+            Commande modifie = commandeService.updateCommande(id, commande);
+            return modifie != null ? ResponseEntity.ok(modifie) : ResponseEntity.notFound().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @DeleteMapping("/{id}")
-    public void deleteCommande(@PathVariable String id) {
-        commandeService.deleteCommande(id);
+    public ResponseEntity<Void> deleteCommande(@PathVariable Long id) {
+        return commandeService.deleteCommande(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/{id}/pieces")
+    public ResponseEntity<List<Piece>> getPiecesByCommande(@PathVariable Long id) {
+        return ResponseEntity.ok(pieceService.getPiecesByCommande(id));
     }
 }

@@ -1,6 +1,7 @@
 package fr.tgv.api.controller;
 
-import fr.tgv.api.dto.ColisRequest;
+import fr.tgv.api.model.vue.VueColis;
+import fr.tgv.api.dto.ColisDto;
 import fr.tgv.api.model.Colis;
 import fr.tgv.api.service.ColisService;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ public class ColisController {
     }
 
     @GetMapping("/commande/{idCommande}")
-    public ResponseEntity<List<Colis>> getColisByCommande(@PathVariable Long idCommande) {
+    public ResponseEntity<List<VueColis>> getColisByCommande(@PathVariable Long idCommande) {
         return ResponseEntity.ok(colisService.getColisByCommande(idCommande));
     }
 
@@ -32,7 +33,7 @@ public class ColisController {
     }
 
     @PostMapping
-    public ResponseEntity<Colis> createColis(@RequestBody ColisRequest req) {
+    public ResponseEntity<Colis> createColis(@RequestBody ColisDto req) {
         try {
             Colis colisCree = colisService.createColis(req);
             URI location = ServletUriComponentsBuilder
@@ -47,7 +48,7 @@ public class ColisController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<Colis> updateColis(@PathVariable Long id, @RequestBody ColisRequest req) {
+    public ResponseEntity<Colis> updateColis(@PathVariable Long id, @RequestBody ColisDto req) {
         try {
             Colis colisModifie = colisService.updateColis(id, req);
             return colisModifie != null ? ResponseEntity.ok(colisModifie) : ResponseEntity.notFound().build();

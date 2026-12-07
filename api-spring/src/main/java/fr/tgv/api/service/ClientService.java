@@ -68,7 +68,7 @@ public class ClientService {
         }
 
         /* On vérifie que le client existe */
-        if (clientRepository.existsById(id)) {
+        if (!clientRepository.existsById(id)) {
             return null;
         }
 

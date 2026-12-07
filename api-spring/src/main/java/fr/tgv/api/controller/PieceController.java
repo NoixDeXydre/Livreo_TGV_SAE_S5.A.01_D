@@ -1,5 +1,6 @@
 package fr.tgv.api.controller;
 
+import fr.tgv.api.dto.PieceDto;
 import fr.tgv.api.model.Piece;
 import fr.tgv.api.service.PieceService;
 import org.springframework.http.ResponseEntity;
@@ -47,7 +48,7 @@ public class PieceController {
      *              - 400 s'il n'est pas trouvé
      */
     @GetMapping("/{id}")
-    public ResponseEntity<Piece> getPieceById(@PathVariable String id) {
+    public ResponseEntity<Piece> getPieceById(@PathVariable Long id) {
         Piece piece = pieceService.getPieceById(id);
 
         if (piece != null) {
@@ -64,13 +65,14 @@ public class PieceController {
      *              - 201 la pièce a bien été créé
      *              - 400 si la requête est erronée
      */
-    @PutMapping("/addClient")
-    public ResponseEntity<Piece> createPiece(@RequestBody Piece piece) {
+    @PostMapping
+    public ResponseEntity<Piece> createPiece(@RequestBody PieceDto piece) {
         try {
             Piece pieceCree = pieceService.createPiece(piece);
 
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
+                    .path("/{id}")
                     .buildAndExpand(pieceCree.getId())
                     .toUri();
 
@@ -89,12 +91,12 @@ public class PieceController {
      *              - 404 si la pièce à modifier n'as pas été trouvé
      *              - 400 si la requête est erronée
      */
-    @PatchMapping("/updateClient/{id}")
-    public ResponseEntity<Piece> updatePiece(@PathVariable String id, @RequestBody Piece piece) {
+    @PatchMapping("/{id}")
+    public ResponseEntity<Piece> updatePiece(@PathVariable Long id, @RequestBody PieceDto piece) {
         try {
             Piece pieceModifie = pieceService.updatePiece(id, piece);
 
-            if (piece == null) {
+            if (pieceModifie == null) {
                 return ResponseEntity.notFound().build();
             }
 
@@ -111,8 +113,8 @@ public class PieceController {
      *              - 204 si la pièce a bien été supprimé
      *              - 404 si la pièce n'as pas été trouvé
      */
-    @DeleteMapping("/deleteClient/{id}")
-    public ResponseEntity<Piece> deletePiece(@PathVariable String id) {
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Piece> deletePiece(@PathVariable Long id) {
         if(pieceService.deletePiece(id)) {
             return ResponseEntity.noContent().build();
         } else {
