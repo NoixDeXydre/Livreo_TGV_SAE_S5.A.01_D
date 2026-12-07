@@ -1,6 +1,6 @@
 package fr.tgv.api.service;
 
-import fr.tgv.api.dto.ArticleDTO;
+import fr.tgv.api.dto.ArticleDto;
 import fr.tgv.api.model.Article;
 import fr.tgv.api.repository.ArticleRepository;
 import fr.tgv.api.request.ArticleRequest;
@@ -21,7 +21,7 @@ public class ArticleService {
     }
 
     @Transactional
-    public ArticleDTO createArticle(ArticleRequest req) {
+    public ArticleDto createArticle(ArticleRequest req) {
 
         if (req == null || req.idReference() == null
                 || req.idReference().isBlank()) {
@@ -36,23 +36,23 @@ public class ArticleService {
         article.setIdReference(req.idReference());
         article.setActif(true);
         appliquer(article, req);
-        return ArticleDTO.from(articleRepository.save(article));
+        return ArticleDto.from(articleRepository.save(article));
     }
 
     @Transactional
-    public List<ArticleDTO> getArticles(boolean actifsSeulement) {
+    public List<ArticleDto> getArticles(boolean actifsSeulement) {
 
         List<Article> articles = actifsSeulement
                 ? articleRepository.findAllByActifTrue()
                 : articleRepository.findAll();
-        return articles.stream().map(ArticleDTO::from).toList();
+        return articles.stream().map(ArticleDto::from).toList();
     }
 
     @Transactional
-    public Optional<ArticleDTO> getArticle(String reference) {
+    public Optional<ArticleDto> getArticle(String reference) {
 
         return articleRepository.findById(reference)
-                .map(ArticleDTO::from);
+                .map(ArticleDto::from);
     }
 
     /*

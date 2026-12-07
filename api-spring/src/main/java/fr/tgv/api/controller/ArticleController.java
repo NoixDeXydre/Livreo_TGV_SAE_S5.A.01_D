@@ -1,6 +1,6 @@
 package fr.tgv.api.controller;
 
-import fr.tgv.api.dto.ArticleDTO;
+import fr.tgv.api.dto.ArticleDto;
 import fr.tgv.api.request.ArticleRequest;
 import fr.tgv.api.service.ArticleService;
 import org.springframework.http.ResponseEntity;
@@ -28,11 +28,11 @@ public class ArticleController {
     }
 
     @PostMapping
-    public ResponseEntity<ArticleDTO> createArticle(@RequestBody ArticleRequest articleRequest) {
+    public ResponseEntity<ArticleDto> createArticle(@RequestBody ArticleRequest articleRequest) {
 
         try {
 
-            ArticleDTO articleDto = articleService.createArticle(articleRequest);
+            ArticleDto articleDto = articleService.createArticle(articleRequest);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
@@ -45,14 +45,14 @@ public class ArticleController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ArticleDTO>> getArticles(
+    public ResponseEntity<List<ArticleDto>> getArticles(
             @RequestParam(defaultValue = "true") boolean actifs) {
 
         return ResponseEntity.ok(articleService.getArticles(actifs));
     }
 
     @GetMapping("/{reference}")
-    public ResponseEntity<ArticleDTO> getArticle(
+    public ResponseEntity<ArticleDto> getArticle(
             @PathVariable String reference) {
 
         return ResponseEntity.of(articleService.getArticle(reference));

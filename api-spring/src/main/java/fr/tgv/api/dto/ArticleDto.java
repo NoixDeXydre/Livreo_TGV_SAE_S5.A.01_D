@@ -5,7 +5,7 @@ import fr.tgv.api.model.Article;
 /*
  * Est utilisé en tant que mapper.
  */
-public record ArticleDTO
+public record ArticleDto
         (
             String idReference,
             String designation,
@@ -14,8 +14,8 @@ public record ArticleDTO
         ) {
 
     /** @return un mapper depuis un article */
-    public static ArticleDTO from(Article article) {
-        return new ArticleDTO(article.getIdReference(), article.getDesignation(),
+    public static ArticleDto from(Article article) {
+        return new ArticleDto(article.getIdReference(), article.getDesignation(),
                 article.getPoidsUnitaireG(), article.isActif());
     }
 }
