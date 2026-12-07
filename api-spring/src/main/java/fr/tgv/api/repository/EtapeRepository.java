@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface EtapeRepository extends JpaRepository<Etape, Long> {
 
-    List<Etape> findAllByTournee_IdOrderByOrdreAsc(Long idTournee);
+    List<Etape> findAllByTourneeIdOrderByOrdreAsc(Long idTournee);
 }
