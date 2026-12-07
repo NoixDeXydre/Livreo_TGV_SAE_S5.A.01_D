@@ -33,9 +33,8 @@ public class BonLivraisonController {
 
     @PostMapping
     public ResponseEntity<BonLivraison> createBonLivraison(@RequestBody BonLivraisonDto bonLivraisonDto) {
-        BonLivraison bonLivraison = new BonLivraison(bonLivraisonDto);
         try {
-            BonLivraison cree = bonLivraisonService.createBonLivraison(bonLivraison);
+            BonLivraison cree = bonLivraisonService.createBonLivraison(bonLivraisonDto);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
@@ -49,9 +48,8 @@ public class BonLivraisonController {
 
     @PutMapping("/{id}")
     public ResponseEntity<BonLivraison> updateBonLivraison(@PathVariable Long id, @RequestBody BonLivraisonDto bonLivraisonDto) {
-        BonLivraison bonLivraison = new BonLivraison(bonLivraisonDto);
         try {
-            BonLivraison modifie = bonLivraisonService.updateBonLivraison(id, bonLivraison);
+            BonLivraison modifie = bonLivraisonService.updateBonLivraison(id, bonLivraisonDto);
             return modifie != null ? ResponseEntity.ok(modifie) : ResponseEntity.notFound().build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();

@@ -8,6 +8,7 @@ import java.util.List;
 
 @Service
 public class CamionService {
+
     public final CamionRepository camionRepository;
 
     public CamionService(CamionRepository camionRepository) {

@@ -65,9 +65,9 @@ public class LieuController {
      */
     @PutMapping("addLieu")
     public ResponseEntity<Lieu> createLieu(@RequestBody LieuDto lieuDto) {
-        Lieu lieu = new Lieu(lieuDto);
+
         try {
-            Lieu pieceCree = lieuService.createLieu(lieu);
+            Lieu pieceCree = lieuService.createLieu(lieuDto);
 
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -92,9 +92,8 @@ public class LieuController {
      */
     @PatchMapping("updateLieu/{id}")
     public ResponseEntity<Lieu> updatePiece(@PathVariable Long id, @RequestBody LieuDto lieuDto) {
-        Lieu lieu = new Lieu(lieuDto);
         try {
-            Lieu lieuModifie = lieuService.updateLieu(id, lieu);
+            Lieu lieuModifie = lieuService.updateLieu(id, lieuDto);
 
             if (lieuModifie == null) {
                 return ResponseEntity.notFound().build();

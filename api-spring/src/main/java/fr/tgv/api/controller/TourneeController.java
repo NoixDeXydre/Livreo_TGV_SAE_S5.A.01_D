@@ -42,9 +42,9 @@ public class TourneeController {
 
     @PutMapping("addTournee")
     public ResponseEntity<Tournee> createTournee(@RequestBody TourneeDto tourneeDto) {
-        Tournee tournee = new Tournee(tourneeDto);
+
         try {
-            Tournee cree = tourneeService.createTournee(tournee);
+            Tournee cree = tourneeService.createTournee(tourneeDto);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
@@ -58,9 +58,8 @@ public class TourneeController {
 
     @PatchMapping("updateTournee/{id}")
     public ResponseEntity<Tournee> updateTournee(@PathVariable Long id, @RequestBody TourneeDto tourneeDto) {
-        Tournee tournee = new Tournee(tourneeDto);
         try {
-            Tournee modifie = tourneeService.updateTournee(id, tournee);
+            Tournee modifie = tourneeService.updateTournee(id, tourneeDto);
             return modifie != null ? ResponseEntity.ok(modifie) : ResponseEntity.notFound().build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();

@@ -1,8 +1,10 @@
 package fr.tgv.api.service;
 
+import fr.tgv.api.dto.LieuDto;
 import fr.tgv.api.model.Lieu;
 import fr.tgv.api.repository.LieuRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -13,81 +15,68 @@ import java.util.List;
 @Service
 public class LieuService {
 
-    /** Répertoire qui permet de communiquer avec la collection lieu */
+    /** Répertoire qui permet de communiquer avec la table lieu */
     private final LieuRepository lieuRepository;
 
-    /**
-     * Crée un service
-     * @param lieuRepository répertoire des lieux
-     */
     public LieuService(LieuRepository lieuRepository) {
         this.lieuRepository = lieuRepository;
     }
 
-    /**
-     * Récupère la liste de tous les lieux
-     * @return la liste des lieux
-     */
+    @Transactional(readOnly = true)
     public List<Lieu> getAllLieux() {
         return lieuRepository.findAll();
     }
 
-    /**
-     * Récupère un lieu en fonction de son id
-     * @param id l'id de la pièce
-     * @return La pièce s'il le trouve, null sinon
-     */
-    public Lieu getLieuById(long id) {
+    @Transactional(readOnly = true)
+    public Lieu getLieuById(Long id) {
         return lieuRepository.findById(id).orElse(null);
     }
 
-    /**
-     * Crée un nouveau lieu
-     * @param lieu Les données de la pièce
-     * @return La pièce créée
-     * @throws IllegalArgumentException si la pièce à créer est null
-     */
-    public Lieu createLieu(Lieu lieu) {
-        if (lieu == null) {
-            throw new IllegalArgumentException("Le pièce est invalide");
+    @Transactional
+    public Lieu createLieu(LieuDto dto) {
+        if (dto == null || dto.adresse() == null) {
+            throw new IllegalArgumentException("Le lieu est invalide");
         }
-
+        Lieu lieu = new Lieu();
+        appliquer(lieu, dto);
         return lieuRepository.save(lieu);
     }
 
     /**
-     * Met à jour un lieu existant
-     * @param id l'id de la pièce
-     * @param lieu Les données de la pièce à modifier
-     * @return Le lieu modifié ou null s'il n'est pas trouvé
-     * @throws IllegalArgumentException si le lieu modifié est null
+     * @return le lieu modifié, ou null s'il n'existe pas
      */
-    public Lieu updateLieu(long id, Lieu lieu) {
-        if (lieu == null) {
-            throw new IllegalArgumentException("La pièce est invalide");
+    @Transactional
+    public Lieu updateLieu(Long id, LieuDto dto) {
+
+        if (dto == null) {
+            throw new IllegalArgumentException("Le lieu est invalide");
         }
 
-        /* On vérifie que le lieu existe */
-        if (lieuRepository.existsById(id)) {
+        Lieu lieu = lieuRepository.findById(id).orElse(null);
+        if (lieu == null) {
             return null;
         }
 
-        return lieuRepository.save(lieu);
+        appliquer(lieu, dto);
+        return lieu;
     }
 
-    /**
-     * Supprime un lieu existant
-     * @param id
-     * @return vrai si la suppression a été effectuée, faux sinon
-     */
-    public boolean deletePiece(long id) {
-        /* On vérifie que la pièce existe */
-        if (lieuRepository.existsById(id)) {
-            /* Sinon, on renvoie une erreur */
-            lieuRepository.deleteById(id);
-            return true;
-        } else {
+    @Transactional
+    public boolean deletePiece(Long id) {
+
+        if (!lieuRepository.existsById(id)) {
             return false;
         }
+
+        lieuRepository.deleteById(id);
+        return true;
+    }
+
+    private void appliquer(Lieu lieu, LieuDto dto) {
+        if (dto.adresse() != null) lieu.setAdresse(dto.adresse());
+        if (dto.codePostal() != null) lieu.setCodePostal(dto.codePostal());
+        if (dto.ville() != null) lieu.setVille(dto.ville());
+        if (dto.latitude() != null) lieu.setLatitude(dto.latitude());
+        if (dto.longitude() != null) lieu.setLongitude(dto.longitude());
     }
 }

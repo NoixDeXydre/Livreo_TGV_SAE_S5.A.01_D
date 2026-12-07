@@ -1,35 +1,29 @@
 package fr.tgv.api.model;
 
-import fr.tgv.api.dto.BonLivraisonDto;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Entity
+@NoArgsConstructor
 @Getter
 @Setter
 @Table(name = "bon_livraison")
 public class BonLivraison {
-
-    public BonLivraison(BonLivraisonDto bonLivraisonDto) {
-        setId(bonLivraisonDto.idBon());
-        setIdColis(bonLivraisonDto.idColis());
-        setDateHeureLivraison(bonLivraisonDto.dateHeureLivraison());
-        setDateReception(bonLivraisonDto.dateReception());
-        setCommentaire(bonLivraisonDto.commentaire());
-        setAdresseLivree(bonLivraisonDto.adresseLivree());
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_bon")
     private Long id;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_colis", nullable = false)
-    private long idColis;
+    private Colis colis;
 
     @Column(name = "date_heure_livraison")
     private LocalDateTime dateHeureLivraison;
@@ -43,4 +37,9 @@ public class BonLivraison {
     /* Copie de l'adresse au moment de la livraison */
     @Column(name = "adresse_livree", length = 255)
     private String adresseLivree;
+
+    /* Ids exposés en JSON à la place des associations */
+    public Long getIdColis() {
+        return colis != null ? colis.getId() : null;
+    }
 }

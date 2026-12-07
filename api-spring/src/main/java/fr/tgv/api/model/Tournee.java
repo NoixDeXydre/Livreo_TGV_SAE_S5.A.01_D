@@ -1,8 +1,9 @@
 package fr.tgv.api.model;
 
-import fr.tgv.api.dto.TourneeDto;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
@@ -10,21 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@NoArgsConstructor
 @Getter
 @Setter
 @Table(name = "tournee")
 public class Tournee {
-
-    public Tournee(TourneeDto tourneeDto) {
-        setId(tourneeDto.idTournee());
-        setDateTournee(tourneeDto.dateTournee());
-        setIdCamion(tourneeDto.idCamion());
-        setIdLivreur(tourneeDto.idLivreur());
-        setIdPointDepart(tourneeDto.idPointDepart());
-        setEtat(tourneeDto.etat());
-        setAlgorithme(tourneeDto.algorithme());
-        setDistanceTotaleM(tourneeDto.distanceTotaleM());
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -34,17 +25,20 @@ public class Tournee {
     @Column(name = "date_tournee", nullable = false)
     private LocalDate dateTournee;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_camion", nullable = false)
-    private Long idCamion;
+    private Camion camion;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_livreur")
-    private Long idLivreur;
+    private Utilisateur livreur;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_point_depart", nullable = false)
-    private Long idPointDepart;
+    private PointDepart pointDepart;
 
     @Column(name = "etat", length = 20)
     private String etat;
@@ -53,15 +47,30 @@ public class Tournee {
     private String algorithme;
 
     @Column(name = "distance_totale_m")
-    private Long distanceTotaleM;
+    private Integer distanceTotaleM;
 
     /* Les étapes n'existent pas sans leur tournée */
+    @JsonIgnore
     @OneToMany(mappedBy = "tournee", cascade = CascadeType.ALL,
             orphanRemoval = true)
     @OrderBy("ordre ASC")
     private List<Etape> etapes = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "tournee")
     @OrderBy("positionPile ASC")
     private List<Colis> colis = new ArrayList<>();
+
+    /* Ids exposés en JSON à la place des associations */
+    public Long getIdCamion() {
+        return camion != null ? camion.getId() : null;
+    }
+
+    public Long getIdLivreur() {
+        return livreur != null ? livreur.getId() : null;
+    }
+
+    public Long getIdPointDepart() {
+        return pointDepart != null ? pointDepart.getId() : null;
+    }
 }

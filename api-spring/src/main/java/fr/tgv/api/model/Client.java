@@ -1,28 +1,20 @@
 package fr.tgv.api.model;
 
-import fr.tgv.api.dto.ClientDto;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@NoArgsConstructor
 @Getter
 @Setter
 @Table(name = "client")
 public class Client {
-
-    public Client(ClientDto clientDto) {
-        setId(clientDto.idClient());
-        setNom(clientDto.nom());
-        setPrenom(clientDto.prenom());
-        setTelephone(clientDto.telephone());
-        setEmail(clientDto.email());
-        setLieu(clientDto.idLieu());
-        setActif(clientDto.actif());
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,13 +33,20 @@ public class Client {
     @Column(name = "email", length = 255)
     private String email;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_lieu", nullable = false)
-    private long lieu;
+    private Lieu lieu;
 
     @Column(name = "actif", nullable = false)
     private boolean actif;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "client")
     private List<Commande> commandes = new ArrayList<>();
+
+    /* Ids exposés en JSON à la place des associations */
+    public Long getIdLieu() {
+        return lieu != null ? lieu.getId() : null;
+    }
 }

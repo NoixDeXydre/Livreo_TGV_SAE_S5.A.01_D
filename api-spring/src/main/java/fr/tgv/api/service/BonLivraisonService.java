@@ -3,7 +3,9 @@ package fr.tgv.api.service;
 import fr.tgv.api.dto.BonLivraisonDto;
 import fr.tgv.api.model.BonLivraison;
 import fr.tgv.api.repository.BonLivraisonRepository;
+import fr.tgv.api.repository.ColisRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -11,46 +13,81 @@ import java.util.List;
 public class BonLivraisonService {
 
     private final BonLivraisonRepository bonLivraisonRepository;
+    private final ColisRepository colisRepository;
 
-    public BonLivraisonService(BonLivraisonRepository bonLivraisonRepository) {
+    public BonLivraisonService(
+            BonLivraisonRepository bonLivraisonRepository,
+            ColisRepository colisRepository) {
         this.bonLivraisonRepository = bonLivraisonRepository;
+        this.colisRepository = colisRepository;
     }
 
+    @Transactional(readOnly = true)
     public List<BonLivraison> getAllBonsLivraison() {
         return bonLivraisonRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
     public BonLivraison getBonLivraisonById(Long id) {
         return bonLivraisonRepository.findById(id).orElse(null);
     }
 
-    public BonLivraison createBonLivraison(BonLivraison bonLivraison) {
-        if (bonLivraison == null) {
-            throw new IllegalArgumentException("Le bon de livraison est invalide");
+    @Transactional
+    public BonLivraison createBonLivraison(BonLivraisonDto dto) {
+        if (dto == null || dto.idColis() == null) {
+            throw new IllegalArgumentException("Le bon est invalide");
         }
-
-        return bonLivraisonRepository.save(bonLivraison);
+        BonLivraison bon = new BonLivraison();
+        appliquer(bon, dto);
+        return bonLivraisonRepository.save(bon);
     }
 
-    public BonLivraison updateBonLivraison(Long id, BonLivraison bonLivraison) {
-        if (bonLivraison == null) {
-            throw new IllegalArgumentException("Le bon de livraison est invalide");
+    /**
+     * @return le bon modifié, ou null s'il n'existe pas
+     */
+    @Transactional
+    public BonLivraison updateBonLivraison(Long id, BonLivraisonDto dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Le bon est invalide");
         }
-
-        /* On vérifie que le bon de livraison existe */
-        if (bonLivraisonRepository.existsById(id)) {
+        BonLivraison bon = bonLivraisonRepository.findById(id)
+                .orElse(null);
+        if (bon == null) {
             return null;
         }
-
-        return bonLivraisonRepository.save(bonLivraison);
+        appliquer(bon, dto);
+        return bon;
     }
 
+    @Transactional
     public boolean deleteBonLivraison(Long id) {
-        if (bonLivraisonRepository.existsById(id)) {
-            bonLivraisonRepository.deleteById(id);
-            return true;
+        if (!bonLivraisonRepository.existsById(id)) {
+            return false;
+        }
+        bonLivraisonRepository.deleteById(id);
+        return true;
+    }
+
+    private void appliquer(BonLivraison bon, BonLivraisonDto dto) {
+
+        if (dto.idColis() != null) {
+            bon.setColis(colisRepository.findById(dto.idColis())
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Colis introuvable")));
         }
 
-        return false;
+        if (dto.dateHeureLivraison() != null) {
+            bon.setDateHeureLivraison(dto.dateHeureLivraison());
+        }
+
+        if (dto.dateReception() != null) {
+            bon.setDateReception(dto.dateReception());
+        }
+
+        if (dto.commentaire() != null) bon.setCommentaire(dto.commentaire());
+
+        if (dto.adresseLivree() != null) {
+            bon.setAdresseLivree(dto.adresseLivree());
+        }
     }
 }

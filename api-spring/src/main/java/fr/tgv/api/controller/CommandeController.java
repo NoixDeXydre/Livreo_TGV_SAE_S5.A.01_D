@@ -37,9 +37,9 @@ public class CommandeController {
 
     @PutMapping("addCommande")
     public ResponseEntity<Commande> createCommande(@RequestBody CommandeDto commandeDto) {
-        Commande commande = new Commande(commandeDto);
+
         try {
-            Commande cree = commandeService.createCommande(commande);
+            Commande cree = commandeService.createCommande(commandeDto);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
@@ -53,9 +53,8 @@ public class CommandeController {
 
     @PatchMapping("updateCommande/{id}")
     public ResponseEntity<Commande> updateCommande(@PathVariable Long id, @RequestBody CommandeDto commandeDto) {
-        Commande commande = new Commande(commandeDto);
         try {
-            Commande modifie = commandeService.updateCommande(id, commande);
+            Commande modifie = commandeService.updateCommande(id, commandeDto);
             return modifie != null ? ResponseEntity.ok(modifie) : ResponseEntity.notFound().build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();

@@ -1,10 +1,15 @@
 package fr.tgv.api.model.vue;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Immutable;
 
-/* Vue SQL en lecture seule : aucune écriture possible via JPA */
+// TODO Supprimer cette table et créer cette vue via MySQL.
+// Vue SQL en lecture seule : aucune écriture possible via JPA
 @Entity
+@Getter
+@NoArgsConstructor
 @Immutable
 @Table(name = "vue_colis")
 public class VueColis {
