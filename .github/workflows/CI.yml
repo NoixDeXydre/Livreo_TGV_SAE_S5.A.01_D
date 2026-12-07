@@ -6,6 +6,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   # Api Spring Boot
   api:
@@ -82,10 +89,7 @@ jobs:
         run: ./mvnw -B org.jacoco:jacoco-maven-plugin:${JACOCO_VERSION}:report
 
       - name: Analyse SonarCloud
-        if: >-
-          !cancelled()
-          && env.SONAR_TOKEN != ''
-          && hashFiles('api-spring/target/classes/**') != ''
+        if: env.SONAR_TOKEN != '' && hashFiles('api-spring/pom.xml') != ''
         run: |
           ./mvnw -B \
             org.sonarsource.scanner.maven:sonar-maven-plugin:${SONAR_MAVEN_VERSION}:sonar \
@@ -109,8 +113,8 @@ jobs:
         with:
           name: rapport-tests-api
           path: api-spring/target/surefire-reports/
-  
-  # Appplication mobile
+
+  # Application mobile
   mobile:
     name: Mobile - tests unitaires
     runs-on: ubuntu-latest
@@ -144,7 +148,8 @@ jobs:
         with:
           name: rapport-tests-mobile
           path: Android/app/build/reports/tests/
-  # Sites web (Atelier)
+
+  # Site web (Atelier)
   site:
     name: Site - syntaxe PHP
     runs-on: ubuntu-latest
