@@ -37,7 +37,7 @@ public class PieceService {
      * @param id l'id de la pièce
      * @return La pièce s'il le trouve, null sinon
      */
-    public Piece getPieceById(String id) {
+    public Piece getPieceById(long id) {
         return pieceRepository.findById(id).orElse(null);
     }
 
@@ -62,7 +62,7 @@ public class PieceService {
      * @return La pièce modifiée ou null s'il n'est pas trouvé
      * @throws IllegalArgumentException si le pièce modifié est null
      */
-    public Piece updatePiece(String id, Piece piece) {
+    public Piece updatePiece(long id, Piece piece) {
         if (piece == null) {
             throw new IllegalArgumentException("La pièce est invalide");
         }
@@ -80,7 +80,7 @@ public class PieceService {
      * @param id
      * @return vrai si la suppression a été effectuée, faux sinon
      */
-    public boolean deletePiece(String id) {
+    public boolean deletePiece(long id) {
         /* On vérifie que la pièce existe */
         if (pieceRepository.existsById(id)) {
             /* Sinon, on renvoie une erreur */

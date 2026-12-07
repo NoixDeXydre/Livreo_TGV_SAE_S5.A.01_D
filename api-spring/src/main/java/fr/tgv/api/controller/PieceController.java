@@ -48,7 +48,7 @@ public class PieceController {
      *              - 400 s'il n'est pas trouvé
      */
     @GetMapping("/{id}")
-    public ResponseEntity<Piece> getPieceById(@PathVariable Long id) {
+    public ResponseEntity<Piece> getPieceById(@PathVariable long id) {
         Piece piece = pieceService.getPieceById(id);
 
         if (piece != null) {
@@ -60,13 +60,14 @@ public class PieceController {
 
     /**
      * Crée une nouvelle pièce
-     * @param piece la pièce à créer
+     * @param pieceDto la pièce à créer
      * @return La pièce créée et un code
      *              - 201 la pièce a bien été créé
      *              - 400 si la requête est erronée
      */
-    @PostMapping
-    public ResponseEntity<Piece> createPiece(@RequestBody PieceDto piece) {
+    @PutMapping("addPiece")
+    public ResponseEntity<Piece> createPiece(@RequestBody PieceDto pieceDto) {
+        Piece piece = new Piece(pieceDto);
         try {
             Piece pieceCree = pieceService.createPiece(piece);
 
@@ -85,14 +86,15 @@ public class PieceController {
     /**
      * Modifie une pièce
      * @param id l'id de la randonnée à modifier
-     * @param piece la pièce modifié
+     * @param pieceDto la pièce modifié
      * @return La pièce et un code
      *              - 200 si la modification a été effectuée
      *              - 404 si la pièce à modifier n'as pas été trouvé
      *              - 400 si la requête est erronée
      */
-    @PatchMapping("/{id}")
-    public ResponseEntity<Piece> updatePiece(@PathVariable Long id, @RequestBody PieceDto piece) {
+    @PatchMapping("updatePiece/{id}")
+    public ResponseEntity<Piece> updatePiece(@PathVariable Long id, @RequestBody PieceDto pieceDto) {
+        Piece piece = new Piece(pieceDto);
         try {
             Piece pieceModifie = pieceService.updatePiece(id, piece);
 
@@ -113,12 +115,10 @@ public class PieceController {
      *              - 204 si la pièce a bien été supprimé
      *              - 404 si la pièce n'as pas été trouvé
      */
-    @DeleteMapping("/{id}")
+    @DeleteMapping("deletePiece/{id}")
     public ResponseEntity<Piece> deletePiece(@PathVariable Long id) {
-        if(pieceService.deletePiece(id)) {
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return pieceService.deletePiece(id)
+            ? ResponseEntity.noContent().build()
+            : ResponseEntity.notFound().build();
     }
 }
