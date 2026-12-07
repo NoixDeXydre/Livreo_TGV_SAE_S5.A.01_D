@@ -37,7 +37,7 @@ public class ClientService {
      * @param id l'id du client
      * @return Le client s'il le trouve, null sinon
      */
-    public Client getClientById(String id) {
+    public Client getClientById(long id) {
         return clientRepository.findById(id).orElse(null);
     }
 
@@ -62,7 +62,7 @@ public class ClientService {
      * @return Le client modifié ou null s'il n'est pas trouvé
      * @throws IllegalArgumentException si le client modifié est null
      */
-    public Client updateClient(String id, Client client) {
+    public Client updateClient(Long id, Client client) {
         if (client == null) {
             throw new IllegalArgumentException("Le client est invalide");
         }
@@ -77,10 +77,10 @@ public class ClientService {
 
     /**
      * Supprime un client existant
-     * @param id
+     * @param id l'id du client à supprimer
      * @return vrai si la suppression a été effectuée, faux sinon
      */
-    public boolean deleteClient(String id) {
+    public boolean deleteClient(Long id) {
         /* On vérifie que le client existe */
         if (clientRepository.existsById(id)) {
             /* Sinon, on renvoie une erreur */

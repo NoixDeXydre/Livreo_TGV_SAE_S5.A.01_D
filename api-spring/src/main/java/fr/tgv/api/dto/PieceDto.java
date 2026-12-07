@@ -4,11 +4,10 @@ import java.time.LocalDateTime;
 
 public record PieceDto(
         long idPiece,
-        String numero,
+        long referenceArticle,
         long idCommande,
-        String referenceArticle,
-        String etat,
         long idColis,
+        String etat,
         LocalDateTime dateFabrication
 ) {
 }
