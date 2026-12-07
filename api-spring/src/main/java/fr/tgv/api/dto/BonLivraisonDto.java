@@ -1,11 +1,12 @@
 package fr.tgv.api.dto;
 
-import java.time.LocalDateTime;
+import java.time.DateTime;
 
 public record BonLivraisonDto(
+        Long idBon
         Long idColis,
-        LocalDateTime dateHeureLivraison,
-        LocalDateTime dateReception,
+        DateTime dateHeureLivraison,
+        DateTime dateReception,
         String commentaire,
         String adresseLivree
 ) {
