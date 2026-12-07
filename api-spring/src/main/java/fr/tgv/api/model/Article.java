@@ -1,12 +1,16 @@
 package fr.tgv.api.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "article")
+@Getter
+@Setter
 public class Article {
 
     @Id
@@ -17,7 +21,7 @@ public class Article {
     private String designation;
 
     @Column(name = "poids_unitaire_g")
-    private Integer poidsUnitaireG;
+    private int poidsUnitaireG;
 
     @Column(name = "actif", nullable = false)
     private boolean actif;
