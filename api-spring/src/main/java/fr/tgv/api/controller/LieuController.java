@@ -61,11 +61,12 @@ public class LieuController {
      * @return La pièce créée et un code
      *              - 201 la pièce a bien été créé
      *              - 400 si la requête est erronée
-
+     */
+    @PutMapping("addLieux")
     public ResponseEntity<Lieu> createLieu(@RequestBody LieuDto lieuDto) {
         Lieu lieu = new Lieu(lieuDto);
         try {
-            Lieu pieceCree = LieuService.createLieu(lieu);
+            Lieu pieceCree = lieuService.createLieu(lieu);
 
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -78,5 +79,4 @@ public class LieuController {
             return ResponseEntity.badRequest().build();
         }
     }
-    */
 }
