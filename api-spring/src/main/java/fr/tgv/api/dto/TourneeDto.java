@@ -3,13 +3,13 @@ package fr.tgv.api.dto;
 import java.time.LocalDateTime;
 
 public record TourneeDto(
-        Long idTournee,
-        DateTime dateTournee,
-        Long idCamion,
-        Long idLivreur,
-        Long idPointDepart,
+        long idTournee,
+        LocalDateTime dateTournee,
+        long idCamion,
+        long idLivreur,
+        long idPointDepart,
         String etat,
         String algorithme,
-        Long distanceTotaleM
+        long distanceTotaleM
 ) {
 }
