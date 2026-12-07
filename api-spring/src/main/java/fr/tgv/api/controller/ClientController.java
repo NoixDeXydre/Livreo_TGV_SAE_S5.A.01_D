@@ -65,7 +65,7 @@ public class ClientController {
      *              - 201 le client a bien été créé
      *              - 400 si la requête est erronée
      */
-    @PutMapping
+    @PutMapping("addClient")
     public ResponseEntity<Client> createClient(@RequestBody ClientDto clientDto) {
         Client client = new Client(clientDto);
         try {
@@ -92,7 +92,7 @@ public class ClientController {
      *              - 404 si le client à modifier n'as pas été trouvé
      *              - 400 si la requête est erronée
      */
-    @PatchMapping("/{id}")
+    @PatchMapping("updateClient/{id}")
     public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody ClientDto clientDto) {
         Client client = new Client(clientDto);
         try {
@@ -115,7 +115,7 @@ public class ClientController {
      *              - 204 si le client a bien été supprimé
      *              - 404 si le client n'as pas été trouvé
      */
-    @DeleteMapping("/{id}")
+    @DeleteMapping("deleteClient/{id}")
     public ResponseEntity<Client> deleteClient(@PathVariable Long id) {
         return clientService.deleteClient(id)
                 ? ResponseEntity.noContent().build()
