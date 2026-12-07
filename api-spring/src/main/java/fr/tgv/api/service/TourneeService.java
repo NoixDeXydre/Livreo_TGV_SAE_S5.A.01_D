@@ -19,7 +19,7 @@ public class TourneeService {
         return tourneeRepository.findAll();
     }
 
-    public Tournee getTourneeById(String id) {
+    public Tournee getTourneeById(Long id) {
         return tourneeRepository.findById(id).orElse(null);
     }
 
@@ -27,12 +27,12 @@ public class TourneeService {
         return tourneeRepository.save(tournee);
     }
 
-    public Tournee updateTournee(String id, Tournee tournee) {
+    public Tournee updateTournee(Long id, Tournee tournee) {
         tournee.setId(id);
         return tourneeRepository.save(tournee);
     }
 
-    public void deleteTournee(String id) {
+    public void deleteTournee(Long id) {
         tourneeRepository.deleteById(id);
     }
 }

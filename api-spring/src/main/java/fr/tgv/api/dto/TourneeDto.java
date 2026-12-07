@@ -1,10 +1,10 @@
 package fr.tgv.api.dto;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public record TourneeDto(
         long idTournee,
-        LocalDateTime dateTournee,
+        LocalDate dateTournee,
         long idCamion,
         long idLivreur,
         long idPointDepart,
