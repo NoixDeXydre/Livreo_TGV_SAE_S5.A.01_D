@@ -60,13 +60,14 @@ public class ClientController {
 
     /**
      * Crée un nouveau client
-     * @param client le client à créer
+     * @param clientDto le client à créer
      * @return Le client créé et un code
      *              - 201 le client a bien été créé
      *              - 400 si la requête est erronée
      */
-    @PostMapping
-    public ResponseEntity<Client> createClient(@RequestBody ClientDto client) {
+    @PutMapping
+    public ResponseEntity<Client> createClient(@RequestBody ClientDto clientDto) {
+        Client client = new Client(clientDto);
         try {
             Client clientCree = clientService.createClient(client);
 
@@ -85,14 +86,15 @@ public class ClientController {
     /**
      * Modifie un client
      * @param id l'id de la randonnée à modifier
-     * @param client le client modifié
+     * @param clientDto le client modifié
      * @return Le client et un code
      *              - 200 si la modification a été effectuée
      *              - 404 si le client à modifier n'as pas été trouvé
      *              - 400 si la requête est erronée
      */
     @PatchMapping("/{id}")
-    public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody ClientDto client) {
+    public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody ClientDto clientDto) {
+        Client client = new Client(clientDto);
         try {
             Client clientModifie = clientService.updateClient(id, client);
 
@@ -115,10 +117,8 @@ public class ClientController {
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Client> deleteClient(@PathVariable Long id) {
-        if(clientService.deleteClient(id)) {
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return clientService.deleteClient(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 }
