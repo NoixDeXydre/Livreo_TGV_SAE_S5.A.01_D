@@ -19,20 +19,24 @@ public class TourneeService {
         return tourneeRepository.findAll();
     }
 
-    public Tournee getTourneeById(String id) {
+    public Tournee getTourneeById(Long id) {
         return tourneeRepository.findById(id).orElse(null);
     }
 
     public Tournee createTournee(Tournee tournee) {
+        if (tournee == null) {
+            throw new IllegalArgumentException("La tournée est invalide");
+        }
+
         return tourneeRepository.save(tournee);
     }
 
-    public Tournee updateTournee(String id, Tournee tournee) {
-        tournee.setId(id);
-        return tourneeRepository.save(tournee);
-    }
+    public boolean deleteTournee(Long id) {
+        if (!tourneeRepository.existsById(id)) {
+            return false;
+        }
 
-    public void deleteTournee(String id) {
         tourneeRepository.deleteById(id);
+        return true;
     }
 }
