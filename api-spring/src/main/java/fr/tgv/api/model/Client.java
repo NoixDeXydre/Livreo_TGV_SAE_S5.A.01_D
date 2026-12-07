@@ -1,13 +1,28 @@
 package fr.tgv.api.model;
 
+import fr.tgv.api.dto.ClientDto;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Getter
+@Setter
 @Table(name = "client")
 public class Client {
+
+    public Client(ClientDto clientDto) {
+        setId(clientDto.id());
+        setNom(clientDto.nom());
+        setPrenom(clientDto.prenom());
+        setTelephone(clientDto.telephone());
+        setEmail(clientDto.email());
+        setLieu(clientDto.idLieu());
+        setActif(clientDto.actif());
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,7 +43,7 @@ public class Client {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_lieu", nullable = false)
-    private Lieu lieu;
+    private long lieu;
 
     @Column(name = "actif", nullable = false)
     private boolean actif;
