@@ -6,20 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
-
 jobs:
-  # ---------------------------------------------------------------
-  # API Spring Boot (api-spring/)
-  # Tests + couverture JaCoCo + analyse SonarCloud
-  # ---------------------------------------------------------------
+  # Api Spring Boot
   api:
-    name: API - tests, couverture et analyse
+    name: API - compilation, tests, couverture et analyse
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -35,8 +25,6 @@ jobs:
           MYSQL_ROOT_PASSWORD: root-ci
         ports:
           - 3306:3306
-
-        # Attend que MySQL réponde avant de lancer les étapes
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot-ci"
           --health-interval=10s
@@ -76,14 +64,22 @@ jobs:
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
 
-      - name: Compilation, tests et couverture JaCoCo
+      - name: Compilation
         if: hashFiles('api-spring/pom.xml') != ''
         run: |
           chmod +x mvnw
+          ./mvnw -B test-compile
+
+      - name: Tests
+        if: hashFiles('api-spring/pom.xml') != ''
+        run: |
           ./mvnw -B \
             org.jacoco:jacoco-maven-plugin:${JACOCO_VERSION}:prepare-agent \
-            verify \
-            org.jacoco:jacoco-maven-plugin:${JACOCO_VERSION}:report
+            verify
+
+      - name: Rapport de couverture JaCoCo
+        if: "!cancelled() && hashFiles('api-spring/target/jacoco.exec') != ''"
+        run: ./mvnw -B org.jacoco:jacoco-maven-plugin:${JACOCO_VERSION}:report
 
       - name: Analyse SonarCloud
         if: >-
@@ -113,10 +109,8 @@ jobs:
         with:
           name: rapport-tests-api
           path: api-spring/target/surefire-reports/
-
-  # ---------------------------------------------------------------
-  # Application mobile (Android/)
-  # ---------------------------------------------------------------
+  
+  # Appplication mobile
   mobile:
     name: Mobile - tests unitaires
     runs-on: ubuntu-latest
@@ -150,10 +144,7 @@ jobs:
         with:
           name: rapport-tests-mobile
           path: Android/app/build/reports/tests/
-
-  # ---------------------------------------------------------------
-  # Site web (Site/)
-  # ---------------------------------------------------------------
+  # Sites web (Atelier)
   site:
     name: Site - syntaxe PHP
     runs-on: ubuntu-latest
