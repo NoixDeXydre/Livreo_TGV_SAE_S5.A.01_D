@@ -1,5 +1,6 @@
 package fr.tgv.api.model;
 
+import fr.tgv.api.dto.BonLivraisonDto;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,6 +13,15 @@ import java.time.LocalDateTime;
 @Table(name = "bon_livraison")
 public class BonLivraison {
 
+    public BonLivraison(BonLivraisonDto bonLivraisonDto) {
+        setId(bonLivraisonDto.idBon());
+        setIdColis(bonLivraisonDto.idColis());
+        setDateHeureLivraison(bonLivraisonDto.dateHeureLivraison());
+        setDateReception(bonLivraisonDto.dateReception());
+        setCommentaire(bonLivraisonDto.commentaire());
+        setAdresseLivree(bonLivraisonDto.adresseLivree());
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_bon")
@@ -19,7 +29,7 @@ public class BonLivraison {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_colis", nullable = false)
-    private Colis colis;
+    private long idColis;
 
     @Column(name = "date_heure_livraison")
     private LocalDateTime dateHeureLivraison;

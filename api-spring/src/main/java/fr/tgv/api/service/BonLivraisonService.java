@@ -1,5 +1,6 @@
 package fr.tgv.api.service;
 
+import fr.tgv.api.dto.BonLivraisonDto;
 import fr.tgv.api.model.BonLivraison;
 import fr.tgv.api.repository.BonLivraisonRepository;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,19 @@ public class BonLivraisonService {
     public BonLivraison createBonLivraison(BonLivraison bonLivraison) {
         if (bonLivraison == null) {
             throw new IllegalArgumentException("Le bon de livraison est invalide");
+        }
+
+        return bonLivraisonRepository.save(bonLivraison);
+    }
+
+    public BonLivraison updateBonLivraison(Long id, BonLivraison bonLivraison) {
+        if (bonLivraison == null) {
+            throw new IllegalArgumentException("Le bon de livraison est invalide");
+        }
+
+        /* On vérifie que le bon de livraison existe */
+        if (bonLivraisonRepository.existsById(id)) {
+            return null;
         }
 
         return bonLivraisonRepository.save(bonLivraison);

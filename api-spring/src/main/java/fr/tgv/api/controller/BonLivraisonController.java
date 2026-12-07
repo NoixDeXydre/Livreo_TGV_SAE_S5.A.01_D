@@ -47,7 +47,8 @@ public class BonLivraisonController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<BonLivraison> updateBonLivraison(@PathVariable Long id, @RequestBody BonLivraisonDto bonLivraison) {
+    public ResponseEntity<BonLivraison> updateBonLivraison(@PathVariable Long id, @RequestBody BonLivraisonDto bonLivraisonDto) {
+        BonLivraison bonLivraison = new BonLivraison(bonLivraisonDto);
         try {
             BonLivraison modifie = bonLivraisonService.updateBonLivraison(id, bonLivraison);
             return modifie != null ? ResponseEntity.ok(modifie) : ResponseEntity.notFound().build();

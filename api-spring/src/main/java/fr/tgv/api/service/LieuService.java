@@ -67,7 +67,7 @@ public class LieuService {
             throw new IllegalArgumentException("La pièce est invalide");
         }
 
-        /* On vérifie que l'utilisateur existe */
+        /* On vérifie que le lieu existe */
         if (lieuRepository.existsById(id)) {
             return null;
         }

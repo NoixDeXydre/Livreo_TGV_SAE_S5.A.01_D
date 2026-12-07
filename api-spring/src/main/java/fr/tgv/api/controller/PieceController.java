@@ -85,7 +85,7 @@ public class PieceController {
 
     /**
      * Modifie une pièce
-     * @param id l'id de la randonnée à modifier
+     * @param id l'id de la pièce à modifier
      * @param pieceDto la pièce modifié
      * @return La pièce et un code
      *              - 200 si la modification a été effectuée

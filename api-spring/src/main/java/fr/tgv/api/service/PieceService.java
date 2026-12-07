@@ -60,14 +60,14 @@ public class PieceService {
      * @param id l'id de la pièce
      * @param piece Les données de la pièce à modifier
      * @return La pièce modifiée ou null s'il n'est pas trouvé
-     * @throws IllegalArgumentException si le pièce modifié est null
+     * @throws IllegalArgumentException si la pièce modifié est null
      */
     public Piece updatePiece(long id, Piece piece) {
         if (piece == null) {
             throw new IllegalArgumentException("La pièce est invalide");
         }
 
-        /* On vérifie que l'utilisateur existe */
+        /* On vérifie que le lieu existe */
         if (pieceRepository.existsById(id)) {
             return null;
         }
