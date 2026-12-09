@@ -34,6 +34,7 @@ public class ColisController {
 
     @PostMapping
     public ResponseEntity<Colis> createColis(@RequestBody ColisDto req) {
+
         try {
             Colis colisCree = colisService.createColis(req);
             URI location = ServletUriComponentsBuilder
@@ -49,6 +50,7 @@ public class ColisController {
 
     @PatchMapping("/{id}")
     public ResponseEntity<Colis> updateColis(@PathVariable Long id, @RequestBody ColisDto req) {
+
         try {
             Colis colisModifie = colisService.updateColis(id, req);
             return colisModifie != null ? ResponseEntity.ok(colisModifie) : ResponseEntity.notFound().build();

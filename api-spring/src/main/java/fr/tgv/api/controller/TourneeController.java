@@ -40,10 +40,11 @@ public class TourneeController {
         return tournee != null ? ResponseEntity.ok(tournee) : ResponseEntity.notFound().build();
     }
 
-    @PostMapping
-    public ResponseEntity<Tournee> createTournee(@RequestBody TourneeDto tournee) {
+    @PutMapping("addTournee")
+    public ResponseEntity<Tournee> createTournee(@RequestBody TourneeDto tourneeDto) {
+
         try {
-            Tournee cree = tourneeService.createTournee(tournee);
+            Tournee cree = tourneeService.createTournee(tourneeDto);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
@@ -55,18 +56,18 @@ public class TourneeController {
         }
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Tournee> updateTournee(@PathVariable Long id, @RequestBody TourneeDto tournee) {
+    @PatchMapping("updateTournee/{id}")
+    public ResponseEntity<Tournee> updateTournee(@PathVariable Long id, @RequestBody TourneeDto tourneeDto) {
         try {
-            Tournee modifie = tourneeService.updateTournee(id, tournee);
+            Tournee modifie = tourneeService.updateTournee(id, tourneeDto);
             return modifie != null ? ResponseEntity.ok(modifie) : ResponseEntity.notFound().build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();
         }
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTournee(@PathVariable Long id) {
+    @DeleteMapping("deleteTournee/{id}")
+    public ResponseEntity<Tournee> deleteTournee(@PathVariable Long id) {
         return tourneeService.deleteTournee(id)
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();

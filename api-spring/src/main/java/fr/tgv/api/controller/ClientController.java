@@ -67,9 +67,9 @@ public class ClientController {
      */
     @PutMapping("addClient")
     public ResponseEntity<Client> createClient(@RequestBody ClientDto clientDto) {
-        Client client = new Client(clientDto);
+
         try {
-            Client clientCree = clientService.createClient(client);
+            Client clientCree = clientService.createClient(clientDto);
 
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -94,9 +94,9 @@ public class ClientController {
      */
     @PatchMapping("updateClient/{id}")
     public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody ClientDto clientDto) {
-        Client client = new Client(clientDto);
+
         try {
-            Client clientModifie = clientService.updateClient(id, client);
+            Client clientModifie = clientService.updateClient(id, clientDto);
 
             if (clientModifie == null) {
                 return ResponseEntity.notFound().build();

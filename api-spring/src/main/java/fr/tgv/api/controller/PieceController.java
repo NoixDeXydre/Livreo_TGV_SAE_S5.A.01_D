@@ -49,6 +49,7 @@ public class PieceController {
      */
     @GetMapping("/{id}")
     public ResponseEntity<Piece> getPieceById(@PathVariable long id) {
+
         Piece piece = pieceService.getPieceById(id);
 
         if (piece != null) {
@@ -67,9 +68,9 @@ public class PieceController {
      */
     @PutMapping("addPiece")
     public ResponseEntity<Piece> createPiece(@RequestBody PieceDto pieceDto) {
-        Piece piece = new Piece(pieceDto);
+
         try {
-            Piece pieceCree = pieceService.createPiece(piece);
+            Piece pieceCree = pieceService.createPiece(pieceDto);
 
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -85,7 +86,7 @@ public class PieceController {
 
     /**
      * Modifie une pièce
-     * @param id l'id de la randonnée à modifier
+     * @param id l'id de la pièce à modifier
      * @param pieceDto la pièce modifié
      * @return La pièce et un code
      *              - 200 si la modification a été effectuée
@@ -94,9 +95,9 @@ public class PieceController {
      */
     @PatchMapping("updatePiece/{id}")
     public ResponseEntity<Piece> updatePiece(@PathVariable Long id, @RequestBody PieceDto pieceDto) {
-        Piece piece = new Piece(pieceDto);
+
         try {
-            Piece pieceModifie = pieceService.updatePiece(id, piece);
+            Piece pieceModifie = pieceService.updatePiece(id, pieceDto);
 
             if (pieceModifie == null) {
                 return ResponseEntity.notFound().build();

@@ -1,12 +1,12 @@
 package fr.tgv.api.dto;
 
 public record ClientDto(
-        long idClient,
+        Long idClient,
         String nom,
         String prenom,
         String telephone,
         String email,
-        long idLieu,
-        boolean actif
+        Long idLieu,
+        Boolean actif
 ) {
 }

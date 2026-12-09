@@ -1,12 +1,15 @@
 package fr.tgv.api.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Entity
+@NoArgsConstructor
 @Getter
 @Setter
 @Table(name = "bon_livraison")
@@ -17,6 +20,7 @@ public class BonLivraison {
     @Column(name = "id_bon")
     private Long id;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_colis", nullable = false)
     private Colis colis;
@@ -33,4 +37,9 @@ public class BonLivraison {
     /* Copie de l'adresse au moment de la livraison */
     @Column(name = "adresse_livree", length = 255)
     private String adresseLivree;
+
+    /* Ids exposés en JSON à la place des associations */
+    public Long getIdColis() {
+        return colis != null ? colis.getId() : null;
+    }
 }
