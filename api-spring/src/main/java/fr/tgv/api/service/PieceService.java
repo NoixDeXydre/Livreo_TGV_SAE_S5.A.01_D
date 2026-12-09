@@ -1,8 +1,14 @@
 package fr.tgv.api.service;
 
+import fr.tgv.api.dto.PieceDto;
+import fr.tgv.api.model.Colis;
 import fr.tgv.api.model.Piece;
+import fr.tgv.api.repository.ArticleRepository;
+import fr.tgv.api.repository.ColisRepository;
+import fr.tgv.api.repository.CommandeRepository;
 import fr.tgv.api.repository.PieceRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -13,81 +19,121 @@ import java.util.List;
 @Service
 public class PieceService {
 
-    /** Répertoire qui permet de communiquer avec la collection pièce */
     private final PieceRepository pieceRepository;
+    private final CommandeRepository commandeRepository;
+    private final ColisRepository colisRepository;
+    private final ArticleRepository articleRepository;
 
-    /**
-     * Crée un service
-     * @param pieceRepository répertoire des pièces
-     */
-    public PieceService(PieceRepository pieceRepository) {
+    public PieceService(PieceRepository pieceRepository,
+                        CommandeRepository commandeRepository,
+                        ColisRepository colisRepository,
+                        ArticleRepository articleRepository) {
         this.pieceRepository = pieceRepository;
+        this.commandeRepository = commandeRepository;
+        this.colisRepository = colisRepository;
+        this.articleRepository = articleRepository;
     }
 
-    /**
-     * Récupère la liste de toutes les pièces
-     * @return la liste des pièces
-     */
+    @Transactional(readOnly = true)
     public List<Piece> getAllPieces() {
         return pieceRepository.findAll();
     }
 
-    /**
-     * Récupère une pièce en fonction de son id
-     * @param id l'id de la pièce
-     * @return La pièce s'il le trouve, null sinon
-     */
-    public Piece getPieceById(String id) {
+    @Transactional(readOnly = true)
+    public Piece getPieceById(Long id) {
         return pieceRepository.findById(id).orElse(null);
     }
 
-    /**
-     * Crée une nouvelle pièce
-     * @param piece Les données de la pièce
-     * @return La pièce créée
-     * @throws IllegalArgumentException si la pièce à créer est null
-     */
-    public Piece createPiece(Piece piece) {
-        if (piece == null) {
-            throw new IllegalArgumentException("Le pièce est invalide");
-        }
-
-        return pieceRepository.save(piece);
+    @Transactional(readOnly = true)
+    public List<Piece> getPiecesByCommande(Long idCommande) {
+        return pieceRepository.findAllByCommande_Id(idCommande);
     }
 
-    /**
-     * Met à jour une pièce existant
-     * @param id l'id de la pièce
-     * @param piece Les données de la pièce à modifier
-     * @return La pièce modifiée ou null s'il n'est pas trouvé
-     * @throws IllegalArgumentException si le pièce modifié est null
-     */
-    public Piece updatePiece(String id, Piece piece) {
-        if (piece == null) {
+    @Transactional
+    public Piece createPiece(PieceDto dto) {
+
+        if (dto == null || dto.idCommande() == null
+                || dto.referenceArticle() == null) {
             throw new IllegalArgumentException("La pièce est invalide");
         }
 
-        /* On vérifie que l'utilisateur existe */
-        if (pieceRepository.existsById(id)) {
-            return null;
-        }
-
+        Piece piece = new Piece();
+        appliquer(piece, dto);
         return pieceRepository.save(piece);
     }
 
     /**
-     * Supprime une pièce existante
-     * @param id
-     * @return vrai si la suppression a été effectuée, faux sinon
+     * @return la pièce modifiée, ou null si elle n'existe pas
      */
-    public boolean deletePiece(String id) {
-        /* On vérifie que la pièce existe */
-        if (pieceRepository.existsById(id)) {
-            /* Sinon, on renvoie une erreur */
-            pieceRepository.deleteById(id);
-            return true;
-        } else {
+    @Transactional
+    public Piece updatePiece(Long id, PieceDto dto) {
+
+        if (dto == null) {
+            throw new IllegalArgumentException("La pièce est invalide");
+        }
+
+        Piece piece = pieceRepository.findById(id).orElse(null);
+        if (piece == null) {
+            return null;
+        }
+
+        appliquer(piece, dto);
+        return piece;
+    }
+
+    @Transactional
+    public boolean deletePiece(Long id) {
+
+        if (!pieceRepository.existsById(id)) {
             return false;
+        }
+
+        pieceRepository.deleteById(id);
+        return true;
+    }
+
+    private void appliquer(Piece piece, PieceDto dto) {
+
+        if (dto.idCommande() != null) {
+            piece.setCommande(commandeRepository.findById(dto.idCommande())
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Commande introuvable")));
+        }
+
+        if (dto.referenceArticle() != null) {
+            piece.setArticle(articleRepository
+                    .findById(dto.referenceArticle())
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Article introuvable")));
+        }
+
+        if (dto.idColis() != null) {
+            Colis colis = colisRepository.findById(dto.idColis())
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Colis introuvable"));
+            verifierMemeCommande(piece, colis);
+            piece.setColis(colis);
+        }
+
+        if (dto.etat() != null) piece.setEtat(dto.etat());
+
+        if (dto.dateFabrication() != null) {
+            piece.setDateFabrication(dto.dateFabrication());
+        }
+    }
+
+    /*
+     * Un colis ne contient que des pièces d'une même commande :
+     * la base ne le vérifie pas, on le fait ici.
+     */
+    private void verifierMemeCommande(Piece piece, Colis colis) {
+
+        boolean autreCommande = colis.getPieces().stream()
+                .anyMatch(p -> !p.getIdCommande()
+                        .equals(piece.getIdCommande()));
+        if (autreCommande) {
+            throw new IllegalArgumentException(
+                    "Le colis contient les pièces d'une autre commande");
         }
     }
 }

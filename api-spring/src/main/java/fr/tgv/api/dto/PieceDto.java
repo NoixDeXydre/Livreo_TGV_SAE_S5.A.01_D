@@ -3,12 +3,11 @@ package fr.tgv.api.dto;
 import java.time.LocalDateTime;
 
 public record PieceDto(
-        long idPiece,
-        String numero,
-        long idCommande,
+        Long idPiece,
         String referenceArticle,
+        Long idCommande,
+        Long idColis,
         String etat,
-        long idColis,
         LocalDateTime dateFabrication
 ) {
 }

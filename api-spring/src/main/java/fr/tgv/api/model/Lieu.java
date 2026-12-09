@@ -1,12 +1,19 @@
 package fr.tgv.api.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@NoArgsConstructor
+@Getter
+@Setter
 @Table(name = "lieu")
 public class Lieu {
 
@@ -30,12 +37,15 @@ public class Lieu {
     @Column(name = "longitude", precision = 9, scale = 6)
     private BigDecimal longitude;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "lieu")
     private List<Client> clients = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "lieu")
     private List<PointDepart> pointsDepart = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "lieu")
     private List<Etape> etapes = new ArrayList<>();
 }

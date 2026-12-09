@@ -1,11 +1,18 @@
 package fr.tgv.api.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@NoArgsConstructor
+@Getter
+@Setter
 @Table(name = "camion")
 public class Camion {
 
@@ -24,6 +31,7 @@ public class Camion {
     @Column(name = "poids_max_g")
     private Integer poidsMaxG;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "camion")
     private List<Tournee> tournees = new ArrayList<>();
 }

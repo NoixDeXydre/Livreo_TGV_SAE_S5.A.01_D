@@ -60,15 +60,16 @@ public class ClientController {
 
     /**
      * Crée un nouveau client
-     * @param client le client à créer
+     * @param clientDto le client à créer
      * @return Le client créé et un code
      *              - 201 le client a bien été créé
      *              - 400 si la requête est erronée
      */
-    @PostMapping
-    public ResponseEntity<Client> createClient(@RequestBody ClientDto client) {
+    @PutMapping("addClient")
+    public ResponseEntity<Client> createClient(@RequestBody ClientDto clientDto) {
+
         try {
-            Client clientCree = clientService.createClient(client);
+            Client clientCree = clientService.createClient(clientDto);
 
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
@@ -85,16 +86,17 @@ public class ClientController {
     /**
      * Modifie un client
      * @param id l'id de la randonnée à modifier
-     * @param client le client modifié
+     * @param clientDto le client modifié
      * @return Le client et un code
      *              - 200 si la modification a été effectuée
      *              - 404 si le client à modifier n'as pas été trouvé
      *              - 400 si la requête est erronée
      */
-    @PatchMapping("/{id}")
-    public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody ClientDto client) {
+    @PatchMapping("updateClient/{id}")
+    public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody ClientDto clientDto) {
+
         try {
-            Client clientModifie = clientService.updateClient(id, client);
+            Client clientModifie = clientService.updateClient(id, clientDto);
 
             if (clientModifie == null) {
                 return ResponseEntity.notFound().build();
@@ -113,12 +115,10 @@ public class ClientController {
      *              - 204 si le client a bien été supprimé
      *              - 404 si le client n'as pas été trouvé
      */
-    @DeleteMapping("/{id}")
+    @DeleteMapping("deleteClient/{id}")
     public ResponseEntity<Client> deleteClient(@PathVariable Long id) {
-        if(clientService.deleteClient(id)) {
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return clientService.deleteClient(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 }

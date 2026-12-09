@@ -35,10 +35,11 @@ public class CommandeController {
         return commande != null ? ResponseEntity.ok(commande) : ResponseEntity.notFound().build();
     }
 
-    @PostMapping
-    public ResponseEntity<Commande> createCommande(@RequestBody CommandeDto commande) {
+    @PutMapping("addCommande")
+    public ResponseEntity<Commande> createCommande(@RequestBody CommandeDto commandeDto) {
+
         try {
-            Commande cree = commandeService.createCommande(commande);
+            Commande cree = commandeService.createCommande(commandeDto);
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
@@ -50,17 +51,17 @@ public class CommandeController {
         }
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Commande> updateCommande(@PathVariable Long id, @RequestBody CommandeDto commande) {
+    @PatchMapping("updateCommande/{id}")
+    public ResponseEntity<Commande> updateCommande(@PathVariable Long id, @RequestBody CommandeDto commandeDto) {
         try {
-            Commande modifie = commandeService.updateCommande(id, commande);
+            Commande modifie = commandeService.updateCommande(id, commandeDto);
             return modifie != null ? ResponseEntity.ok(modifie) : ResponseEntity.notFound().build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();
         }
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("deleteCommande/{id}")
     public ResponseEntity<Void> deleteCommande(@PathVariable Long id) {
         return commandeService.deleteCommande(id)
                 ? ResponseEntity.noContent().build()
