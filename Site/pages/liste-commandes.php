@@ -4,29 +4,21 @@ require __DIR__ . '/../includes/fonctions.php';
 $pageActive = 'commandes';
 
 /* =========================================================
-   Données d'exemple
-   Elles seront remplacées par les lectures en base ; la vue
-   n'utilise que les variables ci-dessous.
+   Données : lues dans l'API
    ========================================================= */
-$aujourdhui = new DateTimeImmutable('2026-10-05');
+require __DIR__ . '/../includes/commandes.php';
 
-$ateliers = ['Atelier principal'];
+$aujourdhui = new DateTimeImmutable();
 
-// etat : a_faire | en_fabrication | prete | livree
-$commandes = [
-    ['id' => 115, 'numero' => 'CMD-115', 'client' => 'Scierie Combes',        'adresse' => '8 route du Moulin',          'pieces' => 2, 'masse' => 640,  'date_prevue' => '2026-10-08', 'fabriquees' => 1, 'etat' => 'en_fabrication', 'livree_le' => null,         'atelier' => 'Atelier principal'],
-    ['id' => 116, 'numero' => 'CMD-116', 'client' => 'Chaudronnerie Bastide', 'adresse' => '27 avenue de l’Industrie',   'pieces' => 3, 'masse' => 1150, 'date_prevue' => '2026-10-08', 'fabriquees' => 1, 'etat' => 'en_fabrication', 'livree_le' => null,         'atelier' => 'Atelier principal'],
-    ['id' => 117, 'numero' => 'CMD-117', 'client' => 'Métallerie Dupuy',      'adresse' => '14 rue des Forges',          'pieces' => 4, 'masse' => 720,  'date_prevue' => '2026-10-08', 'fabriquees' => 2, 'etat' => 'en_fabrication', 'livree_le' => null,         'atelier' => 'Atelier principal'],
-    ['id' => 118, 'numero' => 'CMD-118', 'client' => 'Garage Fabre',          'adresse' => '5 zone artisanale des Prés', 'pieces' => 2, 'masse' => 350,  'date_prevue' => '2026-10-08', 'fabriquees' => 2, 'etat' => 'prete',          'livree_le' => null,         'atelier' => 'Atelier principal'],
-    ['id' => 119, 'numero' => 'CMD-119', 'client' => 'Serres Maury',          'adresse' => '3 chemin des Serres',        'pieces' => 1, 'masse' => 85,   'date_prevue' => '2026-10-08', 'fabriquees' => 1, 'etat' => 'prete',          'livree_le' => null,         'atelier' => 'Atelier principal'],
-    ['id' => 120, 'numero' => 'CMD-120', 'client' => 'Serres Maury',          'adresse' => '3 chemin des Serres',        'pieces' => 3, 'masse' => 240,  'date_prevue' => '2026-10-15', 'fabriquees' => 0, 'etat' => 'a_faire',        'livree_le' => null,         'atelier' => 'Atelier principal'],
-    ['id' => 121, 'numero' => 'CMD-121', 'client' => 'Métallerie Dupuy',      'adresse' => '14 rue des Forges',          'pieces' => 1, 'masse' => 150,  'date_prevue' => '2026-10-15', 'fabriquees' => 0, 'etat' => 'a_faire',        'livree_le' => null,         'atelier' => 'Atelier principal'],
-    ['id' => 110, 'numero' => 'CMD-110', 'client' => 'Scierie Combes',        'adresse' => '8 route du Moulin',          'pieces' => 9, 'masse' => 2280, 'date_prevue' => '2026-10-01', 'fabriquees' => 9, 'etat' => 'livree',         'livree_le' => '2026-10-01', 'atelier' => 'Atelier principal'],
-    ['id' => 111, 'numero' => 'CMD-111', 'client' => 'Chaudronnerie Bastide', 'adresse' => '27 avenue de l’Industrie',   'pieces' => 3, 'masse' => 1230, 'date_prevue' => '2026-10-01', 'fabriquees' => 3, 'etat' => 'livree',         'livree_le' => '2026-10-01', 'atelier' => 'Atelier principal'],
-    ['id' => 112, 'numero' => 'CMD-112', 'client' => 'Garage Fabre',          'adresse' => '5 zone artisanale des Prés', 'pieces' => 1, 'masse' => 350,  'date_prevue' => '2026-10-01', 'fabriquees' => 1, 'etat' => 'livree',         'livree_le' => '2026-10-01', 'atelier' => 'Atelier principal'],
-    ['id' => 113, 'numero' => 'CMD-113', 'client' => 'Serres Maury',          'adresse' => '3 chemin des Serres',        'pieces' => 1, 'masse' => 85,   'date_prevue' => '2026-10-01', 'fabriquees' => 1, 'etat' => 'livree',         'livree_le' => '2026-10-01', 'atelier' => 'Atelier principal'],
-    ['id' => 114, 'numero' => 'CMD-114', 'client' => 'Métallerie Dupuy',      'adresse' => '14 rue des Forges',          'pieces' => 5, 'masse' => 980,  'date_prevue' => '2026-10-01', 'fabriquees' => 5, 'etat' => 'livree',         'livree_le' => '2026-10-01', 'atelier' => 'Atelier principal'],
-];
+$erreurApi = null;
+try {
+    $commandes = charger_commandes();
+} catch (RuntimeException $e) {
+    $commandes = [];
+    $erreurApi = $e->getMessage();
+}
+
+$ateliers = array_values(array_unique(array_column($commandes, 'atelier')));
 
 
 /* =========================================================
@@ -36,6 +28,8 @@ $etatsCommande = [
     'a_faire'        => ['À faire',        'etiquette--a-faire'],
     'en_fabrication' => ['En fabrication', 'etiquette--en-cours'],
     'prete'          => ['Prête',          'etiquette--prete'],
+    'en_cours_livraison'   => ['En cours de livraison', 'etiquette--accent'],
+    'partiellement_livree' => ['Partiellement livrée',  'etiquette--en-cours'],
     'livree'         => ['Livrée',         'etiquette--livree'],
 ];
 
@@ -93,6 +87,13 @@ $totalMasse  = array_sum(array_column($commandesAffichees, 'masse'));
                     <a class="btn btn-primary btn-moyen" href="commande.php"><?= icone('plus', 20) ?>Nouvelle commande</a>
                 </div>
             </div>
+
+            <?php if ($erreurApi): ?>
+                <div class="bandeau bandeau--avertissement" role="alert">
+                    <?= icone('alerte', 20) ?>
+                    <span class="bandeau__texte"><?= e($erreurApi) ?></span>
+                </div>
+            <?php endif; ?>
 
             <!-- Filtres -->
             <div class="barre-filtres">
