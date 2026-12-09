@@ -72,6 +72,7 @@ function charger_commandes(): array
             'masse'       => (int) round($masseG / 1000),
             'date_prevue' => $c['datePrevue'],
             'fabriquees'  => $fabriquees,
+            'en_cours'    => $enCours,
             'etat'        => $etat,
             'livree_le'   => $c['etat'] === 'livree' ? ($livreeLe[$c['id']] ?? $c['datePrevue']) : null,
             'atelier'     => $atelier,

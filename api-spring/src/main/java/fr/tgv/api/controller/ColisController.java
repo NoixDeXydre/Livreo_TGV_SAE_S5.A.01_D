@@ -21,6 +21,11 @@ public class ColisController {
         this.colisService = colisService;
     }
 
+    @GetMapping
+    public ResponseEntity<List<Colis>> getAllColis() {
+        return ResponseEntity.ok(colisService.getAllColis());
+    }
+
     @GetMapping("/commande/{idCommande}")
     public ResponseEntity<List<VueColis>> getColisByCommande(@PathVariable Long idCommande) {
         return ResponseEntity.ok(colisService.getColisByCommande(idCommande));

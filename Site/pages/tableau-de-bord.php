@@ -4,53 +4,32 @@ require __DIR__ . '/../includes/fonctions.php';
 $pageActive = 'tableau-de-bord';
 
 /* =========================================================
-   Données d'exemple
-   Elles seront remplacées par les lectures en base ; la vue
-   n'utilise que les variables ci-dessous.
+   Données lues dans l'API
    ========================================================= */
-$aujourdhui = new DateTimeImmutable('2026-10-05');
+require __DIR__ . '/../includes/tableau-de-bord.php';
 
-$prochaineTournee = [
-    'date' => new DateTimeImmutable('2026-10-08'),
-    'etat' => 'À planifier par le chauffeur',
-];
-
-// etat : a_faire | en_fabrication | prete
-$commandes = [
-    ['id' => 115, 'numero' => 'CMD-115', 'client' => 'Scierie Combes',        'adresse' => '8 route du Moulin',          'pieces' => 2, 'masse' => 640,  'fabriquees' => 1, 'en_cours' => 1, 'etat' => 'en_fabrication'],
-    ['id' => 116, 'numero' => 'CMD-116', 'client' => 'Chaudronnerie Bastide', 'adresse' => '27 avenue de l’Industrie',   'pieces' => 3, 'masse' => 1150, 'fabriquees' => 1, 'en_cours' => 1, 'etat' => 'en_fabrication'],
-    ['id' => 117, 'numero' => 'CMD-117', 'client' => 'Métallerie Dupuy',      'adresse' => '14 rue des Forges',          'pieces' => 4, 'masse' => 720,  'fabriquees' => 2, 'en_cours' => 1, 'etat' => 'en_fabrication'],
-    ['id' => 118, 'numero' => 'CMD-118', 'client' => 'Garage Fabre',          'adresse' => '5 zone artisanale des Prés', 'pieces' => 2, 'masse' => 350,  'fabriquees' => 2, 'en_cours' => 0, 'etat' => 'prete'],
-    ['id' => 119, 'numero' => 'CMD-119', 'client' => 'Serres Maury',          'adresse' => '3 chemin des Serres',        'pieces' => 1, 'masse' => 85,   'fabriquees' => 1, 'en_cours' => 0, 'etat' => 'prete'],
-];
-
-$bonsManquants = [
-    ['numero' => 'BL-0104', 'client' => 'Chaudronnerie Bastide', 'tournee' => new DateTimeImmutable('2026-10-01')],
-];
-
-$derniereTournee = [
-    'id'             => 41,
-    'date'           => new DateTimeImmutable('2026-10-01'),
-    'kilometres'     => 86,
-    'duree'          => '2 h 52',
-    'clients_livres' => 5,
-    'clients'        => 5,
-    'colis_remis'    => 9,
-    'colis'          => 9,
-];
-
-$repartition = [
-    'tournees' => [new DateTimeImmutable('2026-10-08'), new DateTimeImmutable('2026-10-15')],
-    'a_faire'  => 6,
-    'en_cours' => 3,
-    'fabriquees' => 7,
-];
-
-$organisation = [
-    'ateliers'   => ['Atelier principal'],
-    'camions'    => ['Camion-plateau 1'],
-    'chauffeurs' => ['chauffeur01'],
-];
+$erreurApi = null;
+try {
+    $donnees = charger_tableau_de_bord();
+} catch (RuntimeException $erreur) {
+    $erreurApi = $erreur->getMessage();
+    $donnees = [
+        'aujourdhui'      => new DateTimeImmutable('today'),
+        'prochaine'       => ['date' => new DateTimeImmutable('next thursday'), 'etat' => 'Données indisponibles'],
+        'commandes'       => [],
+        'bonsManquants'   => [],
+        'derniereTournee' => null,
+        'repartition'     => ['tournees' => [], 'a_faire' => 0, 'en_cours' => 0, 'fabriquees' => 0],
+        'organisation'    => ['ateliers' => [], 'camions' => [], 'chauffeurs' => []],
+    ];
+}
+$aujourdhui       = $donnees['aujourdhui'];
+$prochaineTournee = $donnees['prochaine'];
+$commandes        = $donnees['commandes'];
+$bonsManquants    = $donnees['bonsManquants'];
+$derniereTournee  = $donnees['derniereTournee'];
+$repartition      = $donnees['repartition'];
+$organisation     = $donnees['organisation'];
 
 
 /* =========================================================
@@ -82,7 +61,7 @@ foreach (['a_faire' => 'a-faire', 'en_cours' => 'en-cours', 'fabriquees' => 'fab
     }
     $debut += $largeur;
 }
-$datesRepartition = implode(' et ', array_map('date_fr', $repartition['tournees']));
+$datesRepartition = $repartition['tournees'] ? implode(' et ', array_map('date_fr', $repartition['tournees'])) : 'aucune livraison prévue';
 
 $nbBons = count($bonsManquants);
 ?>
@@ -122,6 +101,13 @@ $nbBons = count($bonsManquants);
                     <a class="btn btn-primary btn-moyen" href="commande.php"><?= icone('plus', 20) ?>Nouvelle commande</a>
                 </div>
             </div>
+
+            <?php if ($erreurApi): ?>
+                <div class="bandeau bandeau--avertissement" role="alert">
+                    <?= icone('alerte', 22) ?>
+                    <p class="bandeau__texte"><b>Données indisponibles.</b> <?= e($erreurApi) ?></p>
+                </div>
+            <?php endif; ?>
 
             <!-- Bons de livraison non reçus -->
             <?php if ($nbBons > 0): ?>
@@ -181,37 +167,42 @@ $nbBons = count($bonsManquants);
 
                 <!-- Dernière tournée -->
                 <section class="carte" aria-labelledby="titre-derniere-tournee">
-                    <div class="derniere-tournee__entete">
-                        <span class="derniere-tournee__icone"><?= icone('valide', 28) ?></span>
-                        <div class="d-flex flex-column">
-                            <h2 class="derniere-tournee__titre" id="titre-derniere-tournee">Dernière tournée terminée</h2>
-                            <span class="texte-s texte-secondaire"><?= e(date_fr($derniereTournee['date'], false, true)) ?> · retour à l’atelier</span>
+                    <?php if ($derniereTournee): ?>
+                        <div class="derniere-tournee__entete">
+                            <span class="derniere-tournee__icone"><?= icone('valide', 28) ?></span>
+                            <div class="d-flex flex-column">
+                                <h2 class="derniere-tournee__titre" id="titre-derniere-tournee">Dernière tournée terminée</h2>
+                                <span class="texte-s texte-secondaire"><?= e(date_fr($derniereTournee['date'], false, true)) ?> · retour à l’atelier</span>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="tuiles tuiles--2">
-                        <div class="tuile">
-                            <span class="tuile__valeur"><?= e(nombre($derniereTournee['kilometres'])) ?> km</span>
-                            <span class="tuile__libelle">parcourus</span>
+                        <div class="tuiles tuiles--2">
+                            <div class="tuile">
+                                <span class="tuile__valeur"><?= e(nombre($derniereTournee['kilometres'])) ?> km</span>
+                                <span class="tuile__libelle">parcourus</span>
+                            </div>
+                            <div class="tuile">
+                                <span class="tuile__valeur">—</span>
+                                <span class="tuile__libelle">durée : <?= e(mb_strtolower($derniereTournee['duree'])) ?></span>
+                            </div>
+                            <div class="tuile">
+                                <span class="tuile__valeur"><?= e($derniereTournee['clients_livres']) ?> / <?= e($derniereTournee['clients']) ?></span>
+                                <span class="tuile__libelle">clients livrés</span>
+                            </div>
+                            <div class="tuile">
+                                <span class="tuile__valeur"><?= e($derniereTournee['colis_remis']) ?> / <?= e($derniereTournee['colis']) ?></span>
+                                <span class="tuile__libelle">colis remis</span>
+                            </div>
                         </div>
-                        <div class="tuile">
-                            <span class="tuile__valeur"><?= e($derniereTournee['duree']) ?></span>
-                            <span class="tuile__libelle">durée</span>
-                        </div>
-                        <div class="tuile">
-                            <span class="tuile__valeur"><?= e($derniereTournee['clients_livres']) ?> / <?= e($derniereTournee['clients']) ?></span>
-                            <span class="tuile__libelle">clients livrés</span>
-                        </div>
-                        <div class="tuile">
-                            <span class="tuile__valeur"><?= e($derniereTournee['colis_remis']) ?> / <?= e($derniereTournee['colis']) ?></span>
-                            <span class="tuile__libelle">colis remis</span>
-                        </div>
-                    </div>
 
-                    <div class="carte__actions">
-                        <a class="btn btn-tonal btn-moyen" href="boucle.php?id=<?= e($derniereTournee['id']) ?>"><?= icone('boucles', 20) ?>Voir la boucle</a>
-                        <a class="btn btn-texte btn-moyen" href="livraisons.php">Bons de livraison</a>
-                    </div>
+                        <div class="carte__actions">
+                            <a class="btn btn-tonal btn-moyen" href="boucle.php?id=<?= e($derniereTournee['id']) ?>"><?= icone('boucles', 20) ?>Voir la boucle</a>
+                            <a class="btn btn-texte btn-moyen" href="livraisons.php">Bons de livraison</a>
+                        </div>
+                    <?php else: ?>
+                        <h2 class="titre-m" id="titre-derniere-tournee">Dernière tournée terminée</h2>
+                        <p class="texte-m texte-secondaire">Aucune tournée terminée pour l’instant.</p>
+                    <?php endif; ?>
                 </section>
 
             </div>

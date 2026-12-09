@@ -32,6 +32,11 @@ public class ColisService {
     }
 
     @Transactional(readOnly = true)
+    public List<Colis> getAllColis() {
+        return colisRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
     public List<VueColis> getColisByCommande(Long idCommande) {
         return vueColisRepository.findAllByIdCommande(idCommande);
     }
