@@ -4,37 +4,35 @@ require __DIR__ . '/../includes/fonctions.php';
 $pageActive = 'ressources';
 
 /* =========================================================
-   Données d'exemple
-   Elles seront remplacées par les lectures en base ; la vue
-   n'utilise que les variables ci-dessous.
-   Les valeurs entre crochets restent à fournir par l'entreprise.
+   Données : lues dans l'API, selon l'onglet affiché
    ========================================================= */
-$aujourdhui = new DateTimeImmutable('2026-10-05');
+require __DIR__ . '/../includes/ressources.php';
 
-$ateliers = [
-    ['nom' => 'Atelier principal', 'adresse' => '[ADRESSE DE L’ATELIER]', 'pieces_en_cours' => 16, 'par_defaut' => true],
-];
+$aujourdhui = new DateTimeImmutable();
 
-$camions = [
-    ['nom' => 'Camion-plateau 1', 'description' => 'Plateau avec grue de chargement', 'immatriculation' => '[IMMATRICULATION]',
-     'derniere_boucle' => ['date' => '2026-10-01', 'km' => 86], 'chauffeur' => 'chauffeur01'],
-];
-
-$equipe = [
-    ['identifiant' => 'responsable01', 'role' => 'Responsable des commandes', 'outil' => 'Interface Atelier (web)'],
-    ['identifiant' => 'chauffeur01',   'role' => 'Chauffeur',                 'outil' => 'Application mobile « T.G.V Livraison »'],
-];
-
-
-/* =========================================================
-   Préparation de l'affichage
-   ========================================================= */
 $onglets = [
     'ateliers' => 'Ateliers',
     'camions'  => 'Camions',
     'equipe'   => 'Équipe',
 ];
 $ongletActif = isset($onglets[$_GET['onglet'] ?? '']) ? $_GET['onglet'] : 'ateliers';
+
+$ateliers = $camions = $equipe = [];
+$erreurApi = null;
+try {
+    match ($ongletActif) {
+        'ateliers' => $ateliers = charger_ateliers(),
+        'camions'  => $camions  = charger_camions(),
+        'equipe'   => $equipe   = charger_equipe(),
+    };
+} catch (RuntimeException $e) {
+    $erreurApi = $e->getMessage();
+}
+
+
+/* =========================================================
+   Préparation de l'affichage
+   ========================================================= */
 ?>
 <!doctype html>
 <html lang="fr">
@@ -76,10 +74,12 @@ $ongletActif = isset($onglets[$_GET['onglet'] ?? '']) ? $_GET['onglet'] : 'ateli
                 <?php endforeach; ?>
             </nav>
 
-            <div class="bandeau bandeau--info">
-                <?= icone('info', 22) ?>
-                <span class="bandeau__texte">Les commandes, les colis et les boucles sont déjà rattachés à un atelier et à un camion : un seul de chaque est actif pour le moment.</span>
-            </div>
+            <?php if ($erreurApi): ?>
+                <div class="bandeau bandeau--avertissement" role="alert">
+                    <?= icone('alerte', 20) ?>
+                    <span class="bandeau__texte"><?= e($erreurApi) ?></span>
+                </div>
+            <?php endif; ?>
 
             <?php if ($ongletActif === 'ateliers'): ?>
                 <!-- Ateliers -->
@@ -94,7 +94,9 @@ $ongletActif = isset($onglets[$_GET['onglet'] ?? '']) ? $_GET['onglet'] : 'ateli
                             <div class="ressource__texte">
                                 <h3 class="titre-s"><?= e($atelier['nom']) ?></h3>
                                 <p class="texte-m texte-secondaire">Adresse : <?= e($atelier['adresse']) ?></p>
-                                <p class="texte-m texte-secondaire"><?= e(pluriel($atelier['pieces_en_cours'], 'pièce', 'pièces')) ?> à fabriquer ou à livrer</p>
+                                <?php if ($atelier['pieces_en_cours'] !== null): ?>
+                                    <p class="texte-m texte-secondaire"><?= e(pluriel($atelier['pieces_en_cours'], 'pièce', 'pièces')) ?> à fabriquer ou à livrer</p>
+                                <?php endif; ?>
                                 <?php if ($atelier['par_defaut']): ?>
                                     <span class="etiquette etiquette--accent ressource__etiquette">Dépôt et point de chargement par défaut</span>
                                 <?php endif; ?>
@@ -125,7 +127,9 @@ $ongletActif = isset($onglets[$_GET['onglet'] ?? '']) ? $_GET['onglet'] : 'ateli
                                         <a href="boucle.php?<?= e(http_build_query(['date' => $camion['derniere_boucle']['date']])) ?>"><?= e(nombre($camion['derniere_boucle']['km'])) ?> km, <?= e(date_fr(new DateTimeImmutable($camion['derniere_boucle']['date']))) ?></a>
                                     </p>
                                 <?php endif; ?>
-                                <span class="etiquette etiquette--neutre ressource__etiquette">Chauffeur habituel : <?= e($camion['chauffeur']) ?></span>
+                                <?php if ($camion['chauffeur']): ?>
+                                    <span class="etiquette etiquette--neutre ressource__etiquette">Dernier chauffeur : <?= e($camion['chauffeur']) ?></span>
+                                <?php endif; ?>
                             </div>
                             <button class="bouton-icone" type="button" aria-label="Modifier <?= e($camion['nom']) ?>" title="Modifier"><?= icone('modifier', 22) ?></button>
                         </article>
