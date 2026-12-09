@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.List;
 
 /**
@@ -122,5 +124,45 @@ public class UtilisateurController {
         } else {
             return ResponseEntity.notFound().build();
         }
+    }
+
+    /**
+     * Vérifie les identifiants d'un utilisateur, envoyés dans l'en-tête
+     * « Authorization: Basic base64(identifiant:mot de passe) » plutôt que dans l'URL,
+     * pour qu'ils ne se retrouvent ni dans les journaux ni dans l'historique
+     * @param autorisation l'en-tête Authorization
+     * @return l'utilisateur et un code
+     *              - 200 si les identifiants sont bons
+     *              - 401 sinon (en-tête absent ou illisible, identifiant inconnu,
+     *                mauvais mot de passe ou compte désactivé, sans préciser lequel)
+     */
+    @GetMapping("/connexion")
+    public ResponseEntity<Utilisateur> connexion(
+            @RequestHeader(value = "Authorization", required = false) String autorisation) {
+        if (autorisation == null || !autorisation.startsWith("Basic ")) {
+            return ResponseEntity.status(401).build();
+        }
+
+        String identifiant;
+        String mdp;
+        try {
+            String decode = new String(Base64.getDecoder().decode(autorisation.substring(6)), StandardCharsets.UTF_8);
+            int separateur = decode.indexOf(':');
+            if (separateur < 0) {
+                return ResponseEntity.status(401).build();
+            }
+            identifiant = decode.substring(0, separateur);
+            mdp = decode.substring(separateur + 1);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(401).build();
+        }
+
+        Utilisateur utilisateur = utilisateurService.authentifier(identifiant, mdp);
+
+        if (utilisateur == null) {
+            return ResponseEntity.status(401).build();
+        }
+
+        return ResponseEntity.ok(utilisateur);
     }
 }

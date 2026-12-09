@@ -1,60 +1,22 @@
 <?php
-require __DIR__ . '/includes/fonctions.php';
+require __DIR__ . '/../includes/fonctions.php';
 
 $pageActive = 'clients';
 
 /* =========================================================
-   Données d'exemple
-   Elles seront remplacées par les lectures en base ; la vue
-   n'utilise que les variables ci-dessous.
+   Données : lues dans l'API
    ========================================================= */
-$aujourdhui = new DateTimeImmutable('2026-10-05');
+require __DIR__ . '/../includes/clients.php';
 
-// etat d'une commande : a_faire | en_fabrication | prete | livree
-$clients = [
-    1 => [
-        'nom' => 'Scierie Combes', 'adresse' => '8 route du Moulin', 'ville' => '31600 Muret',
-        'contact' => 'Mme Combes', 'adresse_verifiee' => true,
-        'commandes' => [
-            ['id' => 115, 'numero' => 'CMD-115', 'date' => '2026-10-08', 'pieces' => 2, 'masse' => 640,  'etat' => 'en_fabrication'],
-            ['id' => 110, 'numero' => 'CMD-110', 'date' => '2026-10-01', 'pieces' => 9, 'masse' => 2280, 'etat' => 'livree'],
-        ],
-    ],
-    2 => [
-        'nom' => 'Chaudronnerie Bastide', 'adresse' => '27 avenue de l’Industrie', 'ville' => '31770 Colomiers',
-        'contact' => 'M. Bastide', 'adresse_verifiee' => true,
-        'commandes' => [
-            ['id' => 116, 'numero' => 'CMD-116', 'date' => '2026-10-08', 'pieces' => 3, 'masse' => 1150, 'etat' => 'en_fabrication'],
-            ['id' => 111, 'numero' => 'CMD-111', 'date' => '2026-10-01', 'pieces' => 3, 'masse' => 1230, 'etat' => 'livree'],
-        ],
-    ],
-    3 => [
-        'nom' => 'Métallerie Dupuy', 'adresse' => '14 rue des Forges', 'ville' => '31700 Blagnac',
-        'contact' => 'M. Dupuy', 'adresse_verifiee' => true,
-        'commandes' => [
-            ['id' => 117, 'numero' => 'CMD-117', 'date' => '2026-10-08', 'pieces' => 4, 'masse' => 720, 'etat' => 'en_fabrication'],
-            ['id' => 121, 'numero' => 'CMD-121', 'date' => '2026-10-15', 'pieces' => 1, 'masse' => 150, 'etat' => 'a_faire'],
-            ['id' => 114, 'numero' => 'CMD-114', 'date' => '2026-10-01', 'pieces' => 5, 'masse' => 980, 'etat' => 'livree'],
-        ],
-    ],
-    4 => [
-        'nom' => 'Garage Fabre', 'adresse' => '5 zone artisanale des Prés', 'ville' => '31130 Balma',
-        'contact' => 'M. Fabre', 'adresse_verifiee' => true,
-        'commandes' => [
-            ['id' => 118, 'numero' => 'CMD-118', 'date' => '2026-10-08', 'pieces' => 2, 'masse' => 350, 'etat' => 'prete'],
-            ['id' => 112, 'numero' => 'CMD-112', 'date' => '2026-10-01', 'pieces' => 1, 'masse' => 350, 'etat' => 'livree'],
-        ],
-    ],
-    5 => [
-        'nom' => 'Serres Maury', 'adresse' => '3 chemin des Serres', 'ville' => '31320 Castanet-Tolosan',
-        'contact' => 'Mme Maury', 'adresse_verifiee' => true,
-        'commandes' => [
-            ['id' => 119, 'numero' => 'CMD-119', 'date' => '2026-10-08', 'pieces' => 1, 'masse' => 85,  'etat' => 'prete'],
-            ['id' => 120, 'numero' => 'CMD-120', 'date' => '2026-10-15', 'pieces' => 3, 'masse' => 240, 'etat' => 'a_faire'],
-            ['id' => 113, 'numero' => 'CMD-113', 'date' => '2026-10-01', 'pieces' => 1, 'masse' => 85,  'etat' => 'livree'],
-        ],
-    ],
-];
+$erreurApi = null;
+try {
+    $clients = charger_clients();
+} catch (RuntimeException $e) {
+    $clients   = [];
+    $erreurApi = $e->getMessage();
+}
+
+$aujourdhui = new DateTimeImmutable();
 
 
 /* =========================================================
@@ -69,10 +31,10 @@ $etatsCommande = [
 
 // Client affiché (?id=) : le premier de la liste par défaut
 $idActif = isset($clients[(int) ($_GET['id'] ?? 0)]) ? (int) $_GET['id'] : array_key_first($clients);
-$client  = $clients[$idActif];
+$client  = $clients[$idActif] ?? null;
 
 $aLivrer    = fn (array $c) => array_filter($c['commandes'], fn ($cmd) => $cmd['etat'] !== 'livree');
-$historique = array_filter($client['commandes'], fn ($cmd) => $cmd['etat'] === 'livree');
+$historique = $client ? array_filter($client['commandes'], fn ($cmd) => $cmd['etat'] === 'livree') : [];
 
 $ligneCommande = function (array $commande) use ($etatsCommande): string {
     [$libelle, $classe] = $etatsCommande[$commande['etat']];
@@ -97,19 +59,19 @@ $ligneCommande = function (array $commande) use ($etatsCommande): string {
     <meta name="referrer" content="no-referrer">
     <title>Clients · T.G.V Atelier</title>
 
-    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/commun.css">
-    <link rel="stylesheet" href="css/pages/liste-clients.css">
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+    <link rel="stylesheet" href="../vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/commun.css">
+    <link rel="stylesheet" href="../css/pages/liste-clients.css">
+    <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <div class="coque">
 
-    <?php require __DIR__ . '/includes/barre-laterale.php'; ?>
+    <?php require __DIR__ . '/../includes/barre-laterale.php'; ?>
 
     <div class="coque__colonne">
 
-        <?php require __DIR__ . '/includes/barre-haute.php'; ?>
+        <?php require __DIR__ . '/../includes/barre-haute.php'; ?>
 
         <main class="contenu">
 
@@ -124,6 +86,14 @@ $ligneCommande = function (array $commande) use ($etatsCommande): string {
                 </div>
             </div>
 
+            <?php if ($erreurApi): ?>
+                <div class="bandeau bandeau--avertissement" role="alert">
+                    <?= icone('alerte', 20) ?>
+                    <span class="bandeau__texte"><?= e($erreurApi) ?></span>
+                </div>
+            <?php elseif (!$client): ?>
+                <p class="texte-m texte-secondaire">Aucun client pour l’instant.</p>
+            <?php else: ?>
             <div class="grille-clients">
 
                 <!-- Liste des clients -->
@@ -214,6 +184,7 @@ $ligneCommande = function (array $commande) use ($etatsCommande): string {
                 </section>
 
             </div>
+            <?php endif; ?>
 
         </main>
     </div>

@@ -2,6 +2,7 @@ package fr.tgv.api.service;
 
 import fr.tgv.api.model.Utilisateur;
 import fr.tgv.api.repository.UtilisateurRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,6 +13,9 @@ import java.util.List;
  */
 @Service
 public class UtilisateurService {
+
+    /** Calcule et vérifie les empreintes de mots de passe (BCrypt) */
+    private final BCryptPasswordEncoder encodeur = new BCryptPasswordEncoder();
 
     /** Répertoire qui permet de communiquer avec la collection utilisateurs */
     private final UtilisateurRepository utilisateurRepository;
@@ -52,6 +56,8 @@ public class UtilisateurService {
             throw new IllegalArgumentException("L'utilisateur est invalide");
         }
 
+        utilisateur.setMotDePasseHash(encodeur.encode(utilisateur.getMotDePasseHash()));
+
         return utilisateurRepository.save(utilisateur);
     }
 
@@ -89,5 +95,23 @@ public class UtilisateurService {
         } else {
             return false;
         }
+    }
+
+    /**
+     * Vérifie les identifiants d'un utilisateur
+     * @param identifiant l'identifiant de connexion
+     * @param mdp le mot de passe en clair
+     * @return l'utilisateur si l'identifiant et le mot de passe sont bons
+     *         et que le compte est actif, null sinon
+     */
+    public Utilisateur authentifier(String identifiant, String mdp) {
+        if (identifiant == null || mdp == null) {
+            return null;
+        }
+
+        return utilisateurRepository.findByIdentifiant(identifiant)
+                .filter(Utilisateur::isActif)
+                .filter(u -> encodeur.matches(mdp, u.getMotDePasseHash()))
+                .orElse(null);
     }
 }

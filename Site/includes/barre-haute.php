@@ -19,6 +19,6 @@ require_once __DIR__ . '/utilisateur.php';
 
     <div class="barre-haute__mobile">
         <button class="bouton-icone" type="button" aria-label="Changer d’atelier : <?= e($atelierCourant) ?>" title="<?= e($atelierCourant) ?>"><?= icone('atelier', 22) ?></button>
-        <a class="bouton-icone" href="connexion.html" aria-label="Se déconnecter (<?= e($utilisateur['identifiant']) ?>)" title="Se déconnecter"><?= icone('deconnexion', 22) ?></a>
+        <a class="bouton-icone" href="../deconnexion.php" aria-label="Se déconnecter (<?= e($utilisateur['identifiant']) ?>)" title="Se déconnecter"><?= icone('deconnexion', 22) ?></a>
     </div>
 </header>

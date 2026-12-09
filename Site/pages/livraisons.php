@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/includes/fonctions.php';
+require __DIR__ . '/../includes/fonctions.php';
 
 $pageActive = 'livraisons';
 
@@ -109,19 +109,19 @@ $detailPieces = function (array $pieces): string {
     <meta name="referrer" content="no-referrer">
     <title>Livraisons · T.G.V Atelier</title>
 
-    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/commun.css">
-    <link rel="stylesheet" href="css/pages/livraisons.css">
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+    <link rel="stylesheet" href="../vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/commun.css">
+    <link rel="stylesheet" href="../css/pages/livraisons.css">
+    <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <div class="coque">
 
-    <?php require __DIR__ . '/includes/barre-laterale.php'; ?>
+    <?php require __DIR__ . '/../includes/barre-laterale.php'; ?>
 
     <div class="coque__colonne">
 
-        <?php require __DIR__ . '/includes/barre-haute.php'; ?>
+        <?php require __DIR__ . '/../includes/barre-haute.php'; ?>
 
         <main class="contenu">
 

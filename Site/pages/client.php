@@ -1,52 +1,30 @@
 <?php
-require __DIR__ . '/includes/fonctions.php';
+require __DIR__ . '/../includes/fonctions.php';
+require __DIR__ . '/../includes/clients.php';
 
 $pageActive = 'clients';
 
 /* =========================================================
-   Données d'exemple
-   Elles seront remplacées par les lectures en base ; la vue
-   n'utilise que les variables ci-dessous.
+   Données : lues dans l'API
    Sans ?id= (ou avec un id inconnu) : formulaire de création.
    ========================================================= */
-$aujourdhui = new DateTimeImmutable('2026-10-05');
-
-$clientsExemple = [
-    1 => [
-        'nom' => 'Scierie Combes', 'contact' => 'Mme Combes', 'telephone' => '05 61 51 20 14',
-        'adresse' => '8 route du Moulin', 'code_postal' => '31600', 'ville' => 'Muret', 'adresse_verifiee' => true,
-        'commandes_a_livrer' => ['CMD-115'],
-    ],
-    2 => [
-        'nom' => 'Chaudronnerie Bastide', 'contact' => 'M. Bastide', 'telephone' => '05 61 78 42 90',
-        'adresse' => '27 avenue de l’Industrie', 'code_postal' => '31770', 'ville' => 'Colomiers', 'adresse_verifiee' => true,
-        'commandes_a_livrer' => ['CMD-116'],
-    ],
-    3 => [
-        'nom' => 'Métallerie Dupuy', 'contact' => 'M. Dupuy', 'telephone' => '',
-        'adresse' => '14 rue des Forges', 'code_postal' => '31700', 'ville' => 'Blagnac', 'adresse_verifiee' => true,
-        'commandes_a_livrer' => ['CMD-117', 'CMD-121'],
-    ],
-    4 => [
-        'nom' => 'Garage Fabre', 'contact' => 'M. Fabre', 'telephone' => '05 61 24 66 03',
-        'adresse' => '5 zone artisanale des Prés', 'code_postal' => '31130', 'ville' => 'Balma', 'adresse_verifiee' => true,
-        'commandes_a_livrer' => ['CMD-118'],
-    ],
-    5 => [
-        'nom' => 'Serres Maury', 'contact' => 'Mme Maury', 'telephone' => '05 61 39 08 57',
-        'adresse' => '3 chemin des Serres', 'code_postal' => '31320', 'ville' => 'Castanet-Tolosan', 'adresse_verifiee' => true,
-        'commandes_a_livrer' => ['CMD-119', 'CMD-120'],
-    ],
-];
+$aujourdhui = new DateTimeImmutable();
 
 
 /* =========================================================
    Préparation de l'affichage
    ========================================================= */
 $id = (int) ($_GET['id'] ?? 0);
-$modification = isset($clientsExemple[$id]);
+$erreurApi = null;
+try {
+    $clientApi = $id > 0 ? charger_client($id) : null;
+} catch (RuntimeException $e) {
+    $clientApi = null;
+    $erreurApi = $e->getMessage();
+}
+$modification = $clientApi !== null;
 
-$client = $clientsExemple[$id] ?? [
+$client = $clientApi ?? [
     'nom' => '', 'contact' => '', 'telephone' => '',
     'adresse' => '', 'code_postal' => '', 'ville' => '', 'adresse_verifiee' => false,
     'commandes_a_livrer' => [],
@@ -69,19 +47,19 @@ $urlRetour  = $modification ? 'liste-clients.php?id=' . $id : 'liste-clients.php
     <meta name="referrer" content="no-referrer">
     <title><?= e($modification ? $titre . ' ' . $client['nom'] : $titre) ?> · T.G.V Atelier</title>
 
-    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/commun.css">
-    <link rel="stylesheet" href="css/pages/client.css">
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+    <link rel="stylesheet" href="../vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/commun.css">
+    <link rel="stylesheet" href="../css/pages/client.css">
+    <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <div class="coque">
 
-    <?php require __DIR__ . '/includes/barre-laterale.php'; ?>
+    <?php require __DIR__ . '/../includes/barre-laterale.php'; ?>
 
     <div class="coque__colonne">
 
-        <?php require __DIR__ . '/includes/barre-haute.php'; ?>
+        <?php require __DIR__ . '/../includes/barre-haute.php'; ?>
 
         <main class="contenu">
 
@@ -103,6 +81,13 @@ $urlRetour  = $modification ? 'liste-clients.php?id=' . $id : 'liste-clients.php
                     <button class="btn btn-primary btn-moyen" type="submit" form="formulaire-client"><?= icone('coche', 20) ?>Enregistrer</button>
                 </div>
             </div>
+
+            <?php if ($erreurApi): ?>
+                <div class="bandeau bandeau--avertissement" role="alert">
+                    <?= icone('alerte', 20) ?>
+                    <span class="bandeau__texte"><?= e($erreurApi) ?></span>
+                </div>
+            <?php endif; ?>
 
             <div class="grille-client">
 

@@ -66,7 +66,7 @@ $lienNavigation = function (string $cle, array $lien) use ($pageActive): string 
                 <span class="profil__nom"><?= e($utilisateur['identifiant']) ?></span>
                 <span class="texte-s texte-secondaire"><?= e($utilisateur['role']) ?></span>
             </span>
-            <a class="bouton-icone replie-masque" href="connexion.html" aria-label="Se déconnecter" title="Se déconnecter"><?= icone('deconnexion', 22) ?></a>
+            <a class="bouton-icone replie-masque" href="../deconnexion.php" aria-label="Se déconnecter" title="Se déconnecter"><?= icone('deconnexion', 22) ?></a>
         </div>
 
     </div>

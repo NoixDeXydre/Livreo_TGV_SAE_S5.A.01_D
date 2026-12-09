@@ -1,4 +1,8 @@
 <?php
+// Toute page qui charge ces fonctions exige un opérateur connecté
+require_once __DIR__ . '/session.php';
+exiger_connexion();
+
 /* =========================================================
    Fonctions d'affichage communes à toutes les pages
    1. Échappement
