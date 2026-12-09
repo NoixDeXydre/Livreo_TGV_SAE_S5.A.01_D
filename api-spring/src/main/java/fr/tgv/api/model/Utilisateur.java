@@ -1,6 +1,7 @@
 package fr.tgv.api.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import fr.tgv.api.dto.UtilisateurDTO;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,6 +16,16 @@ import java.util.List;
 @Setter
 @Table(name = "utilisateur")
 public class Utilisateur {
+
+    public Utilisateur(UtilisateurDTO utilisateurDto) {
+        setId(utilisateurDto.idUtilisateur());
+        setIdentifiant(utilisateurDto.identifiant());
+        setMotDePasseHash(utilisateurDto.mdp());
+        setRole(utilisateurDto.role());
+        setNom(utilisateurDto.nom());
+        setPrenom(utilisateurDto.prenom());
+        setActif(utilisateurDto.actif());
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
