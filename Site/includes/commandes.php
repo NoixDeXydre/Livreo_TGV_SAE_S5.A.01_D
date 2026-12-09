@@ -1,34 +1,17 @@
 <?php
-/* =========================================================
-   Commandes : lues dans l'API et mises en forme pour la liste
-   Une commande est rassemblée à partir de plusieurs ressources :
-   /commandes, /pieces, /articles (poids), /clients, /lieux
-   (adresse), /bons-livraison (date de livraison) et
-   /points-depart (atelier).
-   ========================================================= */
 require_once __DIR__ . '/api.php';
 require_once __DIR__ . '/authentification.php';
 
-// Pièces dont la fabrication est terminée (une pièce livrée, ou non livrée, a été fabriquée)
+// Une pièce livrée ou non livrée a forcément été fabriquée
 const ETATS_PIECE_FABRIQUEE = ['fabriquee', 'livree', 'non_livree'];
 
-// Renvoie la liste des commandes : à livrer d'abord (date prévue croissante), puis livrées (plus récentes d'abord)
+// Commandes à livrer d'abord (date prévue croissante), puis livrées (plus récentes d'abord)
 function charger_commandes(): array
 {
-    $clients = [];
-    foreach (appel_api('GET', '/clients') ?? [] as $c) {
-        $clients[$c['id']] = $c;
-    }
-    $lieux = [];
-    foreach (appel_api('GET', '/lieux') ?? [] as $l) {
-        $lieux[$l['id']] = $l;
-    }
-    $poids = [];
-    foreach (appel_api('GET', '/articles') ?? [] as $a) {
-        $poids[$a['idReference']] = $a['poidsUnitaireG'];
-    }
+    $clients = lister_api('/clients');
+    $lieux   = lister_api('/lieux');
+    $poids   = array_column(appel_api('GET', '/articles') ?? [], 'poidsUnitaireG', 'idReference');
 
-    // Pièces regroupées par commande ; colis -> commande, pour retrouver les bons de livraison
     $piecesParCommande = [];
     $commandeDuColis   = [];
     foreach (appel_api('GET', '/pieces') ?? [] as $p) {
@@ -38,17 +21,17 @@ function charger_commandes(): array
         }
     }
 
-    // Date de livraison d'une commande = bon de livraison le plus récent de l'un de ses colis
+    // Livraison d'une commande = bon le plus récent de l'un de ses colis
     $livreeLe = [];
     foreach (appel_api('GET', '/bons-livraison') ?? [] as $bon) {
         $idCommande = $commandeDuColis[$bon['idColis']] ?? null;
         $date = substr($bon['dateHeureLivraison'], 0, 10);
-        if ($idCommande && (!isset($livreeLe[$idCommande]) || $date > $livreeLe[$idCommande])) {
+        if ($idCommande && $date > ($livreeLe[$idCommande] ?? '')) {
             $livreeLe[$idCommande] = $date;
         }
     }
 
-    // L'API ne rattache pas une commande à un atelier : toutes sont affichées sur l'atelier par défaut
+    // Une seule version : l'atelier par défaut
     $atelier = atelier_par_defaut();
 
     $commandes = [];
@@ -58,16 +41,16 @@ function charger_commandes(): array
         $enCours    = count(array_filter($pieces, fn ($p) => $p['etat'] === 'en_cours'));
         $masseG     = array_sum(array_map(fn ($p) => $poids[$p['referenceArticle']] ?? 0, $pieces));
         $client     = $clients[$c['idClient']] ?? null;
-        $lieu       = $client ? ($lieux[$client['idLieu']] ?? null) : null;
 
-        // « en_fabrication » côté API : à faire tant qu'aucune pièce n'est commencée ni terminée
+        // « en_fabrication » côté API couvre aussi une commande dont aucune pièce n'est commencée
         $etat = $c['etat'] === 'en_fabrication' && $fabriquees === 0 && $enCours === 0 ? 'a_faire' : $c['etat'];
 
         $commandes[] = [
             'id'          => $c['id'],
             'numero'      => 'CMD-' . $c['id'],
+            'id_client'   => $c['idClient'],
             'client'      => $client['nom'] ?? 'Client inconnu',
-            'adresse'     => $lieu['adresse'] ?? '',
+            'adresse'     => $lieux[$client['idLieu'] ?? null]['adresse'] ?? '',
             'pieces'      => count($pieces),
             'masse'       => (int) round($masseG / 1000),
             'date_prevue' => $c['datePrevue'],

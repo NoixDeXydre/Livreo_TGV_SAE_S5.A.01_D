@@ -3,9 +3,6 @@ require __DIR__ . '/../includes/fonctions.php';
 
 $pageActive = 'commandes';
 
-/* =========================================================
-   Données : lues dans l'API
-   ========================================================= */
 require __DIR__ . '/../includes/commandes.php';
 
 $aujourdhui = new DateTimeImmutable();
@@ -19,7 +16,6 @@ try {
 }
 
 $ateliers = array_values(array_unique(array_column($commandes, 'atelier')));
-
 
 /* =========================================================
    Préparation de l'affichage

@@ -127,14 +127,10 @@ public class UtilisateurController {
     }
 
     /**
-     * Vérifie les identifiants d'un utilisateur, envoyés dans l'en-tête
-     * « Authorization: Basic base64(identifiant:mot de passe) » plutôt que dans l'URL,
-     * pour qu'ils ne se retrouvent ni dans les journaux ni dans l'historique
-     * @param autorisation l'en-tête Authorization
-     * @return l'utilisateur et un code
-     *              - 200 si les identifiants sont bons
-     *              - 401 sinon (en-tête absent ou illisible, identifiant inconnu,
-     *                mauvais mot de passe ou compte désactivé, sans préciser lequel)
+     * Les identifiants sont lus dans l'en-tête « Authorization: Basic », pas dans l'URL,
+     * pour ne pas finir dans les journaux.
+     * @return 200 avec l'utilisateur, 401 sans préciser la cause (identifiant inconnu,
+     *         mauvais mot de passe, compte désactivé ou en-tête illisible)
      */
     @GetMapping("/connexion")
     public ResponseEntity<Utilisateur> connexion(

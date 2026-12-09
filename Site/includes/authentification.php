@@ -1,7 +1,4 @@
 <?php
-/* =========================================================
-   Connexion à l'API : vérification des identifiants
-   ========================================================= */
 require_once __DIR__ . '/api.php';
 require_once __DIR__ . '/session.php';
 
@@ -12,7 +9,7 @@ function se_connecter(string $identifiant, string $motDePasse): ?string
         return 'Saisissez votre identifiant et votre mot de passe.';
     }
 
-    // Le format Basic sépare l'identifiant du mot de passe par « : » : un identifiant n'en contient donc jamais
+    // L'en-tête Basic sépare identifiant et mot de passe par « : »
     if (str_contains($identifiant, ':')) {
         return 'Identifiant ou mot de passe incorrect.';
     }
@@ -20,11 +17,10 @@ function se_connecter(string $identifiant, string $motDePasse): ?string
     try {
         $utilisateur = appel_api('GET', '/utilisateurs/connexion', null, $identifiant . ':' . $motDePasse);
     } catch (RuntimeException $e) {
-        // 401 : identifiant inconnu, mauvais mot de passe ou compte désactivé (l'API ne précise pas lequel)
+        // L'API ne distingue pas identifiant inconnu, mauvais mot de passe et compte désactivé
         return $e->getCode() === 401 ? 'Identifiant ou mot de passe incorrect.' : $e->getMessage();
     }
 
-    // Cette interface est celle de l'atelier ; les livreurs utilisent l'application mobile
     if (($utilisateur['role'] ?? '') !== 'operateur') {
         return 'Ce compte n’a pas accès à l’interface de l’atelier.';
     }
@@ -36,7 +32,7 @@ function se_connecter(string $identifiant, string $motDePasse): ?string
     return null;
 }
 
-// Nom du point de départ par défaut (l'atelier), ou « Atelier » si l'API n'en donne pas
+// Nom du point de départ par défaut ; « Atelier » si l'API n'en donne pas
 function atelier_par_defaut(): string
 {
     try {
@@ -45,7 +41,7 @@ function atelier_par_defaut(): string
                 return $point['nom'];
             }
         }
-    } catch (RuntimeException $e) {
+    } catch (RuntimeException) {
     }
 
     return 'Atelier';
@@ -55,9 +51,15 @@ function se_deconnecter(): void
 {
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
-        $p = session_get_cookie_params();
-        setcookie(session_name(), '', ['expires' => time() - 3600, 'path' => $p['path'], 'domain' => $p['domain'],
-                                       'secure' => $p['secure'], 'httponly' => true, 'samesite' => 'Lax']);
+        $cookie = session_get_cookie_params();
+        setcookie(session_name(), '', [
+            'expires'  => time() - 3600,
+            'path'     => $cookie['path'],
+            'domain'   => $cookie['domain'],
+            'secure'   => $cookie['secure'],
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
     }
     session_destroy();
 }

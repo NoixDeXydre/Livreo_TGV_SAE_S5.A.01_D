@@ -3,9 +3,6 @@ require __DIR__ . '/../includes/fonctions.php';
 
 $pageActive = 'ressources';
 
-/* =========================================================
-   Données : lues dans l'API, selon l'onglet affiché
-   ========================================================= */
 require __DIR__ . '/../includes/ressources.php';
 
 $aujourdhui = new DateTimeImmutable();
@@ -28,11 +25,6 @@ try {
 } catch (RuntimeException $e) {
     $erreurApi = $e->getMessage();
 }
-
-
-/* =========================================================
-   Préparation de l'affichage
-   ========================================================= */
 ?>
 <!doctype html>
 <html lang="fr">

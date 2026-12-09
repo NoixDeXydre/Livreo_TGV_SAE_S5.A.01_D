@@ -3,9 +3,6 @@ require __DIR__ . '/../includes/fonctions.php';
 
 $pageActive = 'fabrication';
 
-/* =========================================================
-   Données : lues dans l'API
-   ========================================================= */
 require __DIR__ . '/../includes/pieces.php';
 require_once __DIR__ . '/../includes/authentification.php';
 
@@ -14,16 +11,12 @@ $aujourdhui = new DateTimeImmutable();
 $erreurApi = null;
 try {
     $pieces = charger_pieces();
-    // L'API ne rattache pas une pièce à un atelier : toutes sont affichées sur l'atelier par défaut
     $ateliers = [atelier_par_defaut()];
 } catch (RuntimeException $e) {
     $pieces   = [];
     $ateliers = [];
     $erreurApi = $e->getMessage();
 }
-
-// etat : a_faire | en_cours | fabriquee | livree ; bon : bon de livraison qui verrouille l'état « livrée »
-
 
 /* =========================================================
    Préparation de l'affichage

@@ -1,19 +1,11 @@
 <?php
-/* =========================================================
-   Ressources : ateliers, camions et équipe, lus dans l'API
-   Chaque fonction ne fait que les appels dont son onglet a besoin.
-   ========================================================= */
 require_once __DIR__ . '/api.php';
 
-// Ateliers = points de départ (/points-depart), avec l'adresse du lieu associé
+// Ateliers = points de départ actifs ; l'API ne rattache pas les pièces à un atelier,
+// le total n'est donc donné qu'à l'atelier par défaut
 function charger_ateliers(): array
 {
-    $lieux = [];
-    foreach (appel_api('GET', '/lieux') ?? [] as $lieu) {
-        $lieux[$lieu['id']] = $lieu;
-    }
-
-    // L'API ne rattache pas les pièces à un atelier : le total n'est donné qu'à l'atelier par défaut
+    $lieux = lister_api('/lieux');
     $piecesEnCours = count(array_filter(appel_api('GET', '/pieces') ?? [], fn ($p) => $p['etat'] !== 'livree'));
 
     $ateliers = [];
@@ -33,23 +25,19 @@ function charger_ateliers(): array
     return $ateliers;
 }
 
-// Camions (/camions), avec leur dernière boucle terminée et le livreur de cette boucle
+// Camions avec leur dernière boucle terminée et le livreur de cette boucle
 function charger_camions(): array
 {
-    $livreurs = [];
-    foreach (appel_api('GET', '/utilisateurs') ?? [] as $u) {
-        $livreurs[$u['id']] = $u['identifiant'];
-    }
+    $livreurs = array_column(appel_api('GET', '/utilisateurs') ?? [], 'identifiant', 'id');
 
-    // Dernière tournée terminée de chaque camion (la plus récente par date)
     $dernieres = [];
     foreach (appel_api('GET', '/tournees') ?? [] as $t) {
         if ($t['etat'] !== 'terminee' || $t['distanceTotaleM'] === null) {
             continue;
         }
-        $c = $t['idCamion'];
-        if (!isset($dernieres[$c]) || $t['dateTournee'] > $dernieres[$c]['dateTournee']) {
-            $dernieres[$c] = $t;
+        $camion = $t['idCamion'];
+        if ($t['dateTournee'] > ($dernieres[$camion]['dateTournee'] ?? '')) {
+            $dernieres[$camion] = $t;
         }
     }
 
@@ -68,7 +56,7 @@ function charger_camions(): array
     return $camions;
 }
 
-// Équipe = utilisateurs actifs (/utilisateurs) ; l'outil se déduit du rôle
+// Utilisateurs actifs ; l'outil se déduit du rôle
 function charger_equipe(): array
 {
     $roles = [

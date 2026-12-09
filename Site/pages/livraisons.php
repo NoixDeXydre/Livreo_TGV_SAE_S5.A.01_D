@@ -3,9 +3,6 @@ require __DIR__ . '/../includes/fonctions.php';
 
 $pageActive = 'livraisons';
 
-/* =========================================================
-   Données : lues dans l'API
-   ========================================================= */
 require __DIR__ . '/../includes/livraisons.php';
 
 $aujourdhui = new DateTimeImmutable();
@@ -17,7 +14,6 @@ try {
     $tournees  = [];
     $erreurApi = $e->getMessage();
 }
-
 
 /* =========================================================
    Préparation de l'affichage

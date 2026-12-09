@@ -1,8 +1,4 @@
 <?php
-/* =========================================================
-   Utilisateur connecté et atelier courant
-   Lus dans la session, remplie à la connexion avec la réponse de l'API
-   ========================================================= */
 $compte = utilisateur_connecte();
 
 $libellesRole = ['operateur' => 'Opérateur de l’atelier', 'livreur' => 'Livreur'];

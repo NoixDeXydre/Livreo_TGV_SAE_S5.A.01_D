@@ -3,9 +3,6 @@ require __DIR__ . '/../includes/fonctions.php';
 
 $pageActive = 'clients';
 
-/* =========================================================
-   Données : lues dans l'API
-   ========================================================= */
 require __DIR__ . '/../includes/clients.php';
 
 $erreurApi = null;
@@ -17,7 +14,6 @@ try {
 }
 
 $aujourdhui = new DateTimeImmutable();
-
 
 /* =========================================================
    Préparation de l'affichage

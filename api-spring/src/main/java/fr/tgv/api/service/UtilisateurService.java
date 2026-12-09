@@ -98,11 +98,7 @@ public class UtilisateurService {
     }
 
     /**
-     * Vérifie les identifiants d'un utilisateur
-     * @param identifiant l'identifiant de connexion
-     * @param mdp le mot de passe en clair
-     * @return l'utilisateur si l'identifiant et le mot de passe sont bons
-     *         et que le compte est actif, null sinon
+     * @return l'utilisateur si les identifiants sont bons et le compte actif, null sinon
      */
     public Utilisateur authentifier(String identifiant, String mdp) {
         if (identifiant == null || mdp == null) {

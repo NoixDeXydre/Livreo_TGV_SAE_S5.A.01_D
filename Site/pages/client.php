@@ -4,12 +4,7 @@ require __DIR__ . '/../includes/clients.php';
 
 $pageActive = 'clients';
 
-/* =========================================================
-   Données : lues dans l'API
-   Sans ?id= (ou avec un id inconnu) : formulaire de création.
-   ========================================================= */
 $aujourdhui = new DateTimeImmutable();
-
 
 /* =========================================================
    Préparation de l'affichage

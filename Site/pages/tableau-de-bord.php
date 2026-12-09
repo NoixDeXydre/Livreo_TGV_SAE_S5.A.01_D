@@ -3,9 +3,6 @@ require __DIR__ . '/../includes/fonctions.php';
 
 $pageActive = 'tableau-de-bord';
 
-/* =========================================================
-   Données lues dans l'API
-   ========================================================= */
 require __DIR__ . '/../includes/tableau-de-bord.php';
 
 $erreurApi = null;
@@ -30,7 +27,6 @@ $bonsManquants    = $donnees['bonsManquants'];
 $derniereTournee  = $donnees['derniereTournee'];
 $repartition      = $donnees['repartition'];
 $organisation     = $donnees['organisation'];
-
 
 /* =========================================================
    Préparation de l'affichage
