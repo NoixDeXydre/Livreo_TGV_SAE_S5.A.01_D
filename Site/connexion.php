@@ -21,6 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $_SESSION['csrf'] = bin2hex(random_bytes(16));
+// Si un message d'erreur s'affiche, il prend le rang 3 de l'animation d'arrivée et les éléments suivants sont décalés d'un rang
+$decalage = $erreur ? 1 : 0;
 $e = fn (string $t): string => htmlspecialchars($t, ENT_QUOTES, 'UTF-8');
 ?>
 <!doctype html>
@@ -64,17 +66,17 @@ $e = fn (string $t): string => htmlspecialchars($t, ENT_QUOTES, 'UTF-8');
                     <input type="hidden" name="csrf" value="<?= $e($_SESSION['csrf']) ?>">
 
                     <?php if ($erreur): ?>
-                        <div class="bandeau bandeau--avertissement" role="alert">
+                        <div class="bandeau bandeau--avertissement revele revele--4" role="alert">
                             <span class="bandeau__texte"><?= $e($erreur) ?></span>
                         </div>
                     <?php endif; ?>
 
-                    <div class="champ revele revele--4">
+                    <div class="champ revele revele--<?= 4 + $decalage ?>">
                         <label class="champ__libelle" for="identifiant">Identifiant</label>
                         <input class="champ__saisie" id="identifiant" name="identifiant" type="text" placeholder="op.martin" autocomplete="username" value="<?= $e($_POST['identifiant'] ?? '') ?>" required>
                     </div>
 
-                    <div class="champ champ--avec-action revele revele--5">
+                    <div class="champ champ--avec-action revele revele--<?= 5 + $decalage ?>">
                         <label class="champ__libelle" for="mot-de-passe">Mot de passe</label>
                         <input class="champ__saisie" id="mot-de-passe" name="mot-de-passe" type="password" placeholder="••••••••" autocomplete="current-password" required>
                         <span class="champ__action">
@@ -87,15 +89,15 @@ $e = fn (string $t): string => htmlspecialchars($t, ENT_QUOTES, 'UTF-8');
                         </span>
                     </div>
 
-                    <label class="case revele revele--6">
+                    <label class="case revele revele--<?= 6 + $decalage ?>">
                         <input class="form-check-input" type="checkbox" name="rester-connecte">
                         Rester connecté sur ce poste
                     </label>
 
-                    <button class="btn btn-primary btn-grand w-100 revele revele--7" type="submit">Se connecter</button>
+                    <button class="btn btn-primary btn-grand w-100 revele revele--<?= 7 + $decalage ?>" type="submit">Se connecter</button>
                 </form>
 
-                <p class="texte-s texte-secondaire revele revele--8">Interface Atelier · accès réservé au personnel de l’atelier</p>
+                <p class="texte-s texte-secondaire revele revele--<?= 8 + $decalage ?>">Interface Atelier · accès réservé au personnel de l’atelier</p>
             </div>
         </main>
 

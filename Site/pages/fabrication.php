@@ -4,36 +4,25 @@ require __DIR__ . '/../includes/fonctions.php';
 $pageActive = 'fabrication';
 
 /* =========================================================
-   Données d'exemple
-   Elles seront remplacées par les lectures en base ; la vue
-   n'utilise que les variables ci-dessous.
+   Données : lues dans l'API
    ========================================================= */
-$aujourdhui = new DateTimeImmutable('2026-10-05');
+require __DIR__ . '/../includes/pieces.php';
+require_once __DIR__ . '/../includes/authentification.php';
 
-$ateliers = ['Atelier principal'];
+$aujourdhui = new DateTimeImmutable();
+
+$erreurApi = null;
+try {
+    $pieces = charger_pieces();
+    // L'API ne rattache pas une pièce à un atelier : toutes sont affichées sur l'atelier par défaut
+    $ateliers = [atelier_par_defaut()];
+} catch (RuntimeException $e) {
+    $pieces   = [];
+    $ateliers = [];
+    $erreurApi = $e->getMessage();
+}
 
 // etat : a_faire | en_cours | fabriquee | livree ; bon : bon de livraison qui verrouille l'état « livrée »
-$pieces = [
-    ['numero' => 'P-3201', 'designation' => 'Console de levage', 'masse' => 320, 'client' => 'Scierie Combes',        'commande' => 'CMD-115', 'date' => '2026-10-08', 'etat' => 'fabriquee', 'bon' => ''],
-    ['numero' => 'P-3202', 'designation' => 'Console de levage', 'masse' => 320, 'client' => 'Scierie Combes',        'commande' => 'CMD-115', 'date' => '2026-10-08', 'etat' => 'en_cours',  'bon' => ''],
-    ['numero' => 'P-3203', 'designation' => 'Cuve inox',         'masse' => 480, 'client' => 'Chaudronnerie Bastide', 'commande' => 'CMD-116', 'date' => '2026-10-08', 'etat' => 'fabriquee', 'bon' => ''],
-    ['numero' => 'P-3204', 'designation' => 'Trémie',            'masse' => 410, 'client' => 'Chaudronnerie Bastide', 'commande' => 'CMD-116', 'date' => '2026-10-08', 'etat' => 'en_cours',  'bon' => ''],
-    ['numero' => 'P-3205', 'designation' => 'Support de cuve',   'masse' => 260, 'client' => 'Chaudronnerie Bastide', 'commande' => 'CMD-116', 'date' => '2026-10-08', 'etat' => 'a_faire',   'bon' => ''],
-    ['numero' => 'P-3206', 'designation' => 'Garde-corps 3 m',   'masse' => 180, 'client' => 'Métallerie Dupuy',      'commande' => 'CMD-117', 'date' => '2026-10-08', 'etat' => 'fabriquee', 'bon' => ''],
-    ['numero' => 'P-3207', 'designation' => 'Garde-corps 3 m',   'masse' => 180, 'client' => 'Métallerie Dupuy',      'commande' => 'CMD-117', 'date' => '2026-10-08', 'etat' => 'fabriquee', 'bon' => ''],
-    ['numero' => 'P-3208', 'designation' => 'Garde-corps 3 m',   'masse' => 180, 'client' => 'Métallerie Dupuy',      'commande' => 'CMD-117', 'date' => '2026-10-08', 'etat' => 'en_cours',  'bon' => ''],
-    ['numero' => 'P-3209', 'designation' => 'Garde-corps 3 m',   'masse' => 180, 'client' => 'Métallerie Dupuy',      'commande' => 'CMD-117', 'date' => '2026-10-08', 'etat' => 'a_faire',   'bon' => ''],
-    ['numero' => 'P-3210', 'designation' => 'Rail de guidage',   'masse' => 190, 'client' => 'Garage Fabre',          'commande' => 'CMD-118', 'date' => '2026-10-08', 'etat' => 'fabriquee', 'bon' => ''],
-    ['numero' => 'P-3211', 'designation' => 'Rail de guidage',   'masse' => 160, 'client' => 'Garage Fabre',          'commande' => 'CMD-118', 'date' => '2026-10-08', 'etat' => 'fabriquee', 'bon' => ''],
-    ['numero' => 'P-3212', 'designation' => 'Châssis de serre',  'masse' => 85,  'client' => 'Serres Maury',          'commande' => 'CMD-119', 'date' => '2026-10-08', 'etat' => 'fabriquee', 'bon' => ''],
-    ['numero' => 'P-3213', 'designation' => 'Châssis de serre',  'masse' => 85,  'client' => 'Serres Maury',          'commande' => 'CMD-120', 'date' => '2026-10-15', 'etat' => 'a_faire',   'bon' => ''],
-    ['numero' => 'P-3214', 'designation' => 'Châssis de serre',  'masse' => 85,  'client' => 'Serres Maury',          'commande' => 'CMD-120', 'date' => '2026-10-15', 'etat' => 'a_faire',   'bon' => ''],
-    ['numero' => 'P-3215', 'designation' => 'Porte de serre',    'masse' => 70,  'client' => 'Serres Maury',          'commande' => 'CMD-120', 'date' => '2026-10-15', 'etat' => 'a_faire',   'bon' => ''],
-    ['numero' => 'P-3216', 'designation' => 'Poteau HEA 160',    'masse' => 150, 'client' => 'Métallerie Dupuy',      'commande' => 'CMD-121', 'date' => '2026-10-15', 'etat' => 'a_faire',   'bon' => ''],
-    ['numero' => 'P-3107', 'designation' => 'Garde-corps 3 m',   'masse' => 180, 'client' => 'Métallerie Dupuy',      'commande' => 'CMD-114', 'date' => '2026-10-01', 'etat' => 'livree',    'bon' => 'BL-0103'],
-    ['numero' => 'P-3108', 'designation' => 'Garde-corps 3 m',   'masse' => 180, 'client' => 'Métallerie Dupuy',      'commande' => 'CMD-114', 'date' => '2026-10-01', 'etat' => 'livree',    'bon' => 'BL-0103'],
-    ['numero' => 'P-3109', 'designation' => 'Poteau HEA 160',    'masse' => 150, 'client' => 'Métallerie Dupuy',      'commande' => 'CMD-114', 'date' => '2026-10-01', 'etat' => 'livree',    'bon' => 'BL-0103'],
-];
 
 
 /* =========================================================
@@ -106,6 +95,13 @@ $nbFabriquees = count(array_filter($piecesALivrer, fn ($p) => $p['etat'] === 'fa
                 </div>
             </div>
 
+            <?php if ($erreurApi): ?>
+                <div class="bandeau bandeau--avertissement" role="alert">
+                    <?= icone('alerte', 20) ?>
+                    <span class="bandeau__texte"><?= e($erreurApi) ?></span>
+                </div>
+            <?php endif; ?>
+
             <!-- Filtres -->
             <div class="barre-filtres">
                 <nav class="filtres" aria-label="Filtrer par date de livraison">
@@ -154,7 +150,7 @@ $nbFabriquees = count(array_filter($piecesALivrer, fn ($p) => $p['etat'] === 'fa
                                 </div>
                                 <span class="texte-s texte-secondaire"><?= e($piece['client']) ?> · <?= e($piece['commande']) ?></span>
                                 <span class="carte-piece__details">
-                                    <?= e(nombre($piece['masse'])) ?> kg · <?= e(date_courte(new DateTimeImmutable($piece['date']))) ?><?= $verrouillee ? ' · bon ' . e($piece['bon']) : '' ?>
+                                    <?= e(decimal($piece['masse'])) ?> kg · <?= e(date_courte(new DateTimeImmutable($piece['date']))) ?><?= $verrouillee ? ' · bon ' . e($piece['bon']) : '' ?>
                                 </span>
 
                                 <?php if ($precedent || $suivant): ?>

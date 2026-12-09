@@ -98,6 +98,7 @@
     .revele--6 { --i: 5; }
     .revele--7 { --i: 6; }
     .revele--8 { --i: 7; }
+    .revele--9 { --i: 8; }
 }
 
 @media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
